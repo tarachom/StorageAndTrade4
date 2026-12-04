@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.ПрибуткуванняТоварів�
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_626eAXJ7aHm8KsqUhBxUeA")]
+[GObject.Subclass<DocumentFormElement>("PrybutkuvanniaTovarivZPererobky_Element")]
 partial class ПрибуткуванняТоварівЗПереробки_Елемент : DocumentFormElement
 {
     public ПрибуткуванняТоварівЗПереробки_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class ПрибуткуванняТоварівЗПереробки_Ел�
 
         CreateDocName(ПрибуткуванняТоварівЗПереробки_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class ПрибуткуванняТоварівЗПереробки_Ел�
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class ПрибуткуванняТоварівЗПереробки_Ел�
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

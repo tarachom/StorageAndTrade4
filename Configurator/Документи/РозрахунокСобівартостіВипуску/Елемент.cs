@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.РозрахунокСобівартос�
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_G6eAcPnOXeLDhLs5h6NDw")]
+[GObject.Subclass<DocumentFormElement>("RozrakhunokSobivartostiVypusku_Element")]
 partial class РозрахунокСобівартостіВипуску_Елемент : DocumentFormElement
 {
     public РозрахунокСобівартостіВипуску_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class РозрахунокСобівартостіВипуску_Еле�
 
         CreateDocName(РозрахунокСобівартостіВипуску_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class РозрахунокСобівартостіВипуску_Еле�
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class РозрахунокСобівартостіВипуску_Еле�
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.ПодатковаНакладна_Фун
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_4m6eAeChXCIDra2pyIs1A")]
+[GObject.Subclass<DocumentFormElement>("PodatkovaNakladna_Element")]
 partial class ПодатковаНакладна_Елемент : DocumentFormElement
 {
     public ПодатковаНакладна_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class ПодатковаНакладна_Елемент : DocumentFormEl
 
         CreateDocName(ПодатковаНакладна_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class ПодатковаНакладна_Елемент : DocumentFormEl
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class ПодатковаНакладна_Елемент : DocumentFormEl
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

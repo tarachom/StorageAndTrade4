@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.НарахуванняЗаробітнь�
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_nm6eAT0oDXeGmcP3qnmGvQ")]
+[GObject.Subclass<DocumentFormElement>("NarakhuvanniaZarobitnoiPlaty_Element")]
 partial class НарахуванняЗаробітньоїПлати_Елемент : DocumentFormElement
 {
     public НарахуванняЗаробітньоїПлати_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class НарахуванняЗаробітньоїПлати_Елеме�
 
         CreateDocName(НарахуванняЗаробітньоїПлати_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class НарахуванняЗаробітньоїПлати_Елеме�
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class НарахуванняЗаробітньоїПлати_Елеме�
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

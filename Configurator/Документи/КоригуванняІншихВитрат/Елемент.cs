@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.КоригуванняІншихВитр�
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_lG6eAXvap3SbPUT4z4YDA")]
+[GObject.Subclass<DocumentFormElement>("KoryhuvanniaInshykhVytrat_Element")]
 partial class КоригуванняІншихВитрат_Елемент : DocumentFormElement
 {
     public КоригуванняІншихВитрат_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class КоригуванняІншихВитрат_Елемент : Docu
 
         CreateDocName(КоригуванняІншихВитрат_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class КоригуванняІншихВитрат_Елемент : Docu
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class КоригуванняІншихВитрат_Елемент : Docu
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

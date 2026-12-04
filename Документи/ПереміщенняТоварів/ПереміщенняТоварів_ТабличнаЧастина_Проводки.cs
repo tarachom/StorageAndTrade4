@@ -307,6 +307,7 @@ partial class ПереміщенняТоварів_ТабличнаЧастин�
 
     Task ПісляДодаванняНового(ItemRow row)
     {
+        row.ВидПроводки = ВидиПроводок.Дебет;
         return Task.CompletedTask;
     }
 

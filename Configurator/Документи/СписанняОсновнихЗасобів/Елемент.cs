@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.СписанняОсновнихЗасо�
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_G6eAZP50ni6AiqgnqaUw")]
+[GObject.Subclass<DocumentFormElement>("SpysanniaOsnovnykhZasobiv_Element")]
 partial class СписанняОсновнихЗасобів_Елемент : DocumentFormElement
 {
     public СписанняОсновнихЗасобів_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class СписанняОсновнихЗасобів_Елемент : Do
 
         CreateDocName(СписанняОсновнихЗасобів_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class СписанняОсновнихЗасобів_Елемент : Do
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class СписанняОсновнихЗасобів_Елемент : Do
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

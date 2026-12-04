@@ -9,6 +9,8 @@ using InterfaceGtk4;
 
 using GeneratedCode.Довідники;
 using GeneratedCode.Перелічення;
+using Функції = StorageAndTrade.Склади_Функції;
+using AccountingSoftware;
 
 namespace StorageAndTrade;
 
@@ -186,5 +188,10 @@ partial class Склади_Елемент : DirectoryFormElement
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

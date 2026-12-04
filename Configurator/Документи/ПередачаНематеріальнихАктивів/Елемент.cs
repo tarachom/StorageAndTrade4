@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.ПередачаНематеріальн�
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_o26eAeMUq3qlBxe1V0MvcQ")]
+[GObject.Subclass<DocumentFormElement>("PeredachaNematerialnykhAktyviv_Element")]
 partial class ПередачаНематеріальнихАктивів_Елемент : DocumentFormElement
 {
     public ПередачаНематеріальнихАктивів_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class ПередачаНематеріальнихАктивів_Еле�
 
         CreateDocName(ПередачаНематеріальнихАктивів_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class ПередачаНематеріальнихАктивів_Еле�
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class ПередачаНематеріальнихАктивів_Еле�
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

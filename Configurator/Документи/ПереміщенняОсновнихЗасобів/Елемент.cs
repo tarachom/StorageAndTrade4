@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.ПереміщенняОсновнихЗ�
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_2m6eARTznnewrQEfV1h1A")]
+[GObject.Subclass<DocumentFormElement>("PeremishchenniaOsnovnykhZasobiv_Element")]
 partial class ПереміщенняОсновнихЗасобів_Елемент : DocumentFormElement
 {
     public ПереміщенняОсновнихЗасобів_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class ПереміщенняОсновнихЗасобів_Елемен�
 
         CreateDocName(ПереміщенняОсновнихЗасобів_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class ПереміщенняОсновнихЗасобів_Елемен�
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class ПереміщенняОсновнихЗасобів_Елемен�
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

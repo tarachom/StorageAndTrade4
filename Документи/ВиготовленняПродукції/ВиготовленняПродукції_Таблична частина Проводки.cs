@@ -307,6 +307,7 @@ partial class ВиготовленняПродукції_ТабличнаЧас�
 
     Task ПісляДодаванняНового(ItemRow row)
     {
+        row.ВидПроводки = ВидиПроводок.Дебет;
         return Task.CompletedTask;
     }
 
@@ -1083,7 +1084,7 @@ partial class ВиготовленняПродукції_ТабличнаЧас�
         row.КорАналітика2 = x.КорАналітика2;
         row.КорАналітика3 = x.КорАналітика3;
         row.Податки = x.Податки;
-        
+
         return row;
     })];
 
@@ -1110,35 +1111,30 @@ partial class ВиготовленняПродукції_ТабличнаЧас�
                     КорАналітика2 = row.КорАналітика2,
                     КорАналітика3 = row.КорАналітика3,
                     Податки = row.Податки,
-                    
+
                 });
         return rows;
     }
 
     public override async Task LoadRecords()
     {
-        
-        if (ЕлементВласник != null) 
+        if (ЕлементВласник != null)
         {
-            
             ЕлементВласник.Проводки_TablePart.FillJoin([ВиготовленняПродукції_Проводки_TablePart.НомерРядка,]);
             await ЕлементВласник.Проводки_TablePart.Read();
-            
+
             UpdateStore(ToItemRows(ЕлементВласник.Проводки_TablePart.Records));
-        
         }
     }
 
     public override async Task SaveRecords()
     {
-        
         if (ЕлементВласник != null)
         {
-        ЕлементВласник.Проводки_TablePart.Records.Clear();
+            ЕлементВласник.Проводки_TablePart.Records.Clear();
             ЕлементВласник.Проводки_TablePart.Records.AddRange(ToRecords());
             await ЕлементВласник.Проводки_TablePart.Save(true);
             UpdateStore(ToItemRows(ЕлементВласник.Проводки_TablePart.Records));
-
         }
     }
 

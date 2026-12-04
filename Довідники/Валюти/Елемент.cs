@@ -8,6 +8,8 @@ using Gtk;
 using InterfaceGtk4;
 
 using GeneratedCode.Довідники;
+using Функції = StorageAndTrade.Валюти_Функції;
+using AccountingSoftware;
 
 namespace StorageAndTrade;
 
@@ -121,5 +123,10 @@ partial class Валюти_Елемент : DirectoryFormElement
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

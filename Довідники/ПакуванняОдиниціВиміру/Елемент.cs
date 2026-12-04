@@ -9,6 +9,8 @@ using InterfaceGtk4;
 
 using GeneratedCode.Довідники;
 using GeneratedCode.Константи;
+using Функції = StorageAndTrade.ПакуванняОдиниціВиміру_Функції;
+using AccountingSoftware;
 
 namespace StorageAndTrade;
 
@@ -153,5 +155,10 @@ partial class ПакуванняОдиниціВиміру_Елемент : Dire
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

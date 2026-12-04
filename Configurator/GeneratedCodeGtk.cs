@@ -3,7 +3,7 @@
  *
  * Конфігурації ""Зберігання та Торгівля" для України"
  * Автор Тарахомин Юрій Іванович, accounting.org.ua
- * Дата конфігурації: 22.11.2026 16:28:29
+ * Дата конфігурації: 03.12.2026 22:21:46
  *
  *
  * Цей код згенерований в Конфігураторі 3. Шаблон Gtk4.xslt
@@ -21,37 +21,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
 {
     
     #region DIRECTORY "Організації"
-        
+    
     public static class Організації_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -73,32 +77,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -143,8 +121,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Організації_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Організації_Const.Код,
                     /*Назва*/ Довідники.Організації_Const.Назва,
+                    /*Код*/ Довідники.Організації_Const.Код,
                     
                 ]);
             
@@ -166,8 +144,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Організації_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Організації_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Організації_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -195,8 +173,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Організації_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Організації_Const.Код,
                     /*Назва*/ Довідники.Організації_Const.Назва,
+                    /*Код*/ Довідники.Організації_Const.Код,
                     
                 ]);
             
@@ -230,8 +208,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Організації_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Організації_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Організації_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -248,37 +226,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Номенклатура"
-        
+    
     public static class Номенклатура_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -300,32 +282,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -598,8 +554,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Номенклатура_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Номенклатура_Const.Код,
                     /*Назва*/ Довідники.Номенклатура_Const.Назва,
+                    /*Код*/ Довідники.Номенклатура_Const.Код,
                     /*ТипНоменклатури*/ Довідники.Номенклатура_Const.ТипНоменклатури,
                     
                 ]);
@@ -642,8 +598,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Номенклатура_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Номенклатура_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Номенклатура_Const.Код].ToString());
                     row.Fields.Add("ОдиницяВиміру", Fields["ОдиницяВиміру"].ToString());
                     row.Fields.Add("ТипНоменклатури", Перелічення.ПсевдонімиПерелічення.ТипиНоменклатури_Alias((Перелічення.ТипиНоменклатури)(Fields[Номенклатура_Const.ТипНоменклатури] != DBNull.Value ? Fields[Номенклатура_Const.ТипНоменклатури] : 0) ));
                     row.Fields.Add("Категорія", Fields["Категорія"].ToString());
@@ -678,8 +634,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Номенклатура_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Номенклатура_Const.Код,
                     /*Назва*/ Довідники.Номенклатура_Const.Назва,
+                    /*Код*/ Довідники.Номенклатура_Const.Код,
                     /*ТипНоменклатури*/ Довідники.Номенклатура_Const.ТипНоменклатури,
                     
                 ]);
@@ -734,8 +690,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Номенклатура_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Номенклатура_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Номенклатура_Const.Код].ToString());
                     row.Fields.Add("ОдиницяВиміру", Fields["ОдиницяВиміру"].ToString());
                     row.Fields.Add("ТипНоменклатури", Перелічення.ПсевдонімиПерелічення.ТипиНоменклатури_Alias((Перелічення.ТипиНоменклатури)(Fields[Довідники.Номенклатура_Const.ТипНоменклатури] != DBNull.Value ? Fields[Довідники.Номенклатура_Const.ТипНоменклатури] : 0) ));
                     row.Fields.Add("Категорія", Fields["Категорія"].ToString());
@@ -762,30 +718,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -807,32 +767,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Номенклатура"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Номенклатура", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -1042,8 +976,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Номенклатура_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Номенклатура_Const.Код,
                     /*Назва*/ Довідники.Номенклатура_Const.Назва,
+                    /*Код*/ Довідники.Номенклатура_Const.Код,
                     /*ТипНоменклатури*/ Довідники.Номенклатура_Const.ТипНоменклатури,
                     
                 ]);
@@ -1079,8 +1013,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Номенклатура_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Номенклатура_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Номенклатура_Const.Код].ToString());
                     row.Fields.Add("ОдиницяВиміру", Fields["ОдиницяВиміру"].ToString());
                     row.Fields.Add("ТипНоменклатури", Перелічення.ПсевдонімиПерелічення.ТипиНоменклатури_Alias((Перелічення.ТипиНоменклатури)(Fields[Номенклатура_Const.ТипНоменклатури] != DBNull.Value ? Fields[Номенклатура_Const.ТипНоменклатури] : 0) ));
                     row.Fields.Add("Залишок", Fields["Залишок"].ToString());
@@ -1113,8 +1047,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Номенклатура_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Номенклатура_Const.Код,
                     /*Назва*/ Довідники.Номенклатура_Const.Назва,
+                    /*Код*/ Довідники.Номенклатура_Const.Код,
                     /*ТипНоменклатури*/ Довідники.Номенклатура_Const.ТипНоменклатури,
                     
                 ]);
@@ -1162,8 +1096,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Номенклатура_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Номенклатура_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Номенклатура_Const.Код].ToString());
                     row.Fields.Add("ОдиницяВиміру", Fields["ОдиницяВиміру"].ToString());
                     row.Fields.Add("ТипНоменклатури", Перелічення.ПсевдонімиПерелічення.ТипиНоменклатури_Alias((Перелічення.ТипиНоменклатури)(Fields[Довідники.Номенклатура_Const.ТипНоменклатури] != DBNull.Value ? Fields[Довідники.Номенклатура_Const.ТипНоменклатури] : 0) ));
                     row.Fields.Add("Залишок", Fields["Залишок"].ToString() ?? "");
@@ -1185,37 +1119,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Виробники"
-        
+    
     public static class Виробники_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -1237,32 +1175,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -1307,8 +1219,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Виробники_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Виробники_Const.Код,
                     /*Назва*/ Довідники.Виробники_Const.Назва,
+                    /*Код*/ Довідники.Виробники_Const.Код,
                     
                 ]);
             
@@ -1330,8 +1242,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Виробники_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Виробники_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Виробники_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -1359,8 +1271,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Виробники_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Виробники_Const.Код,
                     /*Назва*/ Довідники.Виробники_Const.Назва,
+                    /*Код*/ Довідники.Виробники_Const.Код,
                     
                 ]);
             
@@ -1394,8 +1306,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Виробники_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Виробники_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Виробники_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -1412,37 +1324,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ВидиНоменклатури"
-        
+    
     public static class ВидиНоменклатури_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -1464,32 +1380,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -1534,8 +1424,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиНоменклатури_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиНоменклатури_Const.Код,
                     /*Назва*/ Довідники.ВидиНоменклатури_Const.Назва,
+                    /*Код*/ Довідники.ВидиНоменклатури_Const.Код,
                     
                 ]);
             
@@ -1557,8 +1447,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ВидиНоменклатури_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ВидиНоменклатури_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ВидиНоменклатури_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -1586,8 +1476,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиНоменклатури_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиНоменклатури_Const.Код,
                     /*Назва*/ Довідники.ВидиНоменклатури_Const.Назва,
+                    /*Код*/ Довідники.ВидиНоменклатури_Const.Код,
                     
                 ]);
             
@@ -1621,8 +1511,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ВидиНоменклатури_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ВидиНоменклатури_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ВидиНоменклатури_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -1639,60 +1529,38 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ПакуванняОдиниціВиміру"
-        
+    
     public static class ПакуванняОдиниціВиміру_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Код, "Код"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Код"] = ()=> cell.SetText(row.Fields["Код"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Код"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
-                
+                column.FixedWidth = 300;
                 form.Grid.AppendColumn(column);
             }
         
@@ -1722,7 +1590,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
         
-            //Назва: Назва, "Назва"
+            //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
@@ -1734,17 +1602,17 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                        (row.Update["Код"] = ()=> cell.SetText(row.Fields["Код"])).Invoke();
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["Код"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
                 column.Resizable = true;
-                column.FixedWidth = 300;
+                
                 form.Grid.AppendColumn(column);
             }
         
@@ -1865,8 +1733,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ПакуванняОдиниціВиміру_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ПакуванняОдиниціВиміру_Const.Код,
                     /*Назва*/ Довідники.ПакуванняОдиниціВиміру_Const.Назва,
+                    /*Код*/ Довідники.ПакуванняОдиниціВиміру_Const.Код,
                     /*Коєфіціент*/ Довідники.ПакуванняОдиниціВиміру_Const.Коєфіціент,
                     /*Вага*/ Довідники.ПакуванняОдиниціВиміру_Const.Вага,
                     /*Обєм*/ Довідники.ПакуванняОдиниціВиміру_Const.Обєм,
@@ -1895,9 +1763,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ПакуванняОдиниціВиміру_Const.Код].ToString());
-                    row.Fields.Add("ОдиницяЗаКласифікатором", Fields["ОдиницяЗаКласифікатором"].ToString());
                     row.Fields.Add("Назва", Fields[ПакуванняОдиниціВиміру_Const.Назва].ToString());
+                    row.Fields.Add("ОдиницяЗаКласифікатором", Fields["ОдиницяЗаКласифікатором"].ToString());
+                    row.Fields.Add("Код", Fields[ПакуванняОдиниціВиміру_Const.Код].ToString());
                     row.Fields.Add("Коєфіціент", Fields[ПакуванняОдиниціВиміру_Const.Коєфіціент].ToString());
                     row.Fields.Add("Вага", Fields[ПакуванняОдиниціВиміру_Const.Вага].ToString());
                     row.Fields.Add("Обєм", Fields[ПакуванняОдиниціВиміру_Const.Обєм].ToString());
@@ -1928,8 +1796,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ПакуванняОдиниціВиміру_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ПакуванняОдиниціВиміру_Const.Код,
                     /*Назва*/ Довідники.ПакуванняОдиниціВиміру_Const.Назва,
+                    /*Код*/ Довідники.ПакуванняОдиниціВиміру_Const.Код,
                     /*Коєфіціент*/ Довідники.ПакуванняОдиниціВиміру_Const.Коєфіціент,
                     /*Вага*/ Довідники.ПакуванняОдиниціВиміру_Const.Вага,
                     /*Обєм*/ Довідники.ПакуванняОдиниціВиміру_Const.Обєм,
@@ -1974,9 +1842,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ПакуванняОдиниціВиміру_Const.Код].ToString());
-                    row.Fields.Add("ОдиницяЗаКласифікатором", Fields["ОдиницяЗаКласифікатором"].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ПакуванняОдиниціВиміру_Const.Назва].ToString());
+                    row.Fields.Add("ОдиницяЗаКласифікатором", Fields["ОдиницяЗаКласифікатором"].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ПакуванняОдиниціВиміру_Const.Код].ToString());
                     row.Fields.Add("Коєфіціент", Fields[Довідники.ПакуванняОдиниціВиміру_Const.Коєфіціент].ToString());
                     row.Fields.Add("Вага", Fields[Довідники.ПакуванняОдиниціВиміру_Const.Вага].ToString());
                     row.Fields.Add("Обєм", Fields[Довідники.ПакуванняОдиниціВиміру_Const.Обєм].ToString());
@@ -1996,37 +1864,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Валюти"
-        
+    
     public static class Валюти_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -2048,32 +1920,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -2231,8 +2077,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Валюти_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Валюти_Const.Код,
                     /*Назва*/ Довідники.Валюти_Const.Назва,
+                    /*Код*/ Довідники.Валюти_Const.Код,
                     /*КороткаНазва*/ Довідники.Валюти_Const.КороткаНазва,
                     /*Код_R030*/ Довідники.Валюти_Const.Код_R030,
                     /*ВиводитиКурсНаСтартову*/ Довідники.Валюти_Const.ВиводитиКурсНаСтартову,
@@ -2257,8 +2103,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Валюти_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Валюти_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Валюти_Const.Код].ToString());
                     row.Fields.Add("КороткаНазва", Fields[Валюти_Const.КороткаНазва].ToString());
                     row.Fields.Add("Код_R030", Fields[Валюти_Const.Код_R030].ToString());
                     row.Fields.Add("ВиводитиКурсНаСтартову", (Fields[Валюти_Const.ВиводитиКурсНаСтартову] != DBNull.Value && (bool)Fields[Валюти_Const.ВиводитиКурсНаСтартову]) ? "Так" : "");
@@ -2289,8 +2135,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Валюти_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Валюти_Const.Код,
                     /*Назва*/ Довідники.Валюти_Const.Назва,
+                    /*Код*/ Довідники.Валюти_Const.Код,
                     /*КороткаНазва*/ Довідники.Валюти_Const.КороткаНазва,
                     /*Код_R030*/ Довідники.Валюти_Const.Код_R030,
                     /*ВиводитиКурсНаСтартову*/ Довідники.Валюти_Const.ВиводитиКурсНаСтартову,
@@ -2327,8 +2173,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Валюти_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Валюти_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Валюти_Const.Код].ToString());
                     row.Fields.Add("КороткаНазва", Fields[Довідники.Валюти_Const.КороткаНазва].ToString());
                     row.Fields.Add("Код_R030", Fields[Довідники.Валюти_Const.Код_R030].ToString());
                     row.Fields.Add("ВиводитиКурсНаСтартову", (Fields[Довідники.Валюти_Const.ВиводитиКурсНаСтартову] != DBNull.Value && (bool)Fields[Довідники.Валюти_Const.ВиводитиКурсНаСтартову]) ? "Так" : "");
@@ -2351,30 +2197,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -2396,32 +2246,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -2492,8 +2316,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Валюти_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Валюти_Const.Код,
                     /*Назва*/ Довідники.Валюти_Const.Назва,
+                    /*Код*/ Довідники.Валюти_Const.Код,
                     /*КороткаНазва*/ Довідники.Валюти_Const.КороткаНазва,
                     
                 ]);
@@ -2516,8 +2340,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Валюти_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Валюти_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Валюти_Const.Код].ToString());
                     row.Fields.Add("КороткаНазва", Fields[Валюти_Const.КороткаНазва].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
@@ -2546,8 +2370,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Валюти_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Валюти_Const.Код,
                     /*Назва*/ Довідники.Валюти_Const.Назва,
+                    /*Код*/ Довідники.Валюти_Const.Код,
                     /*КороткаНазва*/ Довідники.Валюти_Const.КороткаНазва,
                     
                 ]);
@@ -2582,8 +2406,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Валюти_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Валюти_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Валюти_Const.Код].ToString());
                     row.Fields.Add("КороткаНазва", Fields[Довідники.Валюти_Const.КороткаНазва].ToString());
                     
                     rows.Add(row);
@@ -2601,37 +2425,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Контрагенти"
-        
+    
     public static class Контрагенти_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -2653,32 +2481,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -2836,8 +2638,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Контрагенти_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Контрагенти_Const.Код,
                     /*Назва*/ Довідники.Контрагенти_Const.Назва,
+                    /*Код*/ Довідники.Контрагенти_Const.Код,
                     /*Постачальник*/ Довідники.Контрагенти_Const.Постачальник,
                     /*Покупець*/ Довідники.Контрагенти_Const.Покупець,
                     
@@ -2865,8 +2667,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Контрагенти_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Контрагенти_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Контрагенти_Const.Код].ToString());
                     row.Fields.Add("Папка", Fields["Папка"].ToString());
                     row.Fields.Add("Постачальник", (Fields[Контрагенти_Const.Постачальник] != DBNull.Value && (bool)Fields[Контрагенти_Const.Постачальник]) ? "Так" : "");
                     row.Fields.Add("Покупець", (Fields[Контрагенти_Const.Покупець] != DBNull.Value && (bool)Fields[Контрагенти_Const.Покупець]) ? "Так" : "");
@@ -2897,8 +2699,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Контрагенти_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Контрагенти_Const.Код,
                     /*Назва*/ Довідники.Контрагенти_Const.Назва,
+                    /*Код*/ Довідники.Контрагенти_Const.Код,
                     /*Постачальник*/ Довідники.Контрагенти_Const.Постачальник,
                     /*Покупець*/ Довідники.Контрагенти_Const.Покупець,
                     
@@ -2938,8 +2740,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Контрагенти_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Контрагенти_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Контрагенти_Const.Код].ToString());
                     row.Fields.Add("Папка", Fields["Папка"].ToString());
                     row.Fields.Add("Постачальник", (Fields[Довідники.Контрагенти_Const.Постачальник] != DBNull.Value && (bool)Fields[Довідники.Контрагенти_Const.Постачальник]) ? "Так" : "");
                     row.Fields.Add("Покупець", (Fields[Довідники.Контрагенти_Const.Покупець] != DBNull.Value && (bool)Fields[Довідники.Контрагенти_Const.Покупець]) ? "Так" : "");
@@ -2962,30 +2764,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -3007,32 +2813,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -3077,8 +2857,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Контрагенти_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Контрагенти_Const.Код,
                     /*Назва*/ Довідники.Контрагенти_Const.Назва,
+                    /*Код*/ Довідники.Контрагенти_Const.Код,
                     
                 ]);
             
@@ -3100,8 +2880,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Контрагенти_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Контрагенти_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Контрагенти_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -3129,8 +2909,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Контрагенти_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Контрагенти_Const.Код,
                     /*Назва*/ Довідники.Контрагенти_Const.Назва,
+                    /*Код*/ Довідники.Контрагенти_Const.Код,
                     
                 ]);
             
@@ -3164,8 +2944,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Контрагенти_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Контрагенти_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Контрагенти_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -3182,37 +2962,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Склади"
-        
+    
     public static class Склади_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -3234,32 +3018,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -3391,8 +3149,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Склади_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Склади_Const.Код,
                     /*Назва*/ Довідники.Склади_Const.Назва,
+                    /*Код*/ Довідники.Склади_Const.Код,
                     /*ТипСкладу*/ Довідники.Склади_Const.ТипСкладу,
                     /*НалаштуванняАдресногоЗберігання*/ Довідники.Склади_Const.НалаштуванняАдресногоЗберігання,
                     
@@ -3416,8 +3174,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Склади_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Склади_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Склади_Const.Код].ToString());
                     row.Fields.Add("ТипСкладу", Перелічення.ПсевдонімиПерелічення.ТипиСкладів_Alias((Перелічення.ТипиСкладів)(Fields[Склади_Const.ТипСкладу] != DBNull.Value ? Fields[Склади_Const.ТипСкладу] : 0) ));
                     row.Fields.Add("НалаштуванняАдресногоЗберігання", Перелічення.ПсевдонімиПерелічення.НалаштуванняАдресногоЗберігання_Alias((Перелічення.НалаштуванняАдресногоЗберігання)(Fields[Склади_Const.НалаштуванняАдресногоЗберігання] != DBNull.Value ? Fields[Склади_Const.НалаштуванняАдресногоЗберігання] : 0) ));
                     
@@ -3447,8 +3205,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Склади_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Склади_Const.Код,
                     /*Назва*/ Довідники.Склади_Const.Назва,
+                    /*Код*/ Довідники.Склади_Const.Код,
                     /*ТипСкладу*/ Довідники.Склади_Const.ТипСкладу,
                     /*НалаштуванняАдресногоЗберігання*/ Довідники.Склади_Const.НалаштуванняАдресногоЗберігання,
                     
@@ -3484,8 +3242,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Склади_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Склади_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Склади_Const.Код].ToString());
                     row.Fields.Add("ТипСкладу", Перелічення.ПсевдонімиПерелічення.ТипиСкладів_Alias((Перелічення.ТипиСкладів)(Fields[Довідники.Склади_Const.ТипСкладу] != DBNull.Value ? Fields[Довідники.Склади_Const.ТипСкладу] : 0) ));
                     row.Fields.Add("НалаштуванняАдресногоЗберігання", Перелічення.ПсевдонімиПерелічення.НалаштуванняАдресногоЗберігання_Alias((Перелічення.НалаштуванняАдресногоЗберігання)(Fields[Довідники.Склади_Const.НалаштуванняАдресногоЗберігання] != DBNull.Value ? Fields[Довідники.Склади_Const.НалаштуванняАдресногоЗберігання] : 0) ));
                     
@@ -3507,30 +3265,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -3552,32 +3314,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -3622,8 +3358,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Склади_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Склади_Const.Код,
                     /*Назва*/ Довідники.Склади_Const.Назва,
+                    /*Код*/ Довідники.Склади_Const.Код,
                     
                 ]);
             
@@ -3645,8 +3381,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Склади_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Склади_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Склади_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -3674,8 +3410,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Склади_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Склади_Const.Код,
                     /*Назва*/ Довідники.Склади_Const.Назва,
+                    /*Код*/ Довідники.Склади_Const.Код,
                     
                 ]);
             
@@ -3709,8 +3445,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Склади_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Склади_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Склади_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -3727,37 +3463,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ВидиЦін"
-        
+    
     public static class ВидиЦін_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -3779,32 +3519,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -3899,8 +3613,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиЦін_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиЦін_Const.Код,
                     /*Назва*/ Довідники.ВидиЦін_Const.Назва,
+                    /*Код*/ Довідники.ВидиЦін_Const.Код,
                     
                 ]);
             
@@ -3926,8 +3640,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ВидиЦін_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ВидиЦін_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ВидиЦін_Const.Код].ToString());
                     row.Fields.Add("Валюта", Fields["Валюта"].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
@@ -3956,8 +3670,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиЦін_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиЦін_Const.Код,
                     /*Назва*/ Довідники.ВидиЦін_Const.Назва,
+                    /*Код*/ Довідники.ВидиЦін_Const.Код,
                     
                 ]);
             
@@ -3995,8 +3709,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ВидиЦін_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ВидиЦін_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ВидиЦін_Const.Код].ToString());
                     row.Fields.Add("Валюта", Fields["Валюта"].ToString());
                     
                     rows.Add(row);
@@ -4017,49 +3731,27 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -4067,177 +3759,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
         
-            { /* Пуста колонка для заповнення вільного простору */
-                ColumnViewColumn column = ColumnViewColumn.New(null, null);
-                column.Resizable = true;
-                column.Expand = true;
-                form.Grid.AppendColumn(column);
-            }
-  
-        }
-
-        public static void CreateFilter(DirectoryFormJournalBase form)
-        {
-            
-        }
-
-        public static async Task UpdateRecords(DirectoryFormJournalBase form)
-        {
-            List<ObjectChanged> records = [];
-            lock (form.Loсked)
-            {
-                while(form.RecordsChangedQueue.Count > 0) //Видобуваю все із черги
-                    records.AddRange(form.RecordsChangedQueue.Dequeue());
-            }
-
-            if (records.Count == 0) return;
-
-            //Словник для швидкого пошуку
-            Dictionary<Guid, DirectoryRowJournal> storeMap = [];
-            MultiSelection model = (MultiSelection)form.Grid.Model;
-            for (uint i = 0; i < model.GetNItems(); i++)
-            {
-                if (model.GetObject(i) is DirectoryRowJournal item) 
-                    storeMap.TryAdd(item.UniqueID.UGuid, item);
-                }
-            
-            /* Вибірка */
-            Довідники.ВидиЦін_Select ВидиЦін_Select = new();
-            ВидиЦін_Select.QuerySelect.Field.AddRange(
-                [
-                    "deletion_label",
-                    /*Назва*/ Довідники.ВидиЦін_Const.Назва,
-                    
-                ]);
-            
-                    /* Сортування */
-                    ВидиЦін_Select.QuerySelect.Order.Add(Довідники.ВидиЦін_Const.Назва, SelectOrder.ASC);
-                
-
-            /* Відбори */
-            ВидиЦін_Select.QuerySelect.Where.Add(new Where("uid", Comparison.IN, "'" + string.Join("', '", records.Select(x => x.Uid)) + "'", true));
-
-            
-            await ВидиЦін_Select.Select();
-            while (ВидиЦін_Select.MoveNext())
-            {
-                Довідники.ВидиЦін_Pointer? curr = ВидиЦін_Select.Current;
-                if (curr != null)
-                {
-                    Dictionary<string, object> Fields = curr.Fields;
-                    DirectoryRowJournal row = DirectoryRowJournal.New();
-                    row.UniqueID = curr.UniqueID;
-                    row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Назва", Fields[ВидиЦін_Const.Назва].ToString());
-                    
-                    if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
-                    {
-                        rowUp.DeletionLabel = row.DeletionLabel;
-                        rowUp.Fields = row.Fields;
-                        rowUp.OnUpdate();
-                    }
-                    else if (records.Find(x => x.Uid.Equals(curr.UniqueID.UGuid))?.Type == TypeObjectChanged.Add)
-                        form.Store.Append(row);
-                }
-            }
-        }
-
-        
-
-        public static async Task LoadRecords(DirectoryFormJournalBase form)
-        {
-            form.BeforeLoadRecords();
-
-            //Вибраний елемент
-            UniqueID? unigueIDSelect = form.SelectPointerItem ?? form.DirectoryPointerItem;
-
-            /* Вибірка */
-            Довідники.ВидиЦін_Select ВидиЦін_Select = new();
-            ВидиЦін_Select.QuerySelect.Field.AddRange(
-                [
-                    "deletion_label",
-                    /*Назва*/ Довідники.ВидиЦін_Const.Назва,
-                    
-                ]);
-            
-                    /* Сортування */
-                    ВидиЦін_Select.QuerySelect.Order.Add(Довідники.ВидиЦін_Const.Назва, SelectOrder.ASC);
-                
-
-            /* Відбори */
-            if (form.WhereList != null) ВидиЦін_Select.QuerySelect.Where.AddRange(form.WhereList);
-
-            /* Додатковий відбір Parent */
-            if (form.ParentWhereList != null && !form.IsUseHierarchy() && form.TypeWhereState == InterfaceGtk4.FormJournal.TypeWhere.Standart)
-                ВидиЦін_Select.QuerySelect.Where.AddRange(form.ParentWhereList);
-
-            
-            /* Cторінки */
-            await form.SplitPages(ВидиЦін_Select.SplitSelectToPages, ВидиЦін_Select.QuerySelect, unigueIDSelect);
-            uint selectPosition = 0;
-                
-            await ВидиЦін_Select.Select();
-            List<DirectoryRowJournal> rows = new(ВидиЦін_Select.Count());
-
-            
-
-            while (ВидиЦін_Select.MoveNext())
-            {
-                Довідники.ВидиЦін_Pointer? curr = ВидиЦін_Select.Current;
-                if (curr != null)
-                {
-                    Dictionary<string, object> Fields = curr.Fields;
-                    DirectoryRowJournal row = DirectoryRowJournal.New();
-                    row.UniqueID = curr.UniqueID;
-                    row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Назва", Fields[Довідники.ВидиЦін_Const.Назва].ToString());
-                    
-                    rows.Add(row);
-                    if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
-                        
-                }
-            }
-            form.Store.Splice(0, form.Store.GetNItems(), [.. rows], (uint)rows.Count);
-            
-            form.AfterLoadRecords(selectPosition);
-                
-        }
-    }
-        
-    #endregion
-    
-    #region DIRECTORY "ВидиЦінПостачальників"
-        
-    public static class ВидиЦінПостачальників_Записи
-    {
-        
-        public static void AddColumn(DirectoryFormJournalBase form)
-        { 
-            
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -4264,7 +3785,186 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
         
-            //Назва: Назва, "Назва"
+            { /* Пуста колонка для заповнення вільного простору */
+                ColumnViewColumn column = ColumnViewColumn.New(null, null);
+                column.Resizable = true;
+                column.Expand = true;
+                form.Grid.AppendColumn(column);
+            }
+  
+        }
+
+        public static void CreateFilter(DirectoryFormJournalBase form)
+        {
+            
+        }
+
+        public static async Task UpdateRecords(DirectoryFormJournalBase form)
+        {
+            List<ObjectChanged> records = [];
+            lock (form.Loсked)
+            {
+                while(form.RecordsChangedQueue.Count > 0) //Видобуваю все із черги
+                    records.AddRange(form.RecordsChangedQueue.Dequeue());
+            }
+
+            if (records.Count == 0) return;
+
+            //Словник для швидкого пошуку
+            Dictionary<Guid, DirectoryRowJournal> storeMap = [];
+            MultiSelection model = (MultiSelection)form.Grid.Model;
+            for (uint i = 0; i < model.GetNItems(); i++)
+            {
+                if (model.GetObject(i) is DirectoryRowJournal item) 
+                    storeMap.TryAdd(item.UniqueID.UGuid, item);
+                }
+            
+            /* Вибірка */
+            Довідники.ВидиЦін_Select ВидиЦін_Select = new();
+            ВидиЦін_Select.QuerySelect.Field.AddRange(
+                [
+                    "deletion_label",
+                    /*Назва*/ Довідники.ВидиЦін_Const.Назва,
+                    /*Код*/ Довідники.ВидиЦін_Const.Код,
+                    
+                ]);
+            
+                    /* Сортування */
+                    ВидиЦін_Select.QuerySelect.Order.Add(Довідники.ВидиЦін_Const.Назва, SelectOrder.ASC);
+                
+
+            /* Відбори */
+            ВидиЦін_Select.QuerySelect.Where.Add(new Where("uid", Comparison.IN, "'" + string.Join("', '", records.Select(x => x.Uid)) + "'", true));
+
+            
+            await ВидиЦін_Select.Select();
+            while (ВидиЦін_Select.MoveNext())
+            {
+                Довідники.ВидиЦін_Pointer? curr = ВидиЦін_Select.Current;
+                if (curr != null)
+                {
+                    Dictionary<string, object> Fields = curr.Fields;
+                    DirectoryRowJournal row = DirectoryRowJournal.New();
+                    row.UniqueID = curr.UniqueID;
+                    row.DeletionLabel = (bool)Fields["deletion_label"];
+                    row.Fields.Add("Назва", Fields[ВидиЦін_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ВидиЦін_Const.Код].ToString());
+                    
+                    if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
+                    {
+                        rowUp.DeletionLabel = row.DeletionLabel;
+                        rowUp.Fields = row.Fields;
+                        rowUp.OnUpdate();
+                    }
+                    else if (records.Find(x => x.Uid.Equals(curr.UniqueID.UGuid))?.Type == TypeObjectChanged.Add)
+                        form.Store.Append(row);
+                }
+            }
+        }
+
+        
+
+        public static async Task LoadRecords(DirectoryFormJournalBase form)
+        {
+            form.BeforeLoadRecords();
+
+            //Вибраний елемент
+            UniqueID? unigueIDSelect = form.SelectPointerItem ?? form.DirectoryPointerItem;
+
+            /* Вибірка */
+            Довідники.ВидиЦін_Select ВидиЦін_Select = new();
+            ВидиЦін_Select.QuerySelect.Field.AddRange(
+                [
+                    "deletion_label",
+                    /*Назва*/ Довідники.ВидиЦін_Const.Назва,
+                    /*Код*/ Довідники.ВидиЦін_Const.Код,
+                    
+                ]);
+            
+                    /* Сортування */
+                    ВидиЦін_Select.QuerySelect.Order.Add(Довідники.ВидиЦін_Const.Назва, SelectOrder.ASC);
+                
+
+            /* Відбори */
+            if (form.WhereList != null) ВидиЦін_Select.QuerySelect.Where.AddRange(form.WhereList);
+
+            /* Додатковий відбір Parent */
+            if (form.ParentWhereList != null && !form.IsUseHierarchy() && form.TypeWhereState == InterfaceGtk4.FormJournal.TypeWhere.Standart)
+                ВидиЦін_Select.QuerySelect.Where.AddRange(form.ParentWhereList);
+
+            
+            /* Cторінки */
+            await form.SplitPages(ВидиЦін_Select.SplitSelectToPages, ВидиЦін_Select.QuerySelect, unigueIDSelect);
+            uint selectPosition = 0;
+                
+            await ВидиЦін_Select.Select();
+            List<DirectoryRowJournal> rows = new(ВидиЦін_Select.Count());
+
+            
+
+            while (ВидиЦін_Select.MoveNext())
+            {
+                Довідники.ВидиЦін_Pointer? curr = ВидиЦін_Select.Current;
+                if (curr != null)
+                {
+                    Dictionary<string, object> Fields = curr.Fields;
+                    DirectoryRowJournal row = DirectoryRowJournal.New();
+                    row.UniqueID = curr.UniqueID;
+                    row.DeletionLabel = (bool)Fields["deletion_label"];
+                    row.Fields.Add("Назва", Fields[Довідники.ВидиЦін_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ВидиЦін_Const.Код].ToString());
+                    
+                    rows.Add(row);
+                    if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
+                        
+                }
+            }
+            form.Store.Splice(0, form.Store.GetNItems(), [.. rows], (uint)rows.Count);
+            
+            form.AfterLoadRecords(selectPosition);
+                
+        }
+    }
+        
+    #endregion
+    
+    #region DIRECTORY "ВидиЦінПостачальників"
+    
+    public static class ВидиЦінПостачальників_Записи
+    {
+        
+        public static void AddColumn(DirectoryFormJournalBase form)
+        { 
+            
+            //Image+Label
+            {
+                SignalListItemFactory factory = SignalListItemFactory.New();
+                factory.OnSetup += (_, args) =>
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    listItem.SetChild(ImageLabelTablePartCell.New());
+                };
+                factory.OnBind += (_, args) =>
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
+                };
+                factory.OnUnbind += (_, args) =>
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    if (listItem.Item is DirectoryRowJournal row)
+                        row.Update["#image+label"] = null;
+                };
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
+                form.Grid.AppendColumn(column);
+            }
+        
+            //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
@@ -4276,15 +3976,15 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                        (row.Update["Код"] = ()=> cell.SetText(row.Fields["Код"])).Invoke();
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["Код"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -4329,8 +4029,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиЦінПостачальників_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиЦінПостачальників_Const.Код,
                     /*Назва*/ Довідники.ВидиЦінПостачальників_Const.Назва,
+                    /*Код*/ Довідники.ВидиЦінПостачальників_Const.Код,
                     
                 ]);
             
@@ -4352,8 +4052,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ВидиЦінПостачальників_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ВидиЦінПостачальників_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ВидиЦінПостачальників_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -4381,8 +4081,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиЦінПостачальників_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиЦінПостачальників_Const.Код,
                     /*Назва*/ Довідники.ВидиЦінПостачальників_Const.Назва,
+                    /*Код*/ Довідники.ВидиЦінПостачальників_Const.Код,
                     
                 ]);
             
@@ -4416,8 +4116,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ВидиЦінПостачальників_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ВидиЦінПостачальників_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ВидиЦінПостачальників_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -4434,37 +4134,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Користувачі"
-        
+    
     public static class Користувачі_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                column.FixedWidth = 500;
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -4488,32 +4192,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
                 column.Resizable = true;
                 
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
-                column.Resizable = true;
-                column.FixedWidth = 500;
                 form.Grid.AppendColumn(column);
             }
         
@@ -4556,8 +4234,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Користувачі_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Користувачі_Const.Код,
                     /*Назва*/ Довідники.Користувачі_Const.Назва,
+                    /*Код*/ Довідники.Користувачі_Const.Код,
                     
                 ]);
             
@@ -4579,8 +4257,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Користувачі_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Користувачі_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Користувачі_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -4608,8 +4286,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Користувачі_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Користувачі_Const.Код,
                     /*Назва*/ Довідники.Користувачі_Const.Назва,
+                    /*Код*/ Довідники.Користувачі_Const.Код,
                     
                 ]);
             
@@ -4643,8 +4321,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Користувачі_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Користувачі_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Користувачі_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -4661,37 +4339,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ФізичніОсоби"
-        
+    
     public static class ФізичніОсоби_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -4713,32 +4395,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -4783,8 +4439,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ФізичніОсоби_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ФізичніОсоби_Const.Код,
                     /*Назва*/ Довідники.ФізичніОсоби_Const.Назва,
+                    /*Код*/ Довідники.ФізичніОсоби_Const.Код,
                     
                 ]);
             
@@ -4806,8 +4462,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ФізичніОсоби_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ФізичніОсоби_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ФізичніОсоби_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -4835,8 +4491,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ФізичніОсоби_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ФізичніОсоби_Const.Код,
                     /*Назва*/ Довідники.ФізичніОсоби_Const.Назва,
+                    /*Код*/ Довідники.ФізичніОсоби_Const.Код,
                     
                 ]);
             
@@ -4870,8 +4526,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ФізичніОсоби_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ФізичніОсоби_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ФізичніОсоби_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -4888,7 +4544,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "СтруктураПідприємства"
-        
+    
     public static class СтруктураПідприємства_Записи
     {
         
@@ -4898,14 +4554,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //TreeExpander and Image
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =>
@@ -4914,15 +4570,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (listItem.GetChild() is TreeExpander expander && listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
-                            (row.Update["#tree_image"] = ()=> 
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
+                            (row.Update["#tree+image+label"] = ()=> { 
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["Назва"]);
                             }).Invoke();
                     }
                 };
@@ -4931,14 +4586,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["#tree_image"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -4960,32 +4615,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -5117,8 +4746,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             СтруктураПідприємства_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.СтруктураПідприємства_Const.Код,
                     /*Назва*/ Довідники.СтруктураПідприємства_Const.Назва,
+                    /*Код*/ Довідники.СтруктураПідприємства_Const.Код,
                     
                 ]);
             
@@ -5148,8 +4777,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[СтруктураПідприємства_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[СтруктураПідприємства_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[СтруктураПідприємства_Const.Код].ToString());
                     row.Fields.Add("Склад", Fields["Склад"].ToString());
                     row.Fields.Add("Категорія", Fields["Категорія"].ToString());
                     
@@ -5171,8 +4800,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static DirectoryHierarchicalRow LoadEmptyChildren(DirectoryFormJournalBase form)
         {
             DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
-            row.Fields.Add("Код", null);
             row.Fields.Add("Назва", null);
+            row.Fields.Add("Код", null);
             row.Fields.Add("Склад", null);
             row.Fields.Add("Категорія", null);
             
@@ -5188,8 +4817,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 [
                     "deletion_label",
                     /* + parent */ Довідники.СтруктураПідприємства_Const.Родич,
-                        /*Код*/ Довідники.СтруктураПідприємства_Const.Код,
-                    /*Назва*/ Довідники.СтруктураПідприємства_Const.Назва,
+                        /*Назва*/ Довідники.СтруктураПідприємства_Const.Назва,
+                    /*Код*/ Довідники.СтруктураПідприємства_Const.Код,
                     
                 ]);
             
@@ -5225,8 +4854,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
                     row.Parent = new UniqueID(Fields[Довідники.СтруктураПідприємства_Const.Родич]);
-                    row.Fields.Add("Код", Fields[Довідники.СтруктураПідприємства_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.СтруктураПідприємства_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.СтруктураПідприємства_Const.Код].ToString());
                     row.Fields.Add("Склад", Fields["Склад"].ToString());
                     row.Fields.Add("Категорія", Fields["Категорія"].ToString());
                     
@@ -5252,8 +4881,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             СтруктураПідприємства_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.СтруктураПідприємства_Const.Код,
                     /*Назва*/ Довідники.СтруктураПідприємства_Const.Назва,
+                    /*Код*/ Довідники.СтруктураПідприємства_Const.Код,
                     
                 ]);
             
@@ -5305,8 +4934,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.СтруктураПідприємства_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.СтруктураПідприємства_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.СтруктураПідприємства_Const.Код].ToString());
                     row.Fields.Add("Склад", Fields["Склад"].ToString());
                     row.Fields.Add("Категорія", Fields["Категорія"].ToString());
                     
@@ -5341,37 +4970,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "КраїниСвіту"
-        
+    
     public static class КраїниСвіту_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -5393,32 +5026,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -5463,8 +5070,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             КраїниСвіту_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.КраїниСвіту_Const.Код,
                     /*Назва*/ Довідники.КраїниСвіту_Const.Назва,
+                    /*Код*/ Довідники.КраїниСвіту_Const.Код,
                     
                 ]);
             
@@ -5486,8 +5093,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[КраїниСвіту_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[КраїниСвіту_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[КраїниСвіту_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -5515,8 +5122,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             КраїниСвіту_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.КраїниСвіту_Const.Код,
                     /*Назва*/ Довідники.КраїниСвіту_Const.Назва,
+                    /*Код*/ Довідники.КраїниСвіту_Const.Код,
                     
                 ]);
             
@@ -5550,8 +5157,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.КраїниСвіту_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.КраїниСвіту_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.КраїниСвіту_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -5568,37 +5175,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Файли"
-        
+    
     public static class Файли_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -5620,32 +5231,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -5768,8 +5353,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Файли_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Файли_Const.Код,
                     /*Назва*/ Довідники.Файли_Const.Назва,
+                    /*Код*/ Довідники.Файли_Const.Код,
                     /*НазваФайлу*/ Довідники.Файли_Const.НазваФайлу,
                     /*Розмір*/ Довідники.Файли_Const.Розмір,
                     /*ДатаСтворення*/ Довідники.Файли_Const.ДатаСтворення,
@@ -5794,8 +5379,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Файли_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Файли_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Файли_Const.Код].ToString());
                     row.Fields.Add("НазваФайлу", Fields[Файли_Const.НазваФайлу].ToString());
                     row.Fields.Add("Розмір", Fields[Файли_Const.Розмір].ToString());
                     row.Fields.Add("ДатаСтворення", Fields[Файли_Const.ДатаСтворення].ToString());
@@ -5826,8 +5411,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Файли_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Файли_Const.Код,
                     /*Назва*/ Довідники.Файли_Const.Назва,
+                    /*Код*/ Довідники.Файли_Const.Код,
                     /*НазваФайлу*/ Довідники.Файли_Const.НазваФайлу,
                     /*Розмір*/ Довідники.Файли_Const.Розмір,
                     /*ДатаСтворення*/ Довідники.Файли_Const.ДатаСтворення,
@@ -5864,8 +5449,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Файли_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Файли_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Файли_Const.Код].ToString());
                     row.Fields.Add("НазваФайлу", Fields[Довідники.Файли_Const.НазваФайлу].ToString());
                     row.Fields.Add("Розмір", Fields[Довідники.Файли_Const.Розмір].ToString());
                     row.Fields.Add("ДатаСтворення", Fields[Довідники.Файли_Const.ДатаСтворення].ToString());
@@ -5888,31 +5473,35 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
-            //Назва: Назва, "Назва"
+        
+            //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
@@ -5924,15 +5513,15 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                        (row.Update["Код"] = ()=> cell.SetText(row.Fields["Код"])).Invoke();
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["Код"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -5978,6 +5567,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 [
                     "deletion_label",
                     /*Назва*/ Довідники.Файли_Const.Назва,
+                    /*Код*/ Довідники.Файли_Const.Код,
                     
                 ]);
             
@@ -6000,6 +5590,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
                     row.Fields.Add("Назва", Fields[Файли_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Файли_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -6028,6 +5619,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 [
                     "deletion_label",
                     /*Назва*/ Довідники.Файли_Const.Назва,
+                    /*Код*/ Довідники.Файли_Const.Код,
                     
                 ]);
             
@@ -6062,6 +5654,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
                     row.Fields.Add("Назва", Fields[Довідники.Файли_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Файли_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -6078,37 +5671,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ХарактеристикиНоменклатури"
-        
+    
     public static class ХарактеристикиНоменклатури_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -6156,32 +5753,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Номенклатура"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Номенклатура", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -6304,8 +5875,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ХарактеристикиНоменклатури_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ХарактеристикиНоменклатури_Const.Код,
                     /*Назва*/ Довідники.ХарактеристикиНоменклатури_Const.Назва,
+                    /*Код*/ Довідники.ХарактеристикиНоменклатури_Const.Код,
                     
                 ]);
             
@@ -6340,9 +5911,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
+                    row.Fields.Add("Назва", Fields[ХарактеристикиНоменклатури_Const.Назва].ToString());
                     row.Fields.Add("Код", Fields[ХарактеристикиНоменклатури_Const.Код].ToString());
                     row.Fields.Add("Номенклатура", Fields["Номенклатура"].ToString());
-                    row.Fields.Add("Назва", Fields[ХарактеристикиНоменклатури_Const.Назва].ToString());
                     row.Fields.Add("Залишки", Fields["Залишки"].ToString());
                     row.Fields.Add("ВРезерві", Fields["ВРезерві"].ToString());
                     row.Fields.Add("ВРезервіПідЗамовлення", Fields["ВРезервіПідЗамовлення"].ToString());
@@ -6373,8 +5944,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ХарактеристикиНоменклатури_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ХарактеристикиНоменклатури_Const.Код,
                     /*Назва*/ Довідники.ХарактеристикиНоменклатури_Const.Назва,
+                    /*Код*/ Довідники.ХарактеристикиНоменклатури_Const.Код,
                     
                 ]);
             
@@ -6425,9 +5996,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
+                    row.Fields.Add("Назва", Fields[Довідники.ХарактеристикиНоменклатури_Const.Назва].ToString());
                     row.Fields.Add("Код", Fields[Довідники.ХарактеристикиНоменклатури_Const.Код].ToString());
                     row.Fields.Add("Номенклатура", Fields["Номенклатура"].ToString());
-                    row.Fields.Add("Назва", Fields[Довідники.ХарактеристикиНоменклатури_Const.Назва].ToString());
                     row.Fields.Add("Залишки", Fields["Залишки"].ToString() ?? "");
                     row.Fields.Add("ВРезерві", Fields["ВРезерві"].ToString() ?? "");
                     row.Fields.Add("ВРезервіПідЗамовлення", Fields["ВРезервіПідЗамовлення"].ToString() ?? "");
@@ -6447,7 +6018,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Номенклатура_Папки"
-        
+    
     public static class Номенклатура_Папки_Записи
     {
         
@@ -6457,14 +6028,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //TreeExpander and Image
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =>
@@ -6473,15 +6044,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (listItem.GetChild() is TreeExpander expander && listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
-                            (row.Update["#tree_image"] = ()=> 
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
+                            (row.Update["#tree+image+label"] = ()=> { 
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["Назва"]);
                             }).Invoke();
                     }
                 };
@@ -6490,33 +6060,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["#tree_image"] = null;
-                };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                column.Resizable = true;
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Назва"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -6787,14 +6331,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //TreeExpander and Image
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =>
@@ -6803,15 +6347,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (listItem.GetChild() is TreeExpander expander && listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
-                            (row.Update["#tree_image"] = ()=> 
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
+                            (row.Update["#tree+image+label"] = ()=> { 
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["Назва"]);
                             }).Invoke();
                     }
                 };
@@ -6820,33 +6363,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["#tree_image"] = null;
-                };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                column.Resizable = true;
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Назва"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -7111,7 +6628,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Контрагенти_Папки"
-        
+    
     public static class Контрагенти_Папки_Записи
     {
         
@@ -7121,14 +6638,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //TreeExpander and Image
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =>
@@ -7137,15 +6654,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (listItem.GetChild() is TreeExpander expander && listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
-                            (row.Update["#tree_image"] = ()=> 
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
+                            (row.Update["#tree+image+label"] = ()=> { 
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["Назва"]);
                             }).Invoke();
                     }
                 };
@@ -7154,33 +6670,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["#tree_image"] = null;
-                };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                column.Resizable = true;
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Назва"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -7445,7 +6935,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Склади_Папки"
-        
+    
     public static class Склади_Папки_Записи
     {
         
@@ -7455,14 +6945,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //TreeExpander and Image
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =>
@@ -7471,15 +6961,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (listItem.GetChild() is TreeExpander expander && listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
-                            (row.Update["#tree_image"] = ()=> 
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
+                            (row.Update["#tree+image+label"] = ()=> { 
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["Назва"]);
                             }).Invoke();
                     }
                 };
@@ -7488,33 +6977,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["#tree_image"] = null;
-                };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                column.Resizable = true;
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Назва"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -7779,37 +7242,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Каси"
-        
+    
     public static class Каси_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -7831,32 +7298,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -7977,8 +7418,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Каси_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Каси_Const.Код,
                     /*Назва*/ Довідники.Каси_Const.Назва,
+                    /*Код*/ Довідники.Каси_Const.Код,
                     
                 ]);
             
@@ -8007,8 +7448,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Каси_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Каси_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Каси_Const.Код].ToString());
                     row.Fields.Add("Валюта", Fields["Валюта"].ToString());
                     row.Fields.Add("Залишок", Fields["Залишок"].ToString());
                     
@@ -8038,8 +7479,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Каси_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Каси_Const.Код,
                     /*Назва*/ Довідники.Каси_Const.Назва,
+                    /*Код*/ Довідники.Каси_Const.Код,
                     
                 ]);
             
@@ -8080,8 +7521,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Каси_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Каси_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Каси_Const.Код].ToString());
                     row.Fields.Add("Валюта", Fields["Валюта"].ToString());
                     row.Fields.Add("Залишок", Fields["Залишок"].ToString() ?? "");
                     
@@ -8103,30 +7544,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -8148,32 +7593,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -8244,8 +7663,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Каси_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Каси_Const.Код,
                     /*Назва*/ Довідники.Каси_Const.Назва,
+                    /*Код*/ Довідники.Каси_Const.Код,
                     
                 ]);
             
@@ -8271,8 +7690,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Каси_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Каси_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Каси_Const.Код].ToString());
                     row.Fields.Add("Валюта", Fields["Валюта"].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
@@ -8301,8 +7720,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Каси_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Каси_Const.Код,
                     /*Назва*/ Довідники.Каси_Const.Назва,
+                    /*Код*/ Довідники.Каси_Const.Код,
                     
                 ]);
             
@@ -8340,8 +7759,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Каси_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Каси_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Каси_Const.Код].ToString());
                     row.Fields.Add("Валюта", Fields["Валюта"].ToString());
                     
                     rows.Add(row);
@@ -8359,37 +7778,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "БанківськіРахункиОрганізацій"
-        
+    
     public static class БанківськіРахункиОрганізацій_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -8411,32 +7834,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -8531,8 +7928,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             БанківськіРахункиОрганізацій_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.БанківськіРахункиОрганізацій_Const.Код,
                     /*Назва*/ Довідники.БанківськіРахункиОрганізацій_Const.Назва,
+                    /*Код*/ Довідники.БанківськіРахункиОрганізацій_Const.Код,
                     
                 ]);
             
@@ -8558,8 +7955,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[БанківськіРахункиОрганізацій_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[БанківськіРахункиОрганізацій_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[БанківськіРахункиОрганізацій_Const.Код].ToString());
                     row.Fields.Add("Валюта", Fields["Валюта"].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
@@ -8588,8 +7985,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             БанківськіРахункиОрганізацій_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.БанківськіРахункиОрганізацій_Const.Код,
                     /*Назва*/ Довідники.БанківськіРахункиОрганізацій_Const.Назва,
+                    /*Код*/ Довідники.БанківськіРахункиОрганізацій_Const.Код,
                     
                 ]);
             
@@ -8627,8 +8024,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.БанківськіРахункиОрганізацій_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.БанківськіРахункиОрганізацій_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.БанківськіРахункиОрганізацій_Const.Код].ToString());
                     row.Fields.Add("Валюта", Fields["Валюта"].ToString());
                     
                     rows.Add(row);
@@ -8646,37 +8043,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ДоговориКонтрагентів"
-        
+    
     public static class ДоговориКонтрагентів_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -8698,32 +8099,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -8855,8 +8230,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ДоговориКонтрагентів_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ДоговориКонтрагентів_Const.Код,
                     /*Назва*/ Довідники.ДоговориКонтрагентів_Const.Назва,
+                    /*Код*/ Довідники.ДоговориКонтрагентів_Const.Код,
                     /*ТипДоговору*/ Довідники.ДоговориКонтрагентів_Const.ТипДоговору,
                     
                 ]);
@@ -8883,8 +8258,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ДоговориКонтрагентів_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ДоговориКонтрагентів_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ДоговориКонтрагентів_Const.Код].ToString());
                     row.Fields.Add("Контрагент", Fields["Контрагент"].ToString());
                     row.Fields.Add("ТипДоговору", Перелічення.ПсевдонімиПерелічення.ТипДоговорів_Alias((Перелічення.ТипДоговорів)(Fields[ДоговориКонтрагентів_Const.ТипДоговору] != DBNull.Value ? Fields[ДоговориКонтрагентів_Const.ТипДоговору] : 0) ));
                     
@@ -8914,8 +8289,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ДоговориКонтрагентів_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ДоговориКонтрагентів_Const.Код,
                     /*Назва*/ Довідники.ДоговориКонтрагентів_Const.Назва,
+                    /*Код*/ Довідники.ДоговориКонтрагентів_Const.Код,
                     /*ТипДоговору*/ Довідники.ДоговориКонтрагентів_Const.ТипДоговору,
                     
                 ]);
@@ -8958,8 +8333,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ДоговориКонтрагентів_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ДоговориКонтрагентів_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ДоговориКонтрагентів_Const.Код].ToString());
                     row.Fields.Add("Контрагент", Fields["Контрагент"].ToString());
                     row.Fields.Add("ТипДоговору", Перелічення.ПсевдонімиПерелічення.ТипДоговорів_Alias((Перелічення.ТипДоговорів)(Fields[Довідники.ДоговориКонтрагентів_Const.ТипДоговору] != DBNull.Value ? Fields[Довідники.ДоговориКонтрагентів_Const.ТипДоговору] : 0) ));
                     
@@ -8981,49 +8356,27 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -9241,37 +8594,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "БанківськіРахункиКонтрагентів"
-        
+    
     public static class БанківськіРахункиКонтрагентів_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -9293,32 +8650,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -9413,8 +8744,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             БанківськіРахункиКонтрагентів_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.БанківськіРахункиКонтрагентів_Const.Код,
                     /*Назва*/ Довідники.БанківськіРахункиКонтрагентів_Const.Назва,
+                    /*Код*/ Довідники.БанківськіРахункиКонтрагентів_Const.Код,
                     
                 ]);
             
@@ -9440,8 +8771,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[БанківськіРахункиКонтрагентів_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[БанківськіРахункиКонтрагентів_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[БанківськіРахункиКонтрагентів_Const.Код].ToString());
                     row.Fields.Add("Валюта", Fields["Валюта"].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
@@ -9470,8 +8801,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             БанківськіРахункиКонтрагентів_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.БанківськіРахункиКонтрагентів_Const.Код,
                     /*Назва*/ Довідники.БанківськіРахункиКонтрагентів_Const.Назва,
+                    /*Код*/ Довідники.БанківськіРахункиКонтрагентів_Const.Код,
                     
                 ]);
             
@@ -9509,8 +8840,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.БанківськіРахункиКонтрагентів_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.БанківськіРахункиКонтрагентів_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.БанківськіРахункиКонтрагентів_Const.Код].ToString());
                     row.Fields.Add("Валюта", Fields["Валюта"].ToString());
                     
                     rows.Add(row);
@@ -9528,56 +8859,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "СтаттяРухуКоштів"
-        
+    
     public static class СтаттяРухуКоштів_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -9839,56 +9148,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "СеріїНоменклатури"
-        
+    
     public static class СеріїНоменклатури_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Номер"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Номер, "Номер"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Номер"] = ()=> cell.SetText(row.Fields["Номер"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Номер"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Номер", factory);
                 column.Resizable = true;
@@ -10036,56 +9323,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ПартіяТоварівКомпозит"
-        
+    
     public static class ПартіяТоварівКомпозит_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -10462,49 +9727,27 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -10682,37 +9925,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ВидиЗапасів"
-        
+    
     public static class ВидиЗапасів_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -10734,32 +9981,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -10804,8 +10025,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиЗапасів_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиЗапасів_Const.Код,
                     /*Назва*/ Довідники.ВидиЗапасів_Const.Назва,
+                    /*Код*/ Довідники.ВидиЗапасів_Const.Код,
                     
                 ]);
             
@@ -10827,8 +10048,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ВидиЗапасів_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ВидиЗапасів_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ВидиЗапасів_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -10856,8 +10077,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиЗапасів_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиЗапасів_Const.Код,
                     /*Назва*/ Довідники.ВидиЗапасів_Const.Назва,
+                    /*Код*/ Довідники.ВидиЗапасів_Const.Код,
                     
                 ]);
             
@@ -10891,8 +10112,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ВидиЗапасів_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ВидиЗапасів_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ВидиЗапасів_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -10909,37 +10130,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Банки"
-        
+    
     public static class Банки_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -10961,32 +10186,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -11473,8 +10672,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Банки_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Банки_Const.Код,
                     /*Назва*/ Довідники.Банки_Const.Назва,
+                    /*Код*/ Довідники.Банки_Const.Код,
                     /*ПовнаНазва*/ Довідники.Банки_Const.ПовнаНазва,
                     /*КодМФО*/ Довідники.Банки_Const.КодМФО,
                     /*КодЄДРПОУ*/ Довідники.Банки_Const.КодЄДРПОУ,
@@ -11513,8 +10712,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Банки_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Банки_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Банки_Const.Код].ToString());
                     row.Fields.Add("ПовнаНазва", Fields[Банки_Const.ПовнаНазва].ToString());
                     row.Fields.Add("КодМФО", Fields[Банки_Const.КодМФО].ToString());
                     row.Fields.Add("КодЄДРПОУ", Fields[Банки_Const.КодЄДРПОУ].ToString());
@@ -11559,8 +10758,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Банки_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Банки_Const.Код,
                     /*Назва*/ Довідники.Банки_Const.Назва,
+                    /*Код*/ Довідники.Банки_Const.Код,
                     /*ПовнаНазва*/ Довідники.Банки_Const.ПовнаНазва,
                     /*КодМФО*/ Довідники.Банки_Const.КодМФО,
                     /*КодЄДРПОУ*/ Довідники.Банки_Const.КодЄДРПОУ,
@@ -11611,8 +10810,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Банки_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Банки_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Банки_Const.Код].ToString());
                     row.Fields.Add("ПовнаНазва", Fields[Довідники.Банки_Const.ПовнаНазва].ToString());
                     row.Fields.Add("КодМФО", Fields[Довідники.Банки_Const.КодМФО].ToString());
                     row.Fields.Add("КодЄДРПОУ", Fields[Довідники.Банки_Const.КодЄДРПОУ].ToString());
@@ -11649,30 +10848,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -11694,32 +10897,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -11764,8 +10941,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Банки_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Банки_Const.Код,
                     /*Назва*/ Довідники.Банки_Const.Назва,
+                    /*Код*/ Довідники.Банки_Const.Код,
                     
                 ]);
             
@@ -11787,8 +10964,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Банки_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Банки_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Банки_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -11816,8 +10993,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Банки_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Банки_Const.Код,
                     /*Назва*/ Довідники.Банки_Const.Назва,
+                    /*Код*/ Довідники.Банки_Const.Код,
                     
                 ]);
             
@@ -11851,8 +11028,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Банки_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Банки_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Банки_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -11869,56 +11046,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "СкладськіПриміщення"
-        
+    
     public static class СкладськіПриміщення_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -12171,56 +11326,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "СкладськіКомірки"
-        
+    
     public static class СкладськіКомірки_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -12657,49 +11790,27 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -12886,290 +11997,35 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         
     #endregion
     
-    #region DIRECTORY "ОбластьЗберігання"
-        
-    public static class ОбластьЗберігання_Записи
-    {
-        
-        public static void AddColumn(DirectoryFormJournalBase form)
-        { 
-            
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Приміщення, "Приміщення"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("pointer");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Приміщення"] = ()=> cell.SetText(row.Fields["Приміщення"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Приміщення"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Приміщення", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            { /* Пуста колонка для заповнення вільного простору */
-                ColumnViewColumn column = ColumnViewColumn.New(null, null);
-                column.Resizable = true;
-                column.Expand = true;
-                form.Grid.AppendColumn(column);
-            }
-  
-        }
-
-        public static void CreateFilter(DirectoryFormJournalBase form)
-        {
-            
-        }
-
-        public static async Task UpdateRecords(DirectoryFormJournalBase form)
-        {
-            List<ObjectChanged> records = [];
-            lock (form.Loсked)
-            {
-                while(form.RecordsChangedQueue.Count > 0) //Видобуваю все із черги
-                    records.AddRange(form.RecordsChangedQueue.Dequeue());
-            }
-
-            if (records.Count == 0) return;
-
-            //Словник для швидкого пошуку
-            Dictionary<Guid, DirectoryRowJournal> storeMap = [];
-            MultiSelection model = (MultiSelection)form.Grid.Model;
-            for (uint i = 0; i < model.GetNItems(); i++)
-            {
-                if (model.GetObject(i) is DirectoryRowJournal item) 
-                    storeMap.TryAdd(item.UniqueID.UGuid, item);
-                }
-            
-            /* Вибірка */
-            Довідники.ОбластьЗберігання_Select ОбластьЗберігання_Select = new();
-            ОбластьЗберігання_Select.QuerySelect.Field.AddRange(
-                [
-                    "deletion_label",
-                    /*Назва*/ Довідники.ОбластьЗберігання_Const.Назва,
-                    
-                ]);
-            
-                    /* Сортування */
-                    ОбластьЗберігання_Select.QuerySelect.Order.Add(Довідники.ОбластьЗберігання_Const.Назва, SelectOrder.ASC);
-                
-                            /* Приєднання pointer */
-                            Довідники.СкладськіПриміщення_Pointer.GetJoin(ОбластьЗберігання_Select.QuerySelect, Довідники.ОбластьЗберігання_Const.Приміщення,
-                            ОбластьЗберігання_Select.QuerySelect.Table, "join_tab_1", "Приміщення");
-                        
-
-            /* Відбори */
-            ОбластьЗберігання_Select.QuerySelect.Where.Add(new Where("uid", Comparison.IN, "'" + string.Join("', '", records.Select(x => x.Uid)) + "'", true));
-
-            
-            await ОбластьЗберігання_Select.Select();
-            while (ОбластьЗберігання_Select.MoveNext())
-            {
-                Довідники.ОбластьЗберігання_Pointer? curr = ОбластьЗберігання_Select.Current;
-                if (curr != null)
-                {
-                    Dictionary<string, object> Fields = curr.Fields;
-                    DirectoryRowJournal row = DirectoryRowJournal.New();
-                    row.UniqueID = curr.UniqueID;
-                    row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Назва", Fields[ОбластьЗберігання_Const.Назва].ToString());
-                    row.Fields.Add("Приміщення", Fields["Приміщення"].ToString());
-                    
-                    if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
-                    {
-                        rowUp.DeletionLabel = row.DeletionLabel;
-                        rowUp.Fields = row.Fields;
-                        rowUp.OnUpdate();
-                    }
-                    else if (records.Find(x => x.Uid.Equals(curr.UniqueID.UGuid))?.Type == TypeObjectChanged.Add)
-                        form.Store.Append(row);
-                }
-            }
-        }
-
-        
-
-        public static async Task LoadRecords(DirectoryFormJournalBase form)
-        {
-            form.BeforeLoadRecords();
-
-            //Вибраний елемент
-            UniqueID? unigueIDSelect = form.SelectPointerItem ?? form.DirectoryPointerItem;
-
-            /* Вибірка */
-            Довідники.ОбластьЗберігання_Select ОбластьЗберігання_Select = new();
-            ОбластьЗберігання_Select.QuerySelect.Field.AddRange(
-                [
-                    "deletion_label",
-                    /*Назва*/ Довідники.ОбластьЗберігання_Const.Назва,
-                    
-                ]);
-            
-                    /* Сортування */
-                    ОбластьЗберігання_Select.QuerySelect.Order.Add(Довідники.ОбластьЗберігання_Const.Назва, SelectOrder.ASC);
-                
-                            /* Приєднання pointer */
-                            Довідники.СкладськіПриміщення_Pointer.GetJoin(ОбластьЗберігання_Select.QuerySelect, Довідники.ОбластьЗберігання_Const.Приміщення,
-                            ОбластьЗберігання_Select.QuerySelect.Table, "join_tab_1", "Приміщення");
-                        
-
-            /* Відбори */
-            if (form.WhereList != null) ОбластьЗберігання_Select.QuerySelect.Where.AddRange(form.WhereList);
-
-            /* Додатковий відбір Parent */
-            if (form.ParentWhereList != null && !form.IsUseHierarchy() && form.TypeWhereState == InterfaceGtk4.FormJournal.TypeWhere.Standart)
-                ОбластьЗберігання_Select.QuerySelect.Where.AddRange(form.ParentWhereList);
-
-            
-            /* Cторінки */
-            await form.SplitPages(ОбластьЗберігання_Select.SplitSelectToPages, ОбластьЗберігання_Select.QuerySelect, unigueIDSelect);
-            uint selectPosition = 0;
-                
-            await ОбластьЗберігання_Select.Select();
-            List<DirectoryRowJournal> rows = new(ОбластьЗберігання_Select.Count());
-
-            
-
-            while (ОбластьЗберігання_Select.MoveNext())
-            {
-                Довідники.ОбластьЗберігання_Pointer? curr = ОбластьЗберігання_Select.Current;
-                if (curr != null)
-                {
-                    Dictionary<string, object> Fields = curr.Fields;
-                    DirectoryRowJournal row = DirectoryRowJournal.New();
-                    row.UniqueID = curr.UniqueID;
-                    row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Назва", Fields[Довідники.ОбластьЗберігання_Const.Назва].ToString());
-                    row.Fields.Add("Приміщення", Fields["Приміщення"].ToString());
-                    
-                    rows.Add(row);
-                    if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
-                        
-                }
-            }
-            form.Store.Splice(0, form.Store.GetNItems(), [.. rows], (uint)rows.Count);
-            
-            form.AfterLoadRecords(selectPosition);
-                
-        }
-    }
-        
-    #endregion
-    
     #region DIRECTORY "ТипорозміриКомірок"
-        
+    
     public static class ТипорозміриКомірок_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -13467,7 +12323,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "СкладськіКомірки_Папки"
-        
+    
     public static class СкладськіКомірки_Папки_Записи
     {
         
@@ -13477,14 +12333,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //TreeExpander and Image
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =>
@@ -13493,15 +12349,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (listItem.GetChild() is TreeExpander expander && listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
-                            (row.Update["#tree_image"] = ()=> 
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
+                            (row.Update["#tree+image+label"] = ()=> { 
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["Назва"]);
                             }).Invoke();
                     }
                 };
@@ -13510,33 +12365,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["#tree_image"] = null;
-                };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                column.Resizable = true;
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Назва"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -13847,37 +12676,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Блокнот"
-        
+    
     public static class Блокнот_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -13899,32 +12732,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -13995,8 +12802,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Блокнот_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Блокнот_Const.Код,
                     /*Назва*/ Довідники.Блокнот_Const.Назва,
+                    /*Код*/ Довідники.Блокнот_Const.Код,
                     /*ДатаЗапису*/ Довідники.Блокнот_Const.ДатаЗапису,
                     
                 ]);
@@ -14019,8 +12826,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Блокнот_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Блокнот_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Блокнот_Const.Код].ToString());
                     row.Fields.Add("ДатаЗапису", Fields[Блокнот_Const.ДатаЗапису].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
@@ -14049,8 +12856,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Блокнот_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Блокнот_Const.Код,
                     /*Назва*/ Довідники.Блокнот_Const.Назва,
+                    /*Код*/ Довідники.Блокнот_Const.Код,
                     /*ДатаЗапису*/ Довідники.Блокнот_Const.ДатаЗапису,
                     
                 ]);
@@ -14085,8 +12892,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Блокнот_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Блокнот_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Блокнот_Const.Код].ToString());
                     row.Fields.Add("ДатаЗапису", Fields[Довідники.Блокнот_Const.ДатаЗапису].ToString());
                     
                     rows.Add(row);
@@ -14104,37 +12911,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ЗбереженіЗвіти"
-        
+    
     public static class ЗбереженіЗвіти_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -14182,32 +12993,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Додано"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Додано", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -14278,9 +13063,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ЗбереженіЗвіти_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
+                    /*Назва*/ Довідники.ЗбереженіЗвіти_Const.Назва,
                     /*Код*/ Довідники.ЗбереженіЗвіти_Const.Код,
                     /*Додано*/ Довідники.ЗбереженіЗвіти_Const.Додано,
-                    /*Назва*/ Довідники.ЗбереженіЗвіти_Const.Назва,
                     
                 ]);
             
@@ -14306,9 +13091,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
+                    row.Fields.Add("Назва", Fields[ЗбереженіЗвіти_Const.Назва].ToString());
                     row.Fields.Add("Код", Fields[ЗбереженіЗвіти_Const.Код].ToString());
                     row.Fields.Add("Додано", Fields[ЗбереженіЗвіти_Const.Додано].ToString());
-                    row.Fields.Add("Назва", Fields[ЗбереженіЗвіти_Const.Назва].ToString());
                     row.Fields.Add("Користувач", Fields["Користувач"].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
@@ -14337,9 +13122,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ЗбереженіЗвіти_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
+                    /*Назва*/ Довідники.ЗбереженіЗвіти_Const.Назва,
                     /*Код*/ Довідники.ЗбереженіЗвіти_Const.Код,
                     /*Додано*/ Довідники.ЗбереженіЗвіти_Const.Додано,
-                    /*Назва*/ Довідники.ЗбереженіЗвіти_Const.Назва,
                     
                 ]);
             
@@ -14381,9 +13166,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
+                    row.Fields.Add("Назва", Fields[Довідники.ЗбереженіЗвіти_Const.Назва].ToString());
                     row.Fields.Add("Код", Fields[Довідники.ЗбереженіЗвіти_Const.Код].ToString());
                     row.Fields.Add("Додано", Fields[Довідники.ЗбереженіЗвіти_Const.Додано].ToString());
-                    row.Fields.Add("Назва", Fields[Довідники.ЗбереженіЗвіти_Const.Назва].ToString());
                     row.Fields.Add("Користувач", Fields["Користувач"].ToString());
                     
                     rows.Add(row);
@@ -14401,56 +13186,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "КасиККМ"
-        
+    
     public static class КасиККМ_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -14700,7 +13463,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ПланРахунків"
-        
+    
     public static class ПланРахунків_Записи
     {
         
@@ -14710,14 +13473,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //TreeExpander and Image
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =>
@@ -14726,15 +13489,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (listItem.GetChild() is TreeExpander expander && listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
-                            (row.Update["#tree_image"] = ()=> 
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
+                            (row.Update["#tree+image+label"] = ()=> { 
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["Код"]);
                             }).Invoke();
                     }
                 };
@@ -14743,59 +13505,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["#tree_image"] = null;
-                };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                column.Resizable = true;
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Назва: Клас, "Клас"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("integer");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Клас"] = ()=> cell.SetText(row.Fields["Клас"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Клас"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Клас", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Код, "Код"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Код"] = ()=> cell.SetText(row.Fields["Код"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Код"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
                 column.Resizable = true;
@@ -14824,6 +13534,32 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Назва"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
+                form.Grid.AppendColumn(column);
+            }
+        
+            //Назва: Клас, "Клас"
+            {
+                SignalListItemFactory factory = SignalListItemFactory.New();
+                factory.OnSetup += (_, args) =>
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    listItem.Child = LabelTablePartCell.NewFromType("integer");
+                };
+                factory.OnBind += (_, args) =>
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
+                        (row.Update["Клас"] = ()=> cell.SetText(row.Fields["Клас"])).Invoke();
+                };
+                factory.OnUnbind += (_, args) =>
+                {
+                    if (args.Object is not ListItem listItem) return;
+                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
+                        row.Update["Клас"] = null;
+                };
+                ColumnViewColumn column = ColumnViewColumn.New("Клас", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -15025,6 +13761,27 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             
             List<FilterControl.FilterListItem> filterList = [];
             
+            { /* Код, string */
+                Switch sw = Switch.New();
+                
+                        Entry Код = Entry.New();
+                        Код.WidthRequest = 300;
+                        object get() => Код.GetText();
+                    
+                filterList.Add(new(ПланРахунків_Const.Код, get, sw));
+                form.Filter.Append("Код:", Код, sw);
+            }
+            
+            { /* Клас, integer */
+                Switch sw = Switch.New();
+                
+                        IntegerControl Клас = IntegerControl.New();
+                        object get() => Клас.Value;
+                    
+                filterList.Add(new(ПланРахунків_Const.Клас, get, sw));
+                form.Filter.Append("Клас:", Клас, sw);
+            }
+            
             { /* Кількісний, boolean */
                 Switch sw = Switch.New();
                 
@@ -15141,9 +13898,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 [
                     "deletion_label",
                     /* + isfolders */ Довідники.ПланРахунків_Const.ЦеГрупа,
-                        /*Клас*/ Довідники.ПланРахунків_Const.Клас,
-                    /*Код*/ Довідники.ПланРахунків_Const.Код,
+                        /*Код*/ Довідники.ПланРахунків_Const.Код,
                     /*Назва*/ Довідники.ПланРахунків_Const.Назва,
+                    /*Клас*/ Довідники.ПланРахунків_Const.Клас,
                     /*Кількісний*/ Довідники.ПланРахунків_Const.Кількісний,
                     /*Сумовий*/ Довідники.ПланРахунків_Const.Сумовий,
                     /*Валютний*/ Довідники.ПланРахунків_Const.Валютний,
@@ -15155,10 +13912,10 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 ]);
             
                     /* Сортування */
-                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Клас, SelectOrder.ASC);
+                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Код, SelectOrder.ASC);
                 
                     /* Сортування */
-                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Код, SelectOrder.ASC);
+                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Клас, SelectOrder.ASC);
                 
 
             /* Відбори */
@@ -15175,9 +13932,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Клас", Fields[ПланРахунків_Const.Клас].ToString());
                     row.Fields.Add("Код", Fields[ПланРахунків_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ПланРахунків_Const.Назва].ToString());
+                    row.Fields.Add("Клас", Fields[ПланРахунків_Const.Клас].ToString());
                     row.Fields.Add("Кількісний", (Fields[ПланРахунків_Const.Кількісний] != DBNull.Value && (bool)Fields[ПланРахунків_Const.Кількісний]) ? "Так" : "");
                     row.Fields.Add("Сумовий", (Fields[ПланРахунків_Const.Сумовий] != DBNull.Value && (bool)Fields[ПланРахунків_Const.Сумовий]) ? "Так" : "");
                     row.Fields.Add("Валютний", (Fields[ПланРахунків_Const.Валютний] != DBNull.Value && (bool)Fields[ПланРахунків_Const.Валютний]) ? "Так" : "");
@@ -15206,9 +13963,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static DirectoryHierarchicalRow LoadEmptyChildren(DirectoryFormJournalBase form)
         {
             DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
-            row.Fields.Add("Клас", null);
             row.Fields.Add("Код", null);
             row.Fields.Add("Назва", null);
+            row.Fields.Add("Клас", null);
             row.Fields.Add("Кількісний", null);
             row.Fields.Add("Сумовий", null);
             row.Fields.Add("Валютний", null);
@@ -15230,9 +13987,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     "deletion_label",
                     /* + parent */ Довідники.ПланРахунків_Const.Родич,
                         /* + isfolders */ Довідники.ПланРахунків_Const.ЦеГрупа,
-                        /*Клас*/ Довідники.ПланРахунків_Const.Клас,
-                    /*Код*/ Довідники.ПланРахунків_Const.Код,
+                        /*Код*/ Довідники.ПланРахунків_Const.Код,
                     /*Назва*/ Довідники.ПланРахунків_Const.Назва,
+                    /*Клас*/ Довідники.ПланРахунків_Const.Клас,
                     /*Кількісний*/ Довідники.ПланРахунків_Const.Кількісний,
                     /*Сумовий*/ Довідники.ПланРахунків_Const.Сумовий,
                     /*Валютний*/ Довідники.ПланРахунків_Const.Валютний,
@@ -15244,10 +14001,10 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 ]);
             
                     /* Сортування */
-                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Клас, SelectOrder.ASC);
+                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Код, SelectOrder.ASC);
                 
                     /* Сортування */
-                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Код, SelectOrder.ASC);
+                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Клас, SelectOrder.ASC);
                 
 
             /* Відбір по полю Родич */
@@ -15270,9 +14027,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
                     row.Parent = new UniqueID(Fields[Довідники.ПланРахунків_Const.Родич]);
-                    row.Fields.Add("Клас", Fields[Довідники.ПланРахунків_Const.Клас].ToString());
                     row.Fields.Add("Код", Fields[Довідники.ПланРахунків_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ПланРахунків_Const.Назва].ToString());
+                    row.Fields.Add("Клас", Fields[Довідники.ПланРахунків_Const.Клас].ToString());
                     row.Fields.Add("Кількісний", (Fields[Довідники.ПланРахунків_Const.Кількісний] != DBNull.Value && (bool)Fields[Довідники.ПланРахунків_Const.Кількісний]) ? "Так" : "");
                     row.Fields.Add("Сумовий", (Fields[Довідники.ПланРахунків_Const.Сумовий] != DBNull.Value && (bool)Fields[Довідники.ПланРахунків_Const.Сумовий]) ? "Так" : "");
                     row.Fields.Add("Валютний", (Fields[Довідники.ПланРахунків_Const.Валютний] != DBNull.Value && (bool)Fields[Довідники.ПланРахунків_Const.Валютний]) ? "Так" : "");
@@ -15306,9 +14063,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 [
                     "deletion_label",
                     /* + isfolders */ Довідники.ПланРахунків_Const.ЦеГрупа,
-                        /*Клас*/ Довідники.ПланРахунків_Const.Клас,
-                    /*Код*/ Довідники.ПланРахунків_Const.Код,
+                        /*Код*/ Довідники.ПланРахунків_Const.Код,
                     /*Назва*/ Довідники.ПланРахунків_Const.Назва,
+                    /*Клас*/ Довідники.ПланРахунків_Const.Клас,
                     /*Кількісний*/ Довідники.ПланРахунків_Const.Кількісний,
                     /*Сумовий*/ Довідники.ПланРахунків_Const.Сумовий,
                     /*Валютний*/ Довідники.ПланРахунків_Const.Валютний,
@@ -15320,10 +14077,10 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 ]);
             
                     /* Сортування */
-                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Клас, SelectOrder.ASC);
+                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Код, SelectOrder.ASC);
                 
                     /* Сортування */
-                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Код, SelectOrder.ASC);
+                    ПланРахунків_Select.QuerySelect.Order.Add(Довідники.ПланРахунків_Const.Клас, SelectOrder.ASC);
                 
 
             /* Відбори */
@@ -15362,9 +14119,9 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Клас", Fields[Довідники.ПланРахунків_Const.Клас].ToString());
                     row.Fields.Add("Код", Fields[Довідники.ПланРахунків_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ПланРахунків_Const.Назва].ToString());
+                    row.Fields.Add("Клас", Fields[Довідники.ПланРахунків_Const.Клас].ToString());
                     row.Fields.Add("Кількісний", (Fields[Довідники.ПланРахунків_Const.Кількісний] != DBNull.Value && (bool)Fields[Довідники.ПланРахунків_Const.Кількісний]) ? "Так" : "");
                     row.Fields.Add("Сумовий", (Fields[Довідники.ПланРахунків_Const.Сумовий] != DBNull.Value && (bool)Fields[Довідники.ПланРахунків_Const.Сумовий]) ? "Так" : "");
                     row.Fields.Add("Валютний", (Fields[Довідники.ПланРахунків_Const.Валютний] != DBNull.Value && (bool)Fields[Довідники.ПланРахунків_Const.Валютний]) ? "Так" : "");
@@ -15406,7 +14163,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Категорії"
-        
+    
     public static class Категорії_Записи
     {
         
@@ -15416,14 +14173,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //TreeExpander and Image
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =>
@@ -15432,15 +14189,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (listItem.GetChild() is TreeExpander expander && listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
-                            (row.Update["#tree_image"] = ()=> 
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
+                            (row.Update["#tree+image+label"] = ()=> { 
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["Назва"]);
                             }).Invoke();
                     }
                 };
@@ -15449,14 +14205,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["#tree_image"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -15478,32 +14234,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -15704,8 +14434,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Категорії_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Категорії_Const.Код,
                     /*Назва*/ Довідники.Категорії_Const.Назва,
+                    /*Код*/ Довідники.Категорії_Const.Код,
                     /*МетодСписання*/ Довідники.Категорії_Const.МетодСписання,
                     
                 ]);
@@ -15748,8 +14478,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Категорії_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Категорії_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Категорії_Const.Код].ToString());
                     row.Fields.Add("МетодСписання", Перелічення.ПсевдонімиПерелічення.МетодиСписання_Alias((Перелічення.МетодиСписання)(Fields[Категорії_Const.МетодСписання] != DBNull.Value ? Fields[Категорії_Const.МетодСписання] : 0) ));
                     row.Fields.Add("РахунокОбліку", Fields["РахунокОбліку"].ToString());
                     row.Fields.Add("РахунокДоходів", Fields["РахунокДоходів"].ToString());
@@ -15775,8 +14505,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static DirectoryHierarchicalRow LoadEmptyChildren(DirectoryFormJournalBase form)
         {
             DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
-            row.Fields.Add("Код", null);
             row.Fields.Add("Назва", null);
+            row.Fields.Add("Код", null);
             row.Fields.Add("МетодСписання", null);
             row.Fields.Add("РахунокОбліку", null);
             row.Fields.Add("РахунокДоходів", null);
@@ -15796,8 +14526,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 [
                     "deletion_label",
                     /* + parent */ Довідники.Категорії_Const.Родич,
-                        /*Код*/ Довідники.Категорії_Const.Код,
-                    /*Назва*/ Довідники.Категорії_Const.Назва,
+                        /*Назва*/ Довідники.Категорії_Const.Назва,
+                    /*Код*/ Довідники.Категорії_Const.Код,
                     /*МетодСписання*/ Довідники.Категорії_Const.МетодСписання,
                     
                 ]);
@@ -15846,8 +14576,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
                     row.Parent = new UniqueID(Fields[Довідники.Категорії_Const.Родич]);
-                    row.Fields.Add("Код", Fields[Довідники.Категорії_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Категорії_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Категорії_Const.Код].ToString());
                     row.Fields.Add("МетодСписання", Перелічення.ПсевдонімиПерелічення.МетодиСписання_Alias((Перелічення.МетодиСписання)(Fields[Довідники.Категорії_Const.МетодСписання] != DBNull.Value ? Fields[Довідники.Категорії_Const.МетодСписання] : 0) ));
                     row.Fields.Add("РахунокОбліку", Fields["РахунокОбліку"].ToString());
                     row.Fields.Add("РахунокДоходів", Fields["РахунокДоходів"].ToString());
@@ -15877,8 +14607,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Категорії_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Категорії_Const.Код,
                     /*Назва*/ Довідники.Категорії_Const.Назва,
+                    /*Код*/ Довідники.Категорії_Const.Код,
                     /*МетодСписання*/ Довідники.Категорії_Const.МетодСписання,
                     
                 ]);
@@ -15943,8 +14673,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Категорії_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Категорії_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Категорії_Const.Код].ToString());
                     row.Fields.Add("МетодСписання", Перелічення.ПсевдонімиПерелічення.МетодиСписання_Alias((Перелічення.МетодиСписання)(Fields[Довідники.Категорії_Const.МетодСписання] != DBNull.Value ? Fields[Довідники.Категорії_Const.МетодСписання] : 0) ));
                     row.Fields.Add("РахунокОбліку", Fields["РахунокОбліку"].ToString());
                     row.Fields.Add("РахунокДоходів", Fields["РахунокДоходів"].ToString());
@@ -15983,7 +14713,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Статті"
-        
+    
     public static class Статті_Записи
     {
         
@@ -15993,14 +14723,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //TreeExpander and Image
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =>
@@ -16009,15 +14739,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (listItem.GetChild() is TreeExpander expander && listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
-                            (row.Update["#tree_image"] = ()=> 
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
+                            (row.Update["#tree+image+label"] = ()=> { 
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["Назва"]);
                             }).Invoke();
                     }
                 };
@@ -16026,14 +14755,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["#tree_image"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -16055,32 +14784,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -16126,8 +14829,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 [
                     "deletion_label",
                     /* + isfolders */ Довідники.Статті_Const.ЦеПапка,
-                        /*Код*/ Довідники.Статті_Const.Код,
-                    /*Назва*/ Довідники.Статті_Const.Назва,
+                        /*Назва*/ Довідники.Статті_Const.Назва,
+                    /*Код*/ Довідники.Статті_Const.Код,
                     
                 ]);
             
@@ -16149,8 +14852,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Статті_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Статті_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Статті_Const.Код].ToString());
                     
                         row.AllowedContent = AllowedContent;
                         
@@ -16172,8 +14875,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static DirectoryHierarchicalRow LoadEmptyChildren(DirectoryFormJournalBase form)
         {
             DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
-            row.Fields.Add("Код", null);
             row.Fields.Add("Назва", null);
+            row.Fields.Add("Код", null);
             
             row.AllowedContent = AllowedContent;
             return row;
@@ -16188,8 +14891,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     "deletion_label",
                     /* + parent */ Довідники.Статті_Const.Родич,
                         /* + isfolders */ Довідники.Статті_Const.ЦеПапка,
-                        /*Код*/ Довідники.Статті_Const.Код,
-                    /*Назва*/ Довідники.Статті_Const.Назва,
+                        /*Назва*/ Довідники.Статті_Const.Назва,
+                    /*Код*/ Довідники.Статті_Const.Код,
                     
                 ]);
             
@@ -16217,8 +14920,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
                     row.Parent = new UniqueID(Fields[Довідники.Статті_Const.Родич]);
-                    row.Fields.Add("Код", Fields[Довідники.Статті_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Статті_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Статті_Const.Код].ToString());
                     
                     row.AllowedContent = AllowedContent;
                     
@@ -16245,8 +14948,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 [
                     "deletion_label",
                     /* + isfolders */ Довідники.Статті_Const.ЦеПапка,
-                        /*Код*/ Довідники.Статті_Const.Код,
-                    /*Назва*/ Довідники.Статті_Const.Назва,
+                        /*Назва*/ Довідники.Статті_Const.Назва,
+                    /*Код*/ Довідники.Статті_Const.Код,
                     
                 ]);
             
@@ -16290,8 +14993,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Статті_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Статті_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Статті_Const.Код].ToString());
                     
                     row.AllowedContent = AllowedContent;
                     
@@ -16326,37 +15029,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ВидиПодатків"
-        
+    
     public static class ВидиПодатків_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -16378,32 +15085,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -16448,8 +15129,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиПодатків_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиПодатків_Const.Код,
                     /*Назва*/ Довідники.ВидиПодатків_Const.Назва,
+                    /*Код*/ Довідники.ВидиПодатків_Const.Код,
                     
                 ]);
             
@@ -16471,8 +15152,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ВидиПодатків_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ВидиПодатків_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ВидиПодатків_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -16500,8 +15181,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиПодатків_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиПодатків_Const.Код,
                     /*Назва*/ Довідники.ВидиПодатків_Const.Назва,
+                    /*Код*/ Довідники.ВидиПодатків_Const.Код,
                     
                 ]);
             
@@ -16535,8 +15216,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ВидиПодатків_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ВидиПодатків_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ВидиПодатків_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -16553,37 +15234,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ВидиЖурналів"
-        
+    
     public static class ВидиЖурналів_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -16605,32 +15290,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -16675,8 +15334,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиЖурналів_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиЖурналів_Const.Код,
                     /*Назва*/ Довідники.ВидиЖурналів_Const.Назва,
+                    /*Код*/ Довідники.ВидиЖурналів_Const.Код,
                     
                 ]);
             
@@ -16698,8 +15357,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ВидиЖурналів_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ВидиЖурналів_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ВидиЖурналів_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -16727,8 +15386,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ВидиЖурналів_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ВидиЖурналів_Const.Код,
                     /*Назва*/ Довідники.ВидиЖурналів_Const.Назва,
+                    /*Код*/ Довідники.ВидиЖурналів_Const.Код,
                     
                 ]);
             
@@ -16762,8 +15421,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ВидиЖурналів_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ВидиЖурналів_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ВидиЖурналів_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -16780,37 +15439,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ОсновніЗасоби"
-        
+    
     public static class ОсновніЗасоби_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -16832,32 +15495,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -16902,8 +15539,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ОсновніЗасоби_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ОсновніЗасоби_Const.Код,
                     /*Назва*/ Довідники.ОсновніЗасоби_Const.Назва,
+                    /*Код*/ Довідники.ОсновніЗасоби_Const.Код,
                     
                 ]);
             
@@ -16925,8 +15562,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ОсновніЗасоби_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ОсновніЗасоби_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ОсновніЗасоби_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -16954,8 +15591,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ОсновніЗасоби_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ОсновніЗасоби_Const.Код,
                     /*Назва*/ Довідники.ОсновніЗасоби_Const.Назва,
+                    /*Код*/ Довідники.ОсновніЗасоби_Const.Код,
                     
                 ]);
             
@@ -16989,8 +15626,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ОсновніЗасоби_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ОсновніЗасоби_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ОсновніЗасоби_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -17007,37 +15644,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "МалоцінніПредмети"
-        
+    
     public static class МалоцінніПредмети_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -17059,32 +15700,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -17129,8 +15744,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             МалоцінніПредмети_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.МалоцінніПредмети_Const.Код,
                     /*Назва*/ Довідники.МалоцінніПредмети_Const.Назва,
+                    /*Код*/ Довідники.МалоцінніПредмети_Const.Код,
                     
                 ]);
             
@@ -17152,8 +15767,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[МалоцінніПредмети_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[МалоцінніПредмети_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[МалоцінніПредмети_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -17181,8 +15796,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             МалоцінніПредмети_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.МалоцінніПредмети_Const.Код,
                     /*Назва*/ Довідники.МалоцінніПредмети_Const.Назва,
+                    /*Код*/ Довідники.МалоцінніПредмети_Const.Код,
                     
                 ]);
             
@@ -17216,8 +15831,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.МалоцінніПредмети_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.МалоцінніПредмети_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.МалоцінніПредмети_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -17234,37 +15849,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ГрошовіРахункиВласні"
-        
+    
     public static class ГрошовіРахункиВласні_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -17286,32 +15905,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -17356,8 +15949,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ГрошовіРахункиВласні_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ГрошовіРахункиВласні_Const.Код,
                     /*Назва*/ Довідники.ГрошовіРахункиВласні_Const.Назва,
+                    /*Код*/ Довідники.ГрошовіРахункиВласні_Const.Код,
                     
                 ]);
             
@@ -17379,8 +15972,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ГрошовіРахункиВласні_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ГрошовіРахункиВласні_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ГрошовіРахункиВласні_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -17408,8 +16001,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ГрошовіРахункиВласні_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ГрошовіРахункиВласні_Const.Код,
                     /*Назва*/ Довідники.ГрошовіРахункиВласні_Const.Назва,
+                    /*Код*/ Довідники.ГрошовіРахункиВласні_Const.Код,
                     
                 ]);
             
@@ -17443,8 +16036,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ГрошовіРахункиВласні_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ГрошовіРахункиВласні_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ГрошовіРахункиВласні_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -17461,37 +16054,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "НоменклатураВнутрішня"
-        
+    
     public static class НоменклатураВнутрішня_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -17513,32 +16110,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -17583,8 +16154,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             НоменклатураВнутрішня_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.НоменклатураВнутрішня_Const.Код,
                     /*Назва*/ Довідники.НоменклатураВнутрішня_Const.Назва,
+                    /*Код*/ Довідники.НоменклатураВнутрішня_Const.Код,
                     
                 ]);
             
@@ -17606,8 +16177,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[НоменклатураВнутрішня_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[НоменклатураВнутрішня_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[НоменклатураВнутрішня_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -17635,8 +16206,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             НоменклатураВнутрішня_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.НоменклатураВнутрішня_Const.Код,
                     /*Назва*/ Довідники.НоменклатураВнутрішня_Const.Назва,
+                    /*Код*/ Довідники.НоменклатураВнутрішня_Const.Код,
                     
                 ]);
             
@@ -17670,8 +16241,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.НоменклатураВнутрішня_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.НоменклатураВнутрішня_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.НоменклатураВнутрішня_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -17688,7 +16259,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "НоменклатураВнутрішня_Папки"
-        
+    
     public static class НоменклатураВнутрішня_Папки_Записи
     {
         
@@ -17698,14 +16269,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //TreeExpander and Image
+            //TreeExpander+Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     TreeExpander expander = TreeExpander.New();
-                    expander.SetChild(ImageTablePartCell.New());
+                    expander.SetChild(ImageLabelTablePartCell.New());
                     listItem.SetChild(expander);
                 };
                 factory.OnBind += (_, args) =>
@@ -17714,15 +16285,14 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (listItem.GetChild() is TreeExpander expander && listItem.GetItem() is TreeListRow treeRow)
                     {
                         expander.SetListRow(treeRow);
-                        if (expander.GetChild() is ImageTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
-                            (row.Update["#tree_image"] = ()=> 
-                            {
+                        if (expander.GetChild() is ImageLabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row && !row.UniqueID.IsEmpty()) 
+                            (row.Update["#tree+image+label"] = ()=> { 
                                 if (row.IsLoading)
                                     cell.SetSpinner();
                                 else
-                                    cell.SetImage(row.IsFolder? 
+                                    cell.SetImageAndText(row.IsFolder? 
                                         (row.DeletionLabel ? InterfaceGtk4.Icon.ForTree.Delete : InterfaceGtk4.Icon.ForTree.Normal) : 
-                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal));
+                                        (row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal), row.Fields["Назва"]);
                             }).Invoke();
                     }
                 };
@@ -17731,15 +16301,15 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetChild() is TreeExpander expander) expander.SetListRow(null);
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["#tree_image"] = null;
+                        row.Update["#tree+image+label"] = null;
                 };
-
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
-            //Назва: Назва, "Назва"
+        
+            //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
@@ -17751,15 +16321,15 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetItem() is TreeListRow treeRow && listItem.Child is LabelTablePartCell cell && treeRow.Item is DirectoryHierarchicalRow row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                        (row.Update["Код"] = ()=> cell.SetText(row.Fields["Код"])).Invoke();
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.GetItem() is TreeListRow treeRow && treeRow.Item is DirectoryHierarchicalRow row)
-                        row.Update["Назва"] = null;
+                        row.Update["Код"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -17805,6 +16375,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 [
                     "deletion_label",
                     /*Назва*/ Довідники.НоменклатураВнутрішня_Папки_Const.Назва,
+                    /*Код*/ Довідники.НоменклатураВнутрішня_Папки_Const.Код,
                     
                 ]);
             
@@ -17827,6 +16398,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
                     row.Fields.Add("Назва", Fields[НоменклатураВнутрішня_Папки_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[НоменклатураВнутрішня_Папки_Const.Код].ToString());
                     
                         row.AllowedContent = AllowedContent;
                         
@@ -17847,6 +16419,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
         {
             DirectoryHierarchicalRow row = DirectoryHierarchicalRow.New();
             row.Fields.Add("Назва", null);
+            row.Fields.Add("Код", null);
             
             row.AllowedContent = AllowedContent;
             return row;
@@ -17861,6 +16434,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     "deletion_label",
                     /* + parent */ Довідники.НоменклатураВнутрішня_Папки_Const.Родич,
                         /*Назва*/ Довідники.НоменклатураВнутрішня_Папки_Const.Назва,
+                    /*Код*/ Довідники.НоменклатураВнутрішня_Папки_Const.Код,
                     
                 ]);
             
@@ -17889,6 +16463,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     row.DeletionLabel = (bool)Fields["deletion_label"];
                     row.Parent = new UniqueID(Fields[Довідники.НоменклатураВнутрішня_Папки_Const.Родич]);
                     row.Fields.Add("Назва", Fields[Довідники.НоменклатураВнутрішня_Папки_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.НоменклатураВнутрішня_Папки_Const.Код].ToString());
                     
                     row.AllowedContent = AllowedContent;
                     
@@ -17913,6 +16488,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 [
                     "deletion_label",
                     /*Назва*/ Довідники.НоменклатураВнутрішня_Папки_Const.Назва,
+                    /*Код*/ Довідники.НоменклатураВнутрішня_Папки_Const.Код,
                     
                 ]);
             
@@ -17957,6 +16533,7 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
                     row.Fields.Add("Назва", Fields[Довідники.НоменклатураВнутрішня_Папки_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.НоменклатураВнутрішня_Папки_Const.Код].ToString());
                     
                     row.AllowedContent = AllowedContent;
                     
@@ -17989,37 +16566,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Бланки"
-        
+    
     public static class Бланки_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -18041,32 +16622,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -18111,8 +16666,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Бланки_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Бланки_Const.Код,
                     /*Назва*/ Довідники.Бланки_Const.Назва,
+                    /*Код*/ Довідники.Бланки_Const.Код,
                     
                 ]);
             
@@ -18134,8 +16689,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Бланки_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Бланки_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Бланки_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -18163,8 +16718,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Бланки_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Бланки_Const.Код,
                     /*Назва*/ Довідники.Бланки_Const.Назва,
+                    /*Код*/ Довідники.Бланки_Const.Код,
                     
                 ]);
             
@@ -18198,8 +16753,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Бланки_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Бланки_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Бланки_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -18216,37 +16771,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "Співробітники"
-        
+    
     public static class Співробітники_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -18268,32 +16827,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -18338,8 +16871,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Співробітники_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Співробітники_Const.Код,
                     /*Назва*/ Довідники.Співробітники_Const.Назва,
+                    /*Код*/ Довідники.Співробітники_Const.Код,
                     
                 ]);
             
@@ -18361,8 +16894,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Співробітники_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Співробітники_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Співробітники_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -18390,8 +16923,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             Співробітники_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.Співробітники_Const.Код,
                     /*Назва*/ Довідники.Співробітники_Const.Назва,
+                    /*Код*/ Довідники.Співробітники_Const.Код,
                     
                 ]);
             
@@ -18425,8 +16958,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.Співробітники_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.Співробітники_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.Співробітники_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -18443,37 +16976,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "ТипиБухОперацій"
-        
+    
     public static class ТипиБухОперацій_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -18495,32 +17032,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                         row.Update["Код"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
-                column.Resizable = true;
-                
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
                 
                 form.Grid.AppendColumn(column);
@@ -18565,8 +17076,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ТипиБухОперацій_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ТипиБухОперацій_Const.Код,
                     /*Назва*/ Довідники.ТипиБухОперацій_Const.Назва,
+                    /*Код*/ Довідники.ТипиБухОперацій_Const.Код,
                     
                 ]);
             
@@ -18588,8 +17099,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[ТипиБухОперацій_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[ТипиБухОперацій_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[ТипиБухОперацій_Const.Код].ToString());
                     
                     if (storeMap.TryGetValue(curr.UniqueID.UGuid, out DirectoryRowJournal? rowUp))
                     {
@@ -18617,8 +17128,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             ТипиБухОперацій_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.ТипиБухОперацій_Const.Код,
                     /*Назва*/ Довідники.ТипиБухОперацій_Const.Назва,
+                    /*Код*/ Довідники.ТипиБухОперацій_Const.Код,
                     
                 ]);
             
@@ -18652,8 +17163,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.ТипиБухОперацій_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.ТипиБухОперацій_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.ТипиБухОперацій_Const.Код].ToString());
                     
                     rows.Add(row);
                     if (selectPosition == 0 && row.UniqueID.Equals(unigueIDSelect)) selectPosition = (uint)rows.Count;
@@ -18670,37 +17181,41 @@ namespace GeneratedCode.Довідники.ТабличніСписки
     #endregion
     
     #region DIRECTORY "КласифікаторОдиницьВиміру"
-        
+    
     public static class КласифікаторОдиницьВиміру_Записи
     {
         
         public static void AddColumn(DirectoryFormJournalBase form)
         { 
             
-            //Image
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["#image"] = null;
+                        row.Update["#image+label"] = null;
                 };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
+                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
+                column.Resizable = true;
+                column.FixedWidth = 300;
                 form.Grid.AppendColumn(column);
             }
-  
+        
             //Назва: Код, "Код"
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -18724,32 +17239,6 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                 ColumnViewColumn column = ColumnViewColumn.New("Код", factory);
                 column.Resizable = true;
                 
-                form.Grid.AppendColumn(column);
-            }
-        
-            //Назва: Назва, "Назва"
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DirectoryRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DirectoryRowJournal row)
-                        row.Update["Назва"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
-                column.Resizable = true;
-                column.FixedWidth = 300;
                 form.Grid.AppendColumn(column);
             }
         
@@ -18844,8 +17333,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             КласифікаторОдиницьВиміру_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.КласифікаторОдиницьВиміру_Const.Код,
                     /*Назва*/ Довідники.КласифікаторОдиницьВиміру_Const.Назва,
+                    /*Код*/ Довідники.КласифікаторОдиницьВиміру_Const.Код,
                     /*МіжнароднеСкорочення*/ Довідники.КласифікаторОдиницьВиміру_Const.МіжнароднеСкорочення,
                     /*ПовнаНазва*/ Довідники.КласифікаторОдиницьВиміру_Const.ПовнаНазва,
                     
@@ -18869,8 +17358,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[КласифікаторОдиницьВиміру_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[КласифікаторОдиницьВиміру_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[КласифікаторОдиницьВиміру_Const.Код].ToString());
                     row.Fields.Add("МіжнароднеСкорочення", Fields[КласифікаторОдиницьВиміру_Const.МіжнароднеСкорочення].ToString());
                     row.Fields.Add("ПовнаНазва", Fields[КласифікаторОдиницьВиміру_Const.ПовнаНазва].ToString());
                     
@@ -18900,8 +17389,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             КласифікаторОдиницьВиміру_Select.QuerySelect.Field.AddRange(
                 [
                     "deletion_label",
-                    /*Код*/ Довідники.КласифікаторОдиницьВиміру_Const.Код,
                     /*Назва*/ Довідники.КласифікаторОдиницьВиміру_Const.Назва,
+                    /*Код*/ Довідники.КласифікаторОдиницьВиміру_Const.Код,
                     /*МіжнароднеСкорочення*/ Довідники.КласифікаторОдиницьВиміру_Const.МіжнароднеСкорочення,
                     /*ПовнаНазва*/ Довідники.КласифікаторОдиницьВиміру_Const.ПовнаНазва,
                     
@@ -18937,8 +17426,8 @@ namespace GeneratedCode.Довідники.ТабличніСписки
                     DirectoryRowJournal row = DirectoryRowJournal.New();
                     row.UniqueID = curr.UniqueID;
                     row.DeletionLabel = (bool)Fields["deletion_label"];
-                    row.Fields.Add("Код", Fields[Довідники.КласифікаторОдиницьВиміру_Const.Код].ToString());
                     row.Fields.Add("Назва", Fields[Довідники.КласифікаторОдиницьВиміру_Const.Назва].ToString());
+                    row.Fields.Add("Код", Fields[Довідники.КласифікаторОдиницьВиміру_Const.Код].ToString());
                     row.Fields.Add("МіжнароднеСкорочення", Fields[Довідники.КласифікаторОдиницьВиміру_Const.МіжнароднеСкорочення].ToString());
                     row.Fields.Add("ПовнаНазва", Fields[Довідники.КласифікаторОдиницьВиміру_Const.ПовнаНазва].ToString());
                     
@@ -18968,30 +17457,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -19016,25 +17481,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -19560,30 +18027,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -19608,25 +18051,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -20195,30 +18640,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -20243,25 +18664,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -20804,30 +19227,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -20852,25 +19251,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -21443,30 +19844,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -21491,25 +19868,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -22082,30 +20461,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -22130,25 +20485,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -22587,30 +20944,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -22635,25 +20968,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -23209,30 +21544,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -23257,25 +21568,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -23831,30 +22144,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -23879,25 +22168,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -24336,30 +22627,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -24384,25 +22651,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -24975,30 +23244,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -25023,25 +23268,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -25614,30 +23861,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -25662,25 +23885,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -26206,30 +24431,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -26254,25 +24455,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -26758,30 +24961,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -26806,25 +24985,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -27216,30 +25397,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -27264,25 +25421,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -27674,30 +25833,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -27722,25 +25857,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -28179,30 +26316,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -28227,25 +26340,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -28677,30 +26792,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -28725,25 +26816,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -29222,30 +27315,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -29270,25 +27339,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -29861,30 +27932,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -29909,25 +27956,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -30319,30 +28368,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -30367,25 +28392,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -30777,30 +28804,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -30825,25 +28828,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -31235,30 +29240,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -31283,25 +29264,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -31693,30 +29676,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -31741,25 +29700,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -32104,30 +30065,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -32152,25 +30089,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -32784,30 +30723,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -32832,25 +30747,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -33423,30 +31340,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -33471,25 +31364,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -34103,30 +31998,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -34151,25 +32022,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -34683,30 +32556,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -34731,25 +32580,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -35059,30 +32910,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -35107,25 +32934,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -35577,30 +33406,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -35625,25 +33430,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -35988,30 +33795,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -36036,25 +33819,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -36399,30 +34184,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -36447,25 +34208,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -36703,30 +34466,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -36751,25 +34490,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -37161,30 +34902,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -37209,25 +34926,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -37465,30 +35184,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -37513,25 +35208,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -37769,30 +35466,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -37817,25 +35490,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -38073,30 +35748,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -38121,25 +35772,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -38377,30 +36030,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -38425,25 +36054,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -38681,30 +36312,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -38729,25 +36336,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -38985,30 +36594,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -39033,25 +36618,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -39289,30 +36876,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -39337,25 +36900,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -39593,30 +37158,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -39641,25 +37182,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -39897,30 +37440,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -39945,25 +37464,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -40201,30 +37722,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -40249,25 +37746,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -40505,30 +38004,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -40553,25 +38028,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -40809,30 +38286,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -40857,25 +38310,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -41113,30 +38568,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -41161,25 +38592,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -41417,30 +38850,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -41465,25 +38874,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -41721,30 +39132,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -41769,25 +39156,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -42025,30 +39414,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -42073,25 +39438,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -42329,30 +39696,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -42377,25 +39720,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -42633,30 +39978,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -42681,25 +40002,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -42937,30 +40260,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -42985,25 +40284,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -43241,30 +40542,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -43289,25 +40566,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -43545,30 +40824,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -43593,25 +40848,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -43849,30 +41106,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -43897,25 +41130,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -44153,30 +41388,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -44201,25 +41412,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -44457,30 +41670,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -44505,25 +41694,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -44761,30 +41952,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -44809,25 +41976,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -45065,30 +42234,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -45113,25 +42258,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -45369,30 +42516,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -45417,25 +42540,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -45673,30 +42798,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -45721,25 +42822,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -45977,30 +43080,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -46025,25 +43104,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -46281,30 +43362,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -46329,25 +43386,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -46585,30 +43644,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -46633,25 +43668,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -46889,30 +43926,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -46937,25 +43950,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -47193,30 +44208,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -47241,25 +44232,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -47497,30 +44490,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -47545,25 +44514,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -47801,30 +44772,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -47849,25 +44796,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -48105,30 +45054,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -48153,25 +45078,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -48409,30 +45336,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -48457,25 +45360,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -48713,30 +45618,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -48761,25 +45642,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -49017,30 +45900,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -49065,25 +45924,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -49321,30 +46182,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -49369,25 +46206,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -49625,30 +46464,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -49673,25 +46488,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -49929,30 +46746,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -49977,25 +46770,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -50233,30 +47028,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -50281,25 +47052,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -50537,30 +47310,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -50585,25 +47334,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -50841,30 +47592,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -50889,25 +47616,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;
@@ -51145,30 +47874,6 @@ namespace GeneratedCode.Документи.ТабличніСписки
         public static void AddColumn(DocumentFormJournalBase form)
         {
             
-            //Image
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.SetChild(ImageTablePartCell.New());
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is ImageTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["#image"] = ()=> cell.SetImage(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal)).Invoke(); 
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is DocumentRowJournal row)
-                        row.Update["#image"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
             //Spend
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
@@ -51193,25 +47898,27 @@ namespace GeneratedCode.Документи.ТабличніСписки
                 form.Grid.AppendColumn(column);
             }
   
-            //Назва: Назва, "Назва"
+            //Image+Label
             {
                 SignalListItemFactory factory = SignalListItemFactory.New();
                 factory.OnSetup += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.NewFromType("string");
+                    listItem.SetChild(ImageLabelTablePartCell.New());
                 };
                 factory.OnBind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
-                        (row.Update["Назва"] = ()=> cell.SetText(row.Fields["Назва"])).Invoke();
+                    if (listItem.Child is ImageLabelTablePartCell cell && listItem.Item is DocumentRowJournal row)
+                        (row.Update["#image+label"] = ()=>
+                            cell.SetImageAndText(row.DeletionLabel ? InterfaceGtk4.Icon.ForTabularLists.Delete : InterfaceGtk4.Icon.ForTabularLists.Normal, row.Fields["Назва"])
+                        ).Invoke(); 
                 };
                 factory.OnUnbind += (_, args) =>
                 {
                     if (args.Object is not ListItem listItem) return;
                     if (listItem.Item is DocumentRowJournal row)
-                        row.Update["Назва"] = null;
+                        row.Update["#image+label"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва", factory);
                 column.Resizable = true;

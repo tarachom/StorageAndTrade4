@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.ПлатіжнеДорученняВхі�
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_326eAe3336PyMTjKndpWw")]
+[GObject.Subclass<DocumentFormElement>("PlatizhneDoruchenniaVkhidne_Element")]
 partial class ПлатіжнеДорученняВхідне_Елемент : DocumentFormElement
 {
     public ПлатіжнеДорученняВхідне_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class ПлатіжнеДорученняВхідне_Елемент : Do
 
         CreateDocName(ПлатіжнеДорученняВхідне_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class ПлатіжнеДорученняВхідне_Елемент : Do
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class ПлатіжнеДорученняВхідне_Елемент : Do
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

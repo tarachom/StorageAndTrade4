@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.Додаток1ДоПодатковоїН
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_C3tPu1rFEUWTrQ7vru8ChA")]
+[GObject.Subclass<DocumentFormElement>("Dodatok1DoPodatkovoiNakladnoi_Element")]
 partial class Додаток1ДоПодатковоїНакладної_Елемент : DocumentFormElement
 {
     public Додаток1ДоПодатковоїНакладної_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class Додаток1ДоПодатковоїНакладної_Елем
 
         CreateDocName(Додаток1ДоПодатковоїНакладної_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class Додаток1ДоПодатковоїНакладної_Елем
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class Додаток1ДоПодатковоїНакладної_Елем
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

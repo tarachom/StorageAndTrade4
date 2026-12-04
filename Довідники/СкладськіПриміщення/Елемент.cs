@@ -11,6 +11,7 @@ using AccountingSoftware;
 using GeneratedCode.Довідники;
 using GeneratedCode.Документи;
 using GeneratedCode.Перелічення;
+using Функції = StorageAndTrade.СкладськіПриміщення_Функції;
 
 namespace StorageAndTrade;
 
@@ -115,5 +116,10 @@ partial class СкладськіПриміщення_Елемент : DirectoryF
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

@@ -307,6 +307,7 @@ partial class АвансовийЗвіт_ТабличнаЧастина_Пров
 
     Task ПісляДодаванняНового(ItemRow row)
     {
+        row.ВидПроводки = ВидиПроводок.Дебет;
         return Task.CompletedTask;
     }
 

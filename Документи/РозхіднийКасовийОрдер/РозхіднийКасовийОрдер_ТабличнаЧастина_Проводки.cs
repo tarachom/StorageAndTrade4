@@ -307,6 +307,7 @@ partial class РозхіднийКасовийОрдер_ТабличнаЧас�
 
     Task ПісляДодаванняНового(ItemRow row)
     {
+        row.ВидПроводки = ВидиПроводок.Дебет;
         return Task.CompletedTask;
     }
 

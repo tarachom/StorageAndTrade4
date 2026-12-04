@@ -8,6 +8,8 @@ using Gtk;
 using InterfaceGtk4;
 
 using GeneratedCode.Довідники;
+using Функції = StorageAndTrade.ТипорозміриКомірок_Функції;
+using AccountingSoftware;
 
 namespace StorageAndTrade;
 
@@ -133,5 +135,10 @@ partial class ТипорозміриКомірок_Елемент : DirectoryFor
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

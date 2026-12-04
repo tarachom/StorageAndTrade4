@@ -307,6 +307,7 @@ partial class ПоверненняТоварівВідКлієнта_Табли�
 
     Task ПісляДодаванняНового(ItemRow row)
     {
+        row.ВидПроводки = ВидиПроводок.Дебет;
         return Task.CompletedTask;
     }
 

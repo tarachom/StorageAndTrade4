@@ -8,6 +8,9 @@ using Gtk;
 using InterfaceGtk4;
 
 using GeneratedCode.Довідники;
+using Функції = StorageAndTrade.Банки_Функції;
+using AccountingSoftware;
+
 namespace StorageAndTrade;
 
 [GObject.Subclass<DirectoryFormElement>("Element_dXg5UC4Abk2zyf24w4jkOw")]
@@ -330,5 +333,10 @@ partial class Банки_Елемент : DirectoryFormElement
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

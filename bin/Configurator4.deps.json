@@ -9,8 +9,8 @@
       "Configurator4/4.0.0.0": {
         "dependencies": {
           "AccountingSoftware": "4.0.0",
-          "GirCore.Gtk-4.0": "0.9.0-preview.1",
-          "GirCore.GtkSource-5": "0.9.0-preview.1",
+          "GirCore.Gtk-4.0": "0.9.0-preview.2",
+          "GirCore.GtkSource-5": "0.9.0-preview.2",
           "InterfaceGtk4": "4.0.0"
         },
         "runtime": {
@@ -26,178 +26,178 @@
           }
         }
       },
-      "GirCore.Cairo-1.0/0.9.0-preview.1": {
+      "GirCore.Cairo-1.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.GObject-2.0": "0.9.0-preview.1"
+          "GirCore.GObject-2.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/cairo-1.0.dll": {
+          "lib/net11.0/cairo-1.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "cairo-1.0.dll"
           }
         }
       },
-      "GirCore.FreeType2-2.0/0.9.0-preview.1": {
+      "GirCore.FreeType2-2.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.GLib-2.0": "0.9.0-preview.1",
-          "GirCore.GObject-2.0": "0.9.0-preview.1"
+          "GirCore.GLib-2.0": "0.9.0-preview.2",
+          "GirCore.GObject-2.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/freetype2-2.0.dll": {
+          "lib/net11.0/freetype2-2.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "freetype2-2.0.dll"
           }
         }
       },
-      "GirCore.Gdk-4.0/0.9.0-preview.1": {
+      "GirCore.Gdk-4.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.Cairo-1.0": "0.9.0-preview.1",
-          "GirCore.GdkPixbuf-2.0": "0.9.0-preview.1",
-          "GirCore.Gio-2.0": "0.9.0-preview.1",
-          "GirCore.Pango-1.0": "0.9.0-preview.1",
-          "GirCore.PangoCairo-1.0": "0.9.0-preview.1"
+          "GirCore.Cairo-1.0": "0.9.0-preview.2",
+          "GirCore.GdkPixbuf-2.0": "0.9.0-preview.2",
+          "GirCore.Gio-2.0": "0.9.0-preview.2",
+          "GirCore.Pango-1.0": "0.9.0-preview.2",
+          "GirCore.PangoCairo-1.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/Gdk-4.0.dll": {
+          "lib/net11.0/Gdk-4.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "Gdk-4.0.dll"
           }
         }
       },
-      "GirCore.GdkPixbuf-2.0/0.9.0-preview.1": {
+      "GirCore.GdkPixbuf-2.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.Gio-2.0": "0.9.0-preview.1"
+          "GirCore.Gio-2.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/GdkPixbuf-2.0.dll": {
+          "lib/net11.0/GdkPixbuf-2.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "GdkPixbuf-2.0.dll"
           }
         }
       },
-      "GirCore.Gio-2.0/0.9.0-preview.1": {
+      "GirCore.Gio-2.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.GObject-2.0": "0.9.0-preview.1"
+          "GirCore.GObject-2.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/Gio-2.0.dll": {
+          "lib/net11.0/Gio-2.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "Gio-2.0.dll"
           }
         }
       },
-      "GirCore.GLib-2.0/0.9.0-preview.1": {
+      "GirCore.GLib-2.0/0.9.0-preview.2": {
         "runtime": {
-          "lib/net10.0/GLib-2.0.dll": {
+          "lib/net11.0/GLib-2.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "GLib-2.0.dll"
           }
         }
       },
-      "GirCore.GObject-2.0/0.9.0-preview.1": {
+      "GirCore.GObject-2.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.GLib-2.0": "0.9.0-preview.1"
+          "GirCore.GLib-2.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/GObject-2.0.dll": {
+          "lib/net11.0/GObject-2.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "GObject-2.0.dll"
           }
         }
       },
-      "GirCore.Graphene-1.0/0.9.0-preview.1": {
+      "GirCore.Graphene-1.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.GObject-2.0": "0.9.0-preview.1"
+          "GirCore.GObject-2.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/Graphene-1.0.dll": {
+          "lib/net11.0/Graphene-1.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "Graphene-1.0.dll"
           }
         }
       },
-      "GirCore.Gsk-4.0/0.9.0-preview.1": {
+      "GirCore.Gsk-4.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.Gdk-4.0": "0.9.0-preview.1",
-          "GirCore.Graphene-1.0": "0.9.0-preview.1"
+          "GirCore.Gdk-4.0": "0.9.0-preview.2",
+          "GirCore.Graphene-1.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/Gsk-4.0.dll": {
+          "lib/net11.0/Gsk-4.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "Gsk-4.0.dll"
           }
         }
       },
-      "GirCore.Gtk-4.0/0.9.0-preview.1": {
+      "GirCore.Gtk-4.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.Gdk-4.0": "0.9.0-preview.1",
-          "GirCore.Gsk-4.0": "0.9.0-preview.1"
+          "GirCore.Gdk-4.0": "0.9.0-preview.2",
+          "GirCore.Gsk-4.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/Gtk-4.0.dll": {
+          "lib/net11.0/Gtk-4.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "Gtk-4.0.dll"
           }
         }
       },
-      "GirCore.GtkSource-5/0.9.0-preview.1": {
+      "GirCore.GtkSource-5/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.Gtk-4.0": "0.9.0-preview.1"
+          "GirCore.Gtk-4.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/GtkSource-5.dll": {
+          "lib/net11.0/GtkSource-5.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "GtkSource-5.dll"
           }
         }
       },
-      "GirCore.HarfBuzz-0.0/0.9.0-preview.1": {
+      "GirCore.HarfBuzz-0.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.FreeType2-2.0": "0.9.0-preview.1",
-          "GirCore.GObject-2.0": "0.9.0-preview.1"
+          "GirCore.FreeType2-2.0": "0.9.0-preview.2",
+          "GirCore.GObject-2.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/HarfBuzz-0.0.dll": {
+          "lib/net11.0/HarfBuzz-0.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "HarfBuzz-0.0.dll"
           }
         }
       },
-      "GirCore.Pango-1.0/0.9.0-preview.1": {
+      "GirCore.Pango-1.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.Cairo-1.0": "0.9.0-preview.1",
-          "GirCore.GObject-2.0": "0.9.0-preview.1",
-          "GirCore.Gio-2.0": "0.9.0-preview.1",
-          "GirCore.HarfBuzz-0.0": "0.9.0-preview.1"
+          "GirCore.Cairo-1.0": "0.9.0-preview.2",
+          "GirCore.GObject-2.0": "0.9.0-preview.2",
+          "GirCore.Gio-2.0": "0.9.0-preview.2",
+          "GirCore.HarfBuzz-0.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/Pango-1.0.dll": {
+          "lib/net11.0/Pango-1.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "Pango-1.0.dll"
           }
         }
       },
-      "GirCore.PangoCairo-1.0/0.9.0-preview.1": {
+      "GirCore.PangoCairo-1.0/0.9.0-preview.2": {
         "dependencies": {
-          "GirCore.Cairo-1.0": "0.9.0-preview.1",
-          "GirCore.GObject-2.0": "0.9.0-preview.1",
-          "GirCore.Pango-1.0": "0.9.0-preview.1"
+          "GirCore.Cairo-1.0": "0.9.0-preview.2",
+          "GirCore.GObject-2.0": "0.9.0-preview.2",
+          "GirCore.Pango-1.0": "0.9.0-preview.2"
         },
         "runtime": {
-          "lib/net10.0/PangoCairo-1.0.dll": {
+          "lib/net11.0/PangoCairo-1.0.dll": {
             "assemblyVersion": "0.9.0.0",
             "fileVersion": "0.9.0.0",
             "localPath": "PangoCairo-1.0.dll"
@@ -349,7 +349,7 @@
       "InterfaceGtk4/4.0.0": {
         "dependencies": {
           "AccountingSoftware": "4.0.0",
-          "GirCore.Gtk-4.0": "0.9.0-preview.1",
+          "GirCore.Gtk-4.0": "0.9.0-preview.2",
           "Google.GenAI": "2.2.0",
           "InterfaceGtkLib": "4.0.0",
           "Microsoft.Extensions.AI": "11.0.1"
@@ -384,103 +384,103 @@
       "path": "bcrypt.net-next/4.2.0",
       "hashPath": "bcrypt.net-next.4.2.0.nupkg.sha512"
     },
-    "GirCore.Cairo-1.0/0.9.0-preview.1": {
+    "GirCore.Cairo-1.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-2H9nMGBX74wgMxZLfxDuKuBBK7MmzicvvsTx0OfmeHR8qLnekjdcTJ0+dvQymXVSi1MmU9XM0Em4vMX/nKLCsg==",
-      "path": "gircore.cairo-1.0/0.9.0-preview.1",
-      "hashPath": "gircore.cairo-1.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-lFIJ3+KdC7XXExahEXG7I83VaH1la+jUrzS8U81hpizOxfb7zlMSAII8J3dMB4QcJg1Y+akLgM6ugZx8rH5nxA==",
+      "path": "gircore.cairo-1.0/0.9.0-preview.2",
+      "hashPath": "gircore.cairo-1.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.FreeType2-2.0/0.9.0-preview.1": {
+    "GirCore.FreeType2-2.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-K0bujAFupZTUgSV8LNgGN2bCKOsv4FZdFxIVL+UMl4/VjZwdVyT/dB4Wp6yrBEQXMLik9lobcW1zOOX/IkfGrg==",
-      "path": "gircore.freetype2-2.0/0.9.0-preview.1",
-      "hashPath": "gircore.freetype2-2.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-+jLK46f2u1OIe6po5cJn6coVUsHkHayCTsaFs+4wYiBlKMSkU+XK8/4Hdun8+DhGbPiKB/8JSsHJAk6Uq9W/Zw==",
+      "path": "gircore.freetype2-2.0/0.9.0-preview.2",
+      "hashPath": "gircore.freetype2-2.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.Gdk-4.0/0.9.0-preview.1": {
+    "GirCore.Gdk-4.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-0VkbeID4ih5Dd+gxRy3G1eK/HTXgiKfqvMQSGoWmsi/FGBcPDQM+k12h8T/UNopfHnApLLh+PfMtXZgS6gnlsQ==",
-      "path": "gircore.gdk-4.0/0.9.0-preview.1",
-      "hashPath": "gircore.gdk-4.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-sXsGzYGk5Mr3x38IinSff0KXe407wuNYJ9nzhO9DyYohbWmhKHkQCHubsLwuLeTCi0tIQ8re+1gI5whEkZbv7g==",
+      "path": "gircore.gdk-4.0/0.9.0-preview.2",
+      "hashPath": "gircore.gdk-4.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.GdkPixbuf-2.0/0.9.0-preview.1": {
+    "GirCore.GdkPixbuf-2.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-UuFt19sMydnFwAt/xPAB4k9LRZnxzVqTTHL70Kj6l5EW8VEYsZNNHx7SMAc3ftaQa2A8xZqjPt5wpQnRPgBVGQ==",
-      "path": "gircore.gdkpixbuf-2.0/0.9.0-preview.1",
-      "hashPath": "gircore.gdkpixbuf-2.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-3FH04wdMxKjNYt/jugOQ575TxPjIBfnV3ozTR+k8nfa18oSfXUdWIMXtnkzMNWWet4Fi5fRFZlPudAW7yQO1dA==",
+      "path": "gircore.gdkpixbuf-2.0/0.9.0-preview.2",
+      "hashPath": "gircore.gdkpixbuf-2.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.Gio-2.0/0.9.0-preview.1": {
+    "GirCore.Gio-2.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-NZ+D8JW63XBgTTQBIYy2rbEtrrdMLPI2oU1mHHyDL6uhXcjEt/GoQPwPoVuzDZazZob2MqIwiTiVYdQYkI6m2w==",
-      "path": "gircore.gio-2.0/0.9.0-preview.1",
-      "hashPath": "gircore.gio-2.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-oaOJwFzHiWIYEeXon64RxmX1BPK1dbmYkmReQ64Zv4ZYJE0s0FGoZCVFZue6EDQKkb7Ms0RXkICgivUzVHFgHg==",
+      "path": "gircore.gio-2.0/0.9.0-preview.2",
+      "hashPath": "gircore.gio-2.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.GLib-2.0/0.9.0-preview.1": {
+    "GirCore.GLib-2.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-4iWcIkTXjKhlRI2Au4hy/KjCiLeaBkd09JwjUeiyoDN6+5TIcFDONCfs2Z5ZQPZHaA7k7l7sDF4wsgB0Z+MK8w==",
-      "path": "gircore.glib-2.0/0.9.0-preview.1",
-      "hashPath": "gircore.glib-2.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-Bbe58HDeGAIF2OROt+JgQ8CNV8H0gv7XE0jbDmKDwGAW5OdyiXwGvv8P+ZHxQM9+VS5w04/Lg6vYBoprUjGKUA==",
+      "path": "gircore.glib-2.0/0.9.0-preview.2",
+      "hashPath": "gircore.glib-2.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.GObject-2.0/0.9.0-preview.1": {
+    "GirCore.GObject-2.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-iDUj5K7hV3vZDIXxfuBOOwMFfhZI59kusQTczW46hC6b00nsci14eVFDqPWJtI2sggXxZpzRlnuOUBfKMXLc2A==",
-      "path": "gircore.gobject-2.0/0.9.0-preview.1",
-      "hashPath": "gircore.gobject-2.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-c3ZQ21/mx7SrhVekjz7dtx5qdjSi5jO9B9EyXJfkHdTUGp/PTPbdgecNWUxUFSDmXf7+02/VYYpOV+6LU2CA2Q==",
+      "path": "gircore.gobject-2.0/0.9.0-preview.2",
+      "hashPath": "gircore.gobject-2.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.Graphene-1.0/0.9.0-preview.1": {
+    "GirCore.Graphene-1.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-h6vrll8pwKiQZ/7uIMtBRYu/pnUVtxvVh+qGf2JIRCsE5qaz+Ft9o9bp4/YvyTXT/em9t637jZPqBKP2drL/sg==",
-      "path": "gircore.graphene-1.0/0.9.0-preview.1",
-      "hashPath": "gircore.graphene-1.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-DkSiLbh0/hGZ1gD3+Rzbqi3783d53XRFmfHF2xk8zSMyCiUSIDooTr2ILr0k/I+eUtk9E7FPEiLehfr00w4t5Q==",
+      "path": "gircore.graphene-1.0/0.9.0-preview.2",
+      "hashPath": "gircore.graphene-1.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.Gsk-4.0/0.9.0-preview.1": {
+    "GirCore.Gsk-4.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-p0mOGKN6AefPSiwkdcp5Y2dBzDNYohddNP3SdziPudFnZxqZ+DBYvzAwCrPUZvCpUqn8YQPJuqdWm44g6sA2/w==",
-      "path": "gircore.gsk-4.0/0.9.0-preview.1",
-      "hashPath": "gircore.gsk-4.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-ZEl8fqH5AlaubYlAtB39DOCV2lwe7Wmi8uGoPbwaj72umgmejfqhAycCFPCRT71bI5pPBhG3zcGiVPN+Nf1C4A==",
+      "path": "gircore.gsk-4.0/0.9.0-preview.2",
+      "hashPath": "gircore.gsk-4.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.Gtk-4.0/0.9.0-preview.1": {
+    "GirCore.Gtk-4.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-LwAsW9luY5kxIUycTKhNXRi05KhHENhAvyFOTUznqUCxqFC3gPIJ4VJOdMF4tOg8/5brF8lh9fn/GIG7NBAOXA==",
-      "path": "gircore.gtk-4.0/0.9.0-preview.1",
-      "hashPath": "gircore.gtk-4.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-bwbSwEv+B1P2hHv5YUmfywjBTNZ516xAC3CpHY+4Iv3dRVdVFt1BK2elxLpm+2Spv5UDqFTfVnUK+7EUxLfXoQ==",
+      "path": "gircore.gtk-4.0/0.9.0-preview.2",
+      "hashPath": "gircore.gtk-4.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.GtkSource-5/0.9.0-preview.1": {
+    "GirCore.GtkSource-5/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-kFsWgnJPCYlY4yMtZYW2mHNxebnokBsD9WFWB//voD6zJTvvtbGOn60Iq3L4ng6s6NMpj1nWfEeSRMX2mkUvUA==",
-      "path": "gircore.gtksource-5/0.9.0-preview.1",
-      "hashPath": "gircore.gtksource-5.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-FIfsuE82Wrb9h1KoPD+RQTu7RrSZ4kw9y4SI17InEBSlhV9rf/aLiqHwdtRFNlUc9b7UGwVzCcggz0E5b1v4KQ==",
+      "path": "gircore.gtksource-5/0.9.0-preview.2",
+      "hashPath": "gircore.gtksource-5.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.HarfBuzz-0.0/0.9.0-preview.1": {
+    "GirCore.HarfBuzz-0.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-vqSPR7vEY4lN6BVkJf2K46nEvNC9gIsr+FBH3LLgrid8CPFxOa32MPHChLDJYaRIZEQktoNWLwjXz7A0jJX2Yw==",
-      "path": "gircore.harfbuzz-0.0/0.9.0-preview.1",
-      "hashPath": "gircore.harfbuzz-0.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-ATGmNlWEMWLmU4IZ29xRTACeaAggCGkzkSJd4Sguyb1brTOJcSxg5Ee3fgQPdliiYrfz695lENoph2JLCg4XwQ==",
+      "path": "gircore.harfbuzz-0.0/0.9.0-preview.2",
+      "hashPath": "gircore.harfbuzz-0.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.Pango-1.0/0.9.0-preview.1": {
+    "GirCore.Pango-1.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-UQtgyqNiUSX1b9bRp4b1P+/tZog6T0eTds2N+n0enHFT/XkpQL7+XVsKZuQx3i05fNdj/N1Takgk7ILfb3k6EQ==",
-      "path": "gircore.pango-1.0/0.9.0-preview.1",
-      "hashPath": "gircore.pango-1.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-WJhilPD/fwvo3m2nYatsKd067cNM0cmmN23nedAbbQGKHUGOm4Riy+k9M2tUD/BZaYzbBliJV0+XXBhNWSHd7g==",
+      "path": "gircore.pango-1.0/0.9.0-preview.2",
+      "hashPath": "gircore.pango-1.0.0.9.0-preview.2.nupkg.sha512"
     },
-    "GirCore.PangoCairo-1.0/0.9.0-preview.1": {
+    "GirCore.PangoCairo-1.0/0.9.0-preview.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-qLHPy79eEtcYJdemKpzH6VJkdT/gbn6wAbfF7e6al41+BG/VzUgDf6+lu+RoyoS/gILodU3VnKqMyy1mp8qsOw==",
-      "path": "gircore.pangocairo-1.0/0.9.0-preview.1",
-      "hashPath": "gircore.pangocairo-1.0.0.9.0-preview.1.nupkg.sha512"
+      "sha512": "sha512-4xA7hsqlNAtwjq2EQJn1Du1Bpj6PXbLkRRdugpFg3oSg/JE3U9GAhARhyvJChFMYv1ofv6Sy74I1KCzqCMIhqw==",
+      "path": "gircore.pangocairo-1.0/0.9.0-preview.2",
+      "hashPath": "gircore.pangocairo-1.0.0.9.0-preview.2.nupkg.sha512"
     },
     "Google.Apis/1.69.0": {
       "type": "package",

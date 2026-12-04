@@ -10,6 +10,7 @@ using AccountingSoftware;
 
 using GeneratedCode.Довідники;
 using GeneratedCode.Перелічення;
+using Функції = StorageAndTrade.Категорії_Функції;
 
 namespace StorageAndTrade;
 
@@ -196,5 +197,10 @@ partial class Категорії_Елемент : DirectoryFormElement
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

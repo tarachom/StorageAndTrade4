@@ -9,6 +9,8 @@ using InterfaceGtk4;
 
 using GeneratedCode.Довідники;
 using GeneratedCode.Перелічення;
+using Функції = StorageAndTrade.ВидиНоменклатури_Функції;
+using AccountingSoftware;
 
 namespace StorageAndTrade;
 
@@ -126,5 +128,10 @@ partial class ВидиНоменклатури_Елемент : DirectoryFormEle
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

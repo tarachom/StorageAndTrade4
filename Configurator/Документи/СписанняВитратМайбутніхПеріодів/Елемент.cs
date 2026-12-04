@@ -17,7 +17,7 @@ using Функції = StorageAndTrade.СписанняВитратМайбут�
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_W6eAdjO6Xe3QrCYNiEooQ")]
+[GObject.Subclass<DocumentFormElement>("SpysanniaVytratMaibutnikhPeriodiv_Element")]
 partial class СписанняВитратМайбутніхПеріодів_Елемент : DocumentFormElement
 {
     public СписанняВитратМайбутніхПеріодів_Object Елемент { get; init; } = new();
@@ -40,10 +40,10 @@ partial class СписанняВитратМайбутніхПеріодів_Е�
 
         CreateDocName(СписанняВитратМайбутніхПеріодів_Const.FULLNAME, НомерДок, ДатаДок);
         
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
         
             //НомерДок:
-            НомерДок.WidthRequest = 100;
+            НомерДок.WidthRequest = 300;
                         
             //ДатаДок:
             
@@ -61,6 +61,20 @@ partial class СписанняВитратМайбутніхПеріодів_Е�
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
 
         return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DocumentElement Interface = FunctionForInterfaces.ForDocument();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+
+        CreateTopStart(Interface.TopStartBox);
+        CreateTopEnd(Interface.TopEndBox);
+        CreateBottomStart(Interface.BottomStartBox);
+        CreateBottomEnd(Interface.BottomEndBox);
     }
 
     void CreateTopStart(Box vBox)
@@ -85,6 +99,8 @@ partial class СписанняВитратМайбутніхПеріодів_Е�
     {
         
     }
+
+    #endregion
 
     #region Присвоєння / зчитування значень
 

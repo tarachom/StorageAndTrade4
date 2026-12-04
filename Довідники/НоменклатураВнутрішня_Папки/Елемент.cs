@@ -8,6 +8,8 @@ using Gtk;
 using InterfaceGtk4;
 
 using GeneratedCode.Довідники;
+using Функції = StorageAndTrade.НоменклатураВнутрішня_Папки_Функції;
+using AccountingSoftware;
 
 namespace StorageAndTrade;
 
@@ -114,5 +116,10 @@ partial class НоменклатураВнутрішня_Папки_Елемен
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

@@ -43,7 +43,7 @@ partial class ВизначенняФінансовогоРезультату_Е�
 
         CreateDocName(ВизначенняФінансовогоРезультату_Const.FULLNAME, НомерДок, ДатаДок);
         CreateField(HBoxTop, null, ВідобразитиВБухгалтерськомуОбліку);
-        CreateField(HBoxComment, "Коментар:", Коментар);
+        CreateField(Interface.CommentBox, "Коментар:", Коментар);
 
         //НомерДок:
         НомерДок.WidthRequest = 100;

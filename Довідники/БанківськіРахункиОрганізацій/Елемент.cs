@@ -8,6 +8,8 @@ using Gtk;
 using InterfaceGtk4;
 
 using GeneratedCode.Довідники;
+using Функції = StorageAndTrade.БанківськіРахункиОрганізацій_Функції;
+using AccountingSoftware;
 
 namespace StorageAndTrade;
 
@@ -147,5 +149,10 @@ partial class БанківськіРахункиОрганізацій_Елем�
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

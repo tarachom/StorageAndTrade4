@@ -307,6 +307,7 @@ partial class РахунокФактура_ТабличнаЧастина_Про
 
     Task ПісляДодаванняНового(ItemRow row)
     {
+        row.ВидПроводки = ВидиПроводок.Дебет;
         return Task.CompletedTask;
     }
 

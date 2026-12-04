@@ -3,7 +3,7 @@
  *
  * Конфігурації ""Зберігання та Торгівля" для України"
  * Автор Тарахомин Юрій Іванович, accounting.org.ua
- * Дата конфігурації: 22.11.2026 16:28:29
+ * Дата конфігурації: 03.12.2026 22:21:46
  *
  *
  * Згенеровано в Конфігураторі 4. Шаблон GeneratedCode.xslt
@@ -115,7 +115,6 @@ namespace GeneratedCode
                         "Банки" => await new Довідники.Банки_Pointer(uuidAndText.Uuid).GetPresentation(),
                         "СкладськіПриміщення" => await new Довідники.СкладськіПриміщення_Pointer(uuidAndText.Uuid).GetPresentation(),
                         "СкладськіКомірки" => await new Довідники.СкладськіКомірки_Pointer(uuidAndText.Uuid).GetPresentation(),
-                        "ОбластьЗберігання" => await new Довідники.ОбластьЗберігання_Pointer(uuidAndText.Uuid).GetPresentation(),
                         "ТипорозміриКомірок" => await new Довідники.ТипорозміриКомірок_Pointer(uuidAndText.Uuid).GetPresentation(),
                         "СкладськіКомірки_Папки" => await new Довідники.СкладськіКомірки_Папки_Pointer(uuidAndText.Uuid).GetPresentation(),
                         "Блокнот" => await new Довідники.Блокнот_Pointer(uuidAndText.Uuid).GetPresentation(),
@@ -487,10 +486,10 @@ namespace GeneratedCode.Константи
             
             public const string TABLE = "tab_a69";
             
-            public const string Дата = "col_a7";
-            public const string Коментар = "col_a8";
-            public const string Обєкт = "col_a1";
-            public const string Користувач = "col_a2";
+            public const string Дата = "col_a7"; /* Тип даних: datetime -> DateTime */
+            public const string Коментар = "col_a8"; /* Тип даних: string -> string */
+            public const string Обєкт = "col_a1"; /* Тип даних: string -> string */
+            public const string Користувач = "col_a2"; /* Тип даних: string -> string */
             public List<Record> Records { get; set; } = [];
 
             public event EventHandler? Saved;
@@ -601,12 +600,12 @@ namespace GeneratedCode.Константи
             
             public const string TABLE = "tab_a67";
             
-            public const string Назва = "col_a2";
-            public const string Дата = "col_a1";
-            public const string Ключ = "col_a5";
-            public const string Виконано = "col_a3";
-            public const string Заблоковано = "col_a4";
-            public const string Результат = "col_a6";
+            public const string Назва = "col_a2"; /* Тип даних: string -> string */
+            public const string Дата = "col_a1"; /* Тип даних: datetime -> DateTime */
+            public const string Ключ = "col_a5"; /* Тип даних: string -> string */
+            public const string Виконано = "col_a3"; /* Тип даних: boolean -> bool */
+            public const string Заблоковано = "col_a4"; /* Тип даних: boolean -> bool */
+            public const string Результат = "col_a6"; /* Тип даних: string -> string */
             public List<Record> Records { get; set; } = [];
 
             public event EventHandler? Saved;
@@ -723,10 +722,10 @@ namespace GeneratedCode.Константи
             
             public const string TABLE = "tab_b03";
             
-            public const string Обєкт = "col_a1";
-            public const string Користувач = "col_a2";
-            public const string ДатаБлокування = "col_a3";
-            public const string ДатаПідтвердженняБлокування = "col_a4";
+            public const string Обєкт = "col_a1"; /* Тип даних: any_pointer -> Guid */
+            public const string Користувач = "col_a2"; /* Тип даних: string -> string */
+            public const string ДатаБлокування = "col_a3"; /* Тип даних: datetime -> DateTime */
+            public const string ДатаПідтвердженняБлокування = "col_a4"; /* Тип даних: datetime -> DateTime */
             public List<Record> Records { get; set; } = [];
 
             public event EventHandler? Saved;
@@ -837,12 +836,12 @@ namespace GeneratedCode.Константи
             
             public const string TABLE = "tab_b21";
             
-            public const string Дата = "col_a2";
-            public const string НазваПроцесу = "col_a5";
-            public const string Обєкт = "col_a1";
-            public const string ТипОбєкту = "col_a6";
-            public const string НазваОбєкту = "col_a4";
-            public const string Повідомлення = "col_a3";
+            public const string Дата = "col_a2"; /* Тип даних: datetime -> DateTime */
+            public const string НазваПроцесу = "col_a5"; /* Тип даних: string -> string */
+            public const string Обєкт = "col_a1"; /* Тип даних: any_pointer -> Guid */
+            public const string ТипОбєкту = "col_a6"; /* Тип даних: string -> string */
+            public const string НазваОбєкту = "col_a4"; /* Тип даних: string -> string */
+            public const string Повідомлення = "col_a3"; /* Тип даних: string -> string */
             public List<Record> Records { get; set; } = [];
 
             public event EventHandler? Saved;
@@ -959,11 +958,11 @@ namespace GeneratedCode.Константи
             
             public const string TABLE = "tab_a80";
             
-            public const string Користувач = "col_a1";
-            public const string Журнал = "col_a2";
-            public const string ПеріодЗначення = "col_a3";
-            public const string ДатаСтарт = "col_a4";
-            public const string ДатаСтоп = "col_a5";
+            public const string Користувач = "col_a1"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+            public const string Журнал = "col_a2"; /* Тип даних: string -> string */
+            public const string ПеріодЗначення = "col_a3"; /* Тип даних: string -> string */
+            public const string ДатаСтарт = "col_a4"; /* Тип даних: date -> DateTime */
+            public const string ДатаСтоп = "col_a5"; /* Тип даних: date -> DateTime */
             public List<Record> Records { get; set; } = [];
 
             public event EventHandler? Saved;
@@ -2519,10 +2518,10 @@ namespace GeneratedCode.Константи
             
             public const string TABLE = "tab_b22";
             
-            public const string Дата = "col_a1";
-            public const string Стан = "col_a2";
-            public const string Посилання = "col_a3";
-            public const string Повідомлення = "col_a4";
+            public const string Дата = "col_a1"; /* Тип даних: datetime -> DateTime */
+            public const string Стан = "col_a2"; /* Тип даних: string -> string */
+            public const string Посилання = "col_a3"; /* Тип даних: string -> string */
+            public const string Повідомлення = "col_a4"; /* Тип даних: string -> string */
             public List<Record> Records { get; set; } = [];
 
             public event EventHandler? Saved;
@@ -2649,25 +2648,24 @@ namespace GeneratedCode.Довідники
 {
     
     #region DIRECTORY "Організації"
-    public static class Організації_Const
+    public class Організації_Const : DirectoryConst
     {
         public const string TABLE = "tab_a01";
         public const string TYPE = "Організації"; /* Назва вказівника */
         public const string POINTER = "Довідники.Організації"; /* Повна назва вказівника */
         public const string FULLNAME = "Організації"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a1", ];
         
-        public const string Назва = "col_a1";
-        public const string Код = "col_a2";
-        public const string НазваПовна = "col_a3";
-        public const string НазваСкорочена = "col_a4";
-        public const string ДатаРеєстрації = "col_a5";
-        public const string КраїнаРеєстрації = "col_a6";
-        public const string СвідоцтвоСеріяНомер = "col_a7";
-        public const string СвідоцтвоДатаВидачі = "col_a8";
-        public const string Холдинг = "col_a9";
-        public const string КлючовіСловаДляПошуку = "col_b1";
+        public const string Назва = "col_a1"; /* Тип даних: string -> string */
+        public const string Код = "col_a2"; /* Тип даних: string -> string */
+        public const string НазваПовна = "col_a3"; /* Тип даних: string -> string */
+        public const string НазваСкорочена = "col_a4"; /* Тип даних: string -> string */
+        public const string ДатаРеєстрації = "col_a5"; /* Тип даних: date -> DateTime */
+        public const string КраїнаРеєстрації = "col_a6"; /* Тип даних: string -> string */
+        public const string СвідоцтвоСеріяНомер = "col_a7"; /* Тип даних: string -> string */
+        public const string СвідоцтвоДатаВидачі = "col_a8"; /* Тип даних: string -> string */
+        public const string Холдинг = "col_a9"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_b1"; /* Тип даних: string -> string */
     }
 
     public class Організації_Object : DirectoryObject
@@ -2900,15 +2898,15 @@ namespace GeneratedCode.Довідники
 
         public const string TABLE = "tab_a02";
         
-        public const string Тип = "col_a9";
-        public const string Телефон = "col_a4";
-        public const string ЕлектроннаПошта = "col_a5";
-        public const string Країна = "col_a1";
-        public const string Область = "col_a6";
-        public const string Район = "col_a2";
-        public const string Місто = "col_a3";
-        public const string Значення = "col_a8";
-        public const string НомерРядка = "col_a7";
+        public const string Тип = "col_a9"; /* Тип даних: enum -> Перелічення.ТипиКонтактноїІнформації */
+        public const string Телефон = "col_a4"; /* Тип даних: string -> string */
+        public const string ЕлектроннаПошта = "col_a5"; /* Тип даних: string -> string */
+        public const string Країна = "col_a1"; /* Тип даних: string -> string */
+        public const string Область = "col_a6"; /* Тип даних: string -> string */
+        public const string Район = "col_a2"; /* Тип даних: string -> string */
+        public const string Місто = "col_a3"; /* Тип даних: string -> string */
+        public const string Значення = "col_a8"; /* Тип даних: string -> string */
+        public const string НомерРядка = "col_a7"; /* Тип даних: integer -> int */
 
         public Організації_Object Owner { get; private set; }
         
@@ -3055,29 +3053,28 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Номенклатура"
-    public static class Номенклатура_Const
+    public class Номенклатура_Const : DirectoryConst
     {
         public const string TABLE = "tab_a03";
         public const string TYPE = "Номенклатура"; /* Назва вказівника */
         public const string POINTER = "Довідники.Номенклатура"; /* Повна назва вказівника */
         public const string FULLNAME = "Номенклатура"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_b1", ];
         
-        public const string Назва = "col_b1";
-        public const string Код = "col_b2";
-        public const string НазваПовна = "col_b4";
-        public const string Опис = "col_a1";
-        public const string Артикул = "col_b3";
-        public const string ТипНоменклатури = "col_b5";
-        public const string Виробник = "col_a2";
-        public const string ВидНоменклатури = "col_a3";
-        public const string ОдиницяВиміру = "col_a4";
-        public const string Папка = "col_a5";
-        public const string ОсновнаКартинкаФайл = "col_a7";
-        public const string Категорія = "col_a6";
-        public const string БазоваОдиницяВиміру = "col_a8";
-        public const string ОдиницяДляЗвітів = "col_b6";
+        public const string Назва = "col_b1"; /* Тип даних: string -> string */
+        public const string Код = "col_b2"; /* Тип даних: string -> string */
+        public const string НазваПовна = "col_b4"; /* Тип даних: string -> string */
+        public const string Опис = "col_a1"; /* Тип даних: string -> string */
+        public const string Артикул = "col_b3"; /* Тип даних: string -> string */
+        public const string ТипНоменклатури = "col_b5"; /* Тип даних: enum -> Перелічення.ТипиНоменклатури */
+        public const string Виробник = "col_a2"; /* Тип даних: pointer -> Довідники.Виробники_Pointer */
+        public const string ВидНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ВидиНоменклатури_Pointer */
+        public const string ОдиницяВиміру = "col_a4"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Папка = "col_a5"; /* Тип даних: pointer -> Довідники.Номенклатура_Папки_Pointer */
+        public const string ОсновнаКартинкаФайл = "col_a7"; /* Тип даних: pointer -> Довідники.Файли_Pointer */
+        public const string Категорія = "col_a6"; /* Тип даних: pointer -> Довідники.Категорії_Pointer */
+        public const string БазоваОдиницяВиміру = "col_a8"; /* Тип даних: pointer -> Довідники.КласифікаторОдиницьВиміру_Pointer */
+        public const string ОдиницяДляЗвітів = "col_b6"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
     }
 
     public class Номенклатура_Object : DirectoryObject
@@ -3340,9 +3337,9 @@ namespace GeneratedCode.Довідники
 
         public const string TABLE = "tab_b19";
         
-        public const string Файл = "col_a1";
-        public const string Основний = "col_a3";
-        public const string НомерРядка = "col_a2";
+        public const string Файл = "col_a1"; /* Тип даних: pointer -> Довідники.Файли_Pointer */
+        public const string Основний = "col_a3"; /* Тип даних: boolean -> bool */
+        public const string НомерРядка = "col_a2"; /* Тип даних: integer -> int */
 
         public Номенклатура_Object Owner { get; private set; }
         
@@ -3475,17 +3472,16 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Виробники"
-    public static class Виробники_Const
+    public class Виробники_Const : DirectoryConst
     {
         public const string TABLE = "tab_a04";
         public const string TYPE = "Виробники"; /* Назва вказівника */
         public const string POINTER = "Довідники.Виробники"; /* Повна назва вказівника */
         public const string FULLNAME = "Виробники"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_b6", ];
         
-        public const string Назва = "col_b6";
-        public const string Код = "col_b7";
+        public const string Назва = "col_b6"; /* Тип даних: string -> string */
+        public const string Код = "col_b7"; /* Тип даних: string -> string */
     }
 
     public class Виробники_Object : DirectoryObject
@@ -3646,20 +3642,19 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ВидиНоменклатури"
-    public static class ВидиНоменклатури_Const
+    public class ВидиНоменклатури_Const : DirectoryConst
     {
         public const string TABLE = "tab_a05";
         public const string TYPE = "ВидиНоменклатури"; /* Назва вказівника */
         public const string POINTER = "Довідники.ВидиНоменклатури"; /* Повна назва вказівника */
         public const string FULLNAME = "Види номенклатури"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_b8", ];
         
-        public const string Назва = "col_b8";
-        public const string Код = "col_b9";
-        public const string Опис = "col_a2";
-        public const string ТипНоменклатури = "col_a1";
-        public const string ОдиницяВиміру = "col_a4";
+        public const string Назва = "col_b8"; /* Тип даних: string -> string */
+        public const string Код = "col_b9"; /* Тип даних: string -> string */
+        public const string Опис = "col_a2"; /* Тип даних: string -> string */
+        public const string ТипНоменклатури = "col_a1"; /* Тип даних: enum -> Перелічення.ТипиНоменклатури */
+        public const string ОдиницяВиміру = "col_a4"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
     }
 
     public class ВидиНоменклатури_Object : DirectoryObject
@@ -3835,23 +3830,22 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ПакуванняОдиниціВиміру"
-    public static class ПакуванняОдиниціВиміру_Const
+    public class ПакуванняОдиниціВиміру_Const : DirectoryConst
     {
         public const string TABLE = "tab_a06";
         public const string TYPE = "ПакуванняОдиниціВиміру"; /* Назва вказівника */
         public const string POINTER = "Довідники.ПакуванняОдиниціВиміру"; /* Повна назва вказівника */
         public const string FULLNAME = "Одиниці виміру"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_c1", ];
         
-        public const string Назва = "col_c1";
-        public const string Код = "col_c2";
-        public const string НазваПовна = "col_c3";
-        public const string ОдиницяЗаКласифікатором = "col_a1";
-        public const string Коєфіціент = "col_a2";
-        public const string Вага = "col_a3";
-        public const string Обєм = "col_a4";
-        public const string Номенклатура = "col_a5";
+        public const string Назва = "col_c1"; /* Тип даних: string -> string */
+        public const string Код = "col_c2"; /* Тип даних: string -> string */
+        public const string НазваПовна = "col_c3"; /* Тип даних: string -> string */
+        public const string ОдиницяЗаКласифікатором = "col_a1"; /* Тип даних: pointer -> Довідники.КласифікаторОдиницьВиміру_Pointer */
+        public const string Коєфіціент = "col_a2"; /* Тип даних: numeric -> decimal */
+        public const string Вага = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Обєм = "col_a4"; /* Тип даних: numeric -> decimal */
+        public const string Номенклатура = "col_a5"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
     }
 
     public class ПакуванняОдиниціВиміру_Object : DirectoryObject
@@ -4044,20 +4038,19 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Валюти"
-    public static class Валюти_Const
+    public class Валюти_Const : DirectoryConst
     {
         public const string TABLE = "tab_a07";
         public const string TYPE = "Валюти"; /* Назва вказівника */
         public const string POINTER = "Довідники.Валюти"; /* Повна назва вказівника */
         public const string FULLNAME = "Валюти"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_c5", ];
         
-        public const string Назва = "col_c5";
-        public const string КороткаНазва = "col_a2";
-        public const string Код = "col_c6";
-        public const string Код_R030 = "col_a1";
-        public const string ВиводитиКурсНаСтартову = "col_a3";
+        public const string Назва = "col_c5"; /* Тип даних: string -> string */
+        public const string КороткаНазва = "col_a2"; /* Тип даних: string -> string */
+        public const string Код = "col_c6"; /* Тип даних: string -> string */
+        public const string Код_R030 = "col_a1"; /* Тип даних: string -> string */
+        public const string ВиводитиКурсНаСтартову = "col_a3"; /* Тип даних: boolean -> bool */
     }
 
     public class Валюти_Object : DirectoryObject
@@ -4239,25 +4232,24 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Контрагенти"
-    public static class Контрагенти_Const
+    public class Контрагенти_Const : DirectoryConst
     {
         public const string TABLE = "tab_a08";
         public const string TYPE = "Контрагенти"; /* Назва вказівника */
         public const string POINTER = "Довідники.Контрагенти"; /* Повна назва вказівника */
         public const string FULLNAME = "Контрагенти"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_c7", ];
         
-        public const string Назва = "col_c7";
-        public const string Код = "col_c8";
-        public const string НазваПовна = "col_c9";
-        public const string РеєстраційнийНомер = "col_d1";
-        public const string Папка = "col_a1";
-        public const string Опис = "col_a2";
-        public const string КлючовіСловаДляПошуку = "col_a3";
-        public const string Постачальник = "col_a4";
-        public const string Покупець = "col_a5";
-        public const string Категорія = "col_a6";
+        public const string Назва = "col_c7"; /* Тип даних: string -> string */
+        public const string Код = "col_c8"; /* Тип даних: string -> string */
+        public const string НазваПовна = "col_c9"; /* Тип даних: string -> string */
+        public const string РеєстраційнийНомер = "col_d1"; /* Тип даних: string -> string */
+        public const string Папка = "col_a1"; /* Тип даних: pointer -> Довідники.Контрагенти_Папки_Pointer */
+        public const string Опис = "col_a2"; /* Тип даних: string -> string */
+        public const string КлючовіСловаДляПошуку = "col_a3"; /* Тип даних: string -> string */
+        public const string Постачальник = "col_a4"; /* Тип даних: boolean -> bool */
+        public const string Покупець = "col_a5"; /* Тип даних: boolean -> bool */
+        public const string Категорія = "col_a6"; /* Тип даних: pointer -> Довідники.Категорії_Pointer */
     }
 
     public class Контрагенти_Object : DirectoryObject
@@ -4503,15 +4495,15 @@ namespace GeneratedCode.Довідники
 
         public const string TABLE = "tab_a09";
         
-        public const string Тип = "col_d2";
-        public const string Телефон = "col_d8";
-        public const string ЕлектроннаПошта = "col_d7";
-        public const string Країна = "col_d3";
-        public const string Область = "col_d5";
-        public const string Район = "col_d4";
-        public const string Місто = "col_d6";
-        public const string Значення = "col_a1";
-        public const string НомерРядка = "col_a2";
+        public const string Тип = "col_d2"; /* Тип даних: enum -> Перелічення.ТипиКонтактноїІнформації */
+        public const string Телефон = "col_d8"; /* Тип даних: string -> string */
+        public const string ЕлектроннаПошта = "col_d7"; /* Тип даних: string -> string */
+        public const string Країна = "col_d3"; /* Тип даних: string -> string */
+        public const string Область = "col_d5"; /* Тип даних: string -> string */
+        public const string Район = "col_d4"; /* Тип даних: string -> string */
+        public const string Місто = "col_d6"; /* Тип даних: string -> string */
+        public const string Значення = "col_a1"; /* Тип даних: string -> string */
+        public const string НомерРядка = "col_a2"; /* Тип даних: integer -> int */
 
         public Контрагенти_Object Owner { get; private set; }
         
@@ -4669,8 +4661,8 @@ namespace GeneratedCode.Довідники
 
         public const string TABLE = "tab_b20";
         
-        public const string Файл = "col_a1";
-        public const string НомерРядка = "col_a2";
+        public const string Файл = "col_a1"; /* Тип даних: pointer -> Довідники.Файли_Pointer */
+        public const string НомерРядка = "col_a2"; /* Тип даних: integer -> int */
 
         public Контрагенти_Object Owner { get; private set; }
         
@@ -4799,25 +4791,24 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Склади"
-    public static class Склади_Const
+    public class Склади_Const : DirectoryConst
     {
         public const string TABLE = "tab_a10";
         public const string TYPE = "Склади"; /* Назва вказівника */
         public const string POINTER = "Довідники.Склади"; /* Повна назва вказівника */
         public const string FULLNAME = "Склади"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_d9", ];
         
-        public const string Назва = "col_d9";
-        public const string Код = "col_e1";
-        public const string ТипСкладу = "col_a1";
-        public const string Відповідальний = "col_a2";
-        public const string ВидЦін = "col_a3";
-        public const string Підрозділ = "col_a4";
-        public const string Папка = "col_a5";
-        public const string НалаштуванняАдресногоЗберігання = "col_a6";
-        public const string КлючовіСловаДляПошуку = "col_a7";
-        public const string Категорія = "col_a8";
+        public const string Назва = "col_d9"; /* Тип даних: string -> string */
+        public const string Код = "col_e1"; /* Тип даних: string -> string */
+        public const string ТипСкладу = "col_a1"; /* Тип даних: enum -> Перелічення.ТипиСкладів */
+        public const string Відповідальний = "col_a2"; /* Тип даних: pointer -> Довідники.ФізичніОсоби_Pointer */
+        public const string ВидЦін = "col_a3"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string Підрозділ = "col_a4"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Папка = "col_a5"; /* Тип даних: pointer -> Довідники.Склади_Папки_Pointer */
+        public const string НалаштуванняАдресногоЗберігання = "col_a6"; /* Тип даних: enum -> Перелічення.НалаштуванняАдресногоЗберігання */
+        public const string КлючовіСловаДляПошуку = "col_a7"; /* Тип даних: string -> string */
+        public const string Категорія = "col_a8"; /* Тип даних: pointer -> Довідники.Категорії_Pointer */
     }
 
     public class Склади_Object : DirectoryObject
@@ -5050,15 +5041,15 @@ namespace GeneratedCode.Довідники
 
         public const string TABLE = "tab_a11";
         
-        public const string Тип = "col_e2";
-        public const string Телефон = "col_e8";
-        public const string ЕлектроннаПошта = "col_e7";
-        public const string Країна = "col_e3";
-        public const string Область = "col_e5";
-        public const string Район = "col_e4";
-        public const string Місто = "col_e6";
-        public const string Значення = "col_a1";
-        public const string НомерРядка = "col_a2";
+        public const string Тип = "col_e2"; /* Тип даних: enum -> Перелічення.ТипиКонтактноїІнформації */
+        public const string Телефон = "col_e8"; /* Тип даних: string -> string */
+        public const string ЕлектроннаПошта = "col_e7"; /* Тип даних: string -> string */
+        public const string Країна = "col_e3"; /* Тип даних: string -> string */
+        public const string Область = "col_e5"; /* Тип даних: string -> string */
+        public const string Район = "col_e4"; /* Тип даних: string -> string */
+        public const string Місто = "col_e6"; /* Тип даних: string -> string */
+        public const string Значення = "col_a1"; /* Тип даних: string -> string */
+        public const string НомерРядка = "col_a2"; /* Тип даних: integer -> int */
 
         public Склади_Object Owner { get; private set; }
         
@@ -5205,18 +5196,17 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ВидиЦін"
-    public static class ВидиЦін_Const
+    public class ВидиЦін_Const : DirectoryConst
     {
         public const string TABLE = "tab_a12";
         public const string TYPE = "ВидиЦін"; /* Назва вказівника */
         public const string POINTER = "Довідники.ВидиЦін"; /* Повна назва вказівника */
         public const string FULLNAME = "Види цін"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_e9", ];
         
-        public const string Назва = "col_e9";
-        public const string Код = "col_f1";
-        public const string Валюта = "col_f2";
+        public const string Назва = "col_e9"; /* Тип даних: string -> string */
+        public const string Код = "col_f1"; /* Тип даних: string -> string */
+        public const string Валюта = "col_f2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
     }
 
     public class ВидиЦін_Object : DirectoryObject
@@ -5382,18 +5372,17 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ВидиЦінПостачальників"
-    public static class ВидиЦінПостачальників_Const
+    public class ВидиЦінПостачальників_Const : DirectoryConst
     {
         public const string TABLE = "tab_a13";
         public const string TYPE = "ВидиЦінПостачальників"; /* Назва вказівника */
         public const string POINTER = "Довідники.ВидиЦінПостачальників"; /* Повна назва вказівника */
         public const string FULLNAME = "Види цін постачальників"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_f3", ];
         
-        public const string Назва = "col_f3";
-        public const string Код = "col_f4";
-        public const string Валюта = "col_f5";
+        public const string Назва = "col_f3"; /* Тип даних: string -> string */
+        public const string Код = "col_f4"; /* Тип даних: string -> string */
+        public const string Валюта = "col_f5"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
     }
 
     public class ВидиЦінПостачальників_Object : DirectoryObject
@@ -5559,20 +5548,19 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Користувачі"
-    public static class Користувачі_Const
+    public class Користувачі_Const : DirectoryConst
     {
         public const string TABLE = "tab_a14";
         public const string TYPE = "Користувачі"; /* Назва вказівника */
         public const string POINTER = "Довідники.Користувачі"; /* Повна назва вказівника */
         public const string FULLNAME = "Користувачі"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_f6", ];
         
-        public const string Назва = "col_f6";
-        public const string Код = "col_f7";
-        public const string ФізичнаОсоба = "col_a1";
-        public const string Коментар = "col_g6";
-        public const string КодВСпеціальнійТаблиці = "col_a2";
+        public const string Назва = "col_f6"; /* Тип даних: string -> string */
+        public const string Код = "col_f7"; /* Тип даних: string -> string */
+        public const string ФізичнаОсоба = "col_a1"; /* Тип даних: pointer -> Довідники.ФізичніОсоби_Pointer */
+        public const string Коментар = "col_g6"; /* Тип даних: string -> string */
+        public const string КодВСпеціальнійТаблиці = "col_a2"; /* Тип даних: any_pointer -> Guid */
     }
 
     public class Користувачі_Object : DirectoryObject
@@ -5780,15 +5768,15 @@ namespace GeneratedCode.Довідники
 
         public const string TABLE = "tab_a15";
         
-        public const string Тип = "col_f8";
-        public const string Телефон = "col_g5";
-        public const string ЕлектроннаПошта = "col_g4";
-        public const string Країна = "col_f9";
-        public const string Область = "col_g1";
-        public const string Район = "col_g2";
-        public const string Місто = "col_g3";
-        public const string НомерРядка = "col_a1";
-        public const string Значення = "col_a2";
+        public const string Тип = "col_f8"; /* Тип даних: enum -> Перелічення.ТипиКонтактноїІнформації */
+        public const string Телефон = "col_g5"; /* Тип даних: string -> string */
+        public const string ЕлектроннаПошта = "col_g4"; /* Тип даних: string -> string */
+        public const string Країна = "col_f9"; /* Тип даних: string -> string */
+        public const string Область = "col_g1"; /* Тип даних: string -> string */
+        public const string Район = "col_g2"; /* Тип даних: string -> string */
+        public const string Місто = "col_g3"; /* Тип даних: string -> string */
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Значення = "col_a2"; /* Тип даних: string -> string */
 
         public Користувачі_Object Owner { get; private set; }
         
@@ -5927,20 +5915,19 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ФізичніОсоби"
-    public static class ФізичніОсоби_Const
+    public class ФізичніОсоби_Const : DirectoryConst
     {
         public const string TABLE = "tab_a16";
         public const string TYPE = "ФізичніОсоби"; /* Назва вказівника */
         public const string POINTER = "Довідники.ФізичніОсоби"; /* Повна назва вказівника */
         public const string FULLNAME = "Фізичні особи"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_g7", ];
         
-        public const string Назва = "col_g7";
-        public const string Код = "col_g8";
-        public const string ДатаНародження = "col_g9";
-        public const string Стать = "col_a1";
-        public const string ІПН = "col_a2";
+        public const string Назва = "col_g7"; /* Тип даних: string -> string */
+        public const string Код = "col_g8"; /* Тип даних: string -> string */
+        public const string ДатаНародження = "col_g9"; /* Тип даних: date -> DateTime */
+        public const string Стать = "col_a1"; /* Тип даних: enum -> Перелічення.СтатьФізичноїОсоби */
+        public const string ІПН = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class ФізичніОсоби_Object : DirectoryObject
@@ -6148,15 +6135,15 @@ namespace GeneratedCode.Довідники
 
         public const string TABLE = "tab_a17";
         
-        public const string Тип = "col_h1";
-        public const string Телефон = "col_h7";
-        public const string ЕлектроннаПошта = "col_h6";
-        public const string Країна = "col_h2";
-        public const string Область = "col_h3";
-        public const string Район = "col_h4";
-        public const string Місто = "col_h5";
-        public const string Значення = "col_a1";
-        public const string НомерРядка = "col_a2";
+        public const string Тип = "col_h1"; /* Тип даних: enum -> Перелічення.ТипиКонтактноїІнформації */
+        public const string Телефон = "col_h7"; /* Тип даних: string -> string */
+        public const string ЕлектроннаПошта = "col_h6"; /* Тип даних: string -> string */
+        public const string Країна = "col_h2"; /* Тип даних: string -> string */
+        public const string Область = "col_h3"; /* Тип даних: string -> string */
+        public const string Район = "col_h4"; /* Тип даних: string -> string */
+        public const string Місто = "col_h5"; /* Тип даних: string -> string */
+        public const string Значення = "col_a1"; /* Тип даних: string -> string */
+        public const string НомерРядка = "col_a2"; /* Тип даних: integer -> int */
 
         public ФізичніОсоби_Object Owner { get; private set; }
         
@@ -6303,21 +6290,20 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "СтруктураПідприємства"
-    public static class СтруктураПідприємства_Const
+    public class СтруктураПідприємства_Const : DirectoryConst
     {
         public const string TABLE = "tab_a18";
         public const string TYPE = "СтруктураПідприємства"; /* Назва вказівника */
         public const string POINTER = "Довідники.СтруктураПідприємства"; /* Повна назва вказівника */
         public const string FULLNAME = "Структура підприємства"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_h8", ];
         
-        public const string Назва = "col_h8";
-        public const string Код = "col_h9";
-        public const string Керівник = "col_i1";
-        public const string Родич = "col_a1";
-        public const string Склад = "col_a2";
-        public const string Категорія = "col_a3";
+        public const string Назва = "col_h8"; /* Тип даних: string -> string */
+        public const string Код = "col_h9"; /* Тип даних: string -> string */
+        public const string Керівник = "col_i1"; /* Тип даних: pointer -> Довідники.ФізичніОсоби_Pointer */
+        public const string Родич = "col_a1"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Склад = "col_a2"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Категорія = "col_a3"; /* Тип даних: pointer -> Довідники.Категорії_Pointer */
     }
 
     public class СтруктураПідприємства_Object : DirectoryObject
@@ -6523,17 +6509,16 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "КраїниСвіту"
-    public static class КраїниСвіту_Const
+    public class КраїниСвіту_Const : DirectoryConst
     {
         public const string TABLE = "tab_a19";
         public const string TYPE = "КраїниСвіту"; /* Назва вказівника */
         public const string POINTER = "Довідники.КраїниСвіту"; /* Повна назва вказівника */
         public const string FULLNAME = "Країни світу"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_i2", ];
         
-        public const string Назва = "col_i2";
-        public const string Код = "col_i3";
+        public const string Назва = "col_i2"; /* Тип даних: string -> string */
+        public const string Код = "col_i3"; /* Тип даних: string -> string */
     }
 
     public class КраїниСвіту_Object : DirectoryObject
@@ -6694,21 +6679,20 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Файли"
-    public static class Файли_Const
+    public class Файли_Const : DirectoryConst
     {
         public const string TABLE = "tab_a20";
         public const string TYPE = "Файли"; /* Назва вказівника */
         public const string POINTER = "Довідники.Файли"; /* Повна назва вказівника */
         public const string FULLNAME = "Файли"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_i5", ];
         
-        public const string Код = "col_i6";
-        public const string Назва = "col_i5";
-        public const string НазваФайлу = "col_a2";
-        public const string БінарніДані = "col_a1";
-        public const string Розмір = "col_a3";
-        public const string ДатаСтворення = "col_a4";
+        public const string Код = "col_i6"; /* Тип даних: string -> string */
+        public const string Назва = "col_i5"; /* Тип даних: string -> string */
+        public const string НазваФайлу = "col_a2"; /* Тип даних: string -> string */
+        public const string БінарніДані = "col_a1"; /* Тип даних: bytea -> byte[] */
+        public const string Розмір = "col_a3"; /* Тип даних: string -> string */
+        public const string ДатаСтворення = "col_a4"; /* Тип даних: datetime -> DateTime */
     }
 
     public class Файли_Object : DirectoryObject
@@ -6889,19 +6873,18 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ХарактеристикиНоменклатури"
-    public static class ХарактеристикиНоменклатури_Const
+    public class ХарактеристикиНоменклатури_Const : DirectoryConst
     {
         public const string TABLE = "tab_a21";
         public const string TYPE = "ХарактеристикиНоменклатури"; /* Назва вказівника */
         public const string POINTER = "Довідники.ХарактеристикиНоменклатури"; /* Повна назва вказівника */
         public const string FULLNAME = "Характеристики"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_i7", ];
         
-        public const string Назва = "col_i7";
-        public const string Код = "col_i8";
-        public const string НазваПовна = "col_i9";
-        public const string Номенклатура = "col_a1";
+        public const string Назва = "col_i7"; /* Тип даних: string -> string */
+        public const string Код = "col_i8"; /* Тип даних: string -> string */
+        public const string НазваПовна = "col_i9"; /* Тип даних: string -> string */
+        public const string Номенклатура = "col_a1"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
     }
 
     public class ХарактеристикиНоменклатури_Object : DirectoryObject
@@ -7072,18 +7055,17 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Номенклатура_Папки"
-    public static class Номенклатура_Папки_Const
+    public class Номенклатура_Папки_Const : DirectoryConst
     {
         public const string TABLE = "tab_a22";
         public const string TYPE = "Номенклатура_Папки"; /* Назва вказівника */
         public const string POINTER = "Довідники.Номенклатура_Папки"; /* Повна назва вказівника */
         public const string FULLNAME = "Номенклатура папки"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_j1", ];
         
-        public const string Назва = "col_j1";
-        public const string Код = "col_j2";
-        public const string Родич = "col_j3";
+        public const string Назва = "col_j1"; /* Тип даних: string -> string */
+        public const string Код = "col_j2"; /* Тип даних: string -> string */
+        public const string Родич = "col_j3"; /* Тип даних: pointer -> Довідники.Номенклатура_Папки_Pointer */
     }
 
     public class Номенклатура_Папки_Object : DirectoryObject
@@ -7277,18 +7259,17 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Контрагенти_Папки"
-    public static class Контрагенти_Папки_Const
+    public class Контрагенти_Папки_Const : DirectoryConst
     {
         public const string TABLE = "tab_a23";
         public const string TYPE = "Контрагенти_Папки"; /* Назва вказівника */
         public const string POINTER = "Довідники.Контрагенти_Папки"; /* Повна назва вказівника */
         public const string FULLNAME = "Контрагенти папки"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_j4", ];
         
-        public const string Назва = "col_j4";
-        public const string Код = "col_j5";
-        public const string Родич = "col_j6";
+        public const string Назва = "col_j4"; /* Тип даних: string -> string */
+        public const string Код = "col_j5"; /* Тип даних: string -> string */
+        public const string Родич = "col_j6"; /* Тип даних: pointer -> Довідники.Контрагенти_Папки_Pointer */
     }
 
     public class Контрагенти_Папки_Object : DirectoryObject
@@ -7482,18 +7463,17 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Склади_Папки"
-    public static class Склади_Папки_Const
+    public class Склади_Папки_Const : DirectoryConst
     {
         public const string TABLE = "tab_a24";
         public const string TYPE = "Склади_Папки"; /* Назва вказівника */
         public const string POINTER = "Довідники.Склади_Папки"; /* Повна назва вказівника */
         public const string FULLNAME = "Склади папки"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_j7", ];
         
-        public const string Назва = "col_j7";
-        public const string Код = "col_j8";
-        public const string Родич = "col_a1";
+        public const string Назва = "col_j7"; /* Тип даних: string -> string */
+        public const string Код = "col_j8"; /* Тип даних: string -> string */
+        public const string Родич = "col_a1"; /* Тип даних: pointer -> Довідники.Склади_Папки_Pointer */
     }
 
     public class Склади_Папки_Object : DirectoryObject
@@ -7687,19 +7667,18 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Каси"
-    public static class Каси_Const
+    public class Каси_Const : DirectoryConst
     {
         public const string TABLE = "tab_a26";
         public const string TYPE = "Каси"; /* Назва вказівника */
         public const string POINTER = "Довідники.Каси"; /* Повна назва вказівника */
         public const string FULLNAME = "Каси"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_k8", ];
         
-        public const string Назва = "col_k8";
-        public const string Код = "col_k9";
-        public const string Валюта = "col_a2";
-        public const string Підрозділ = "col_a1";
+        public const string Назва = "col_k8"; /* Тип даних: string -> string */
+        public const string Код = "col_k9"; /* Тип даних: string -> string */
+        public const string Валюта = "col_a2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Підрозділ = "col_a1"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
     }
 
     public class Каси_Object : DirectoryObject
@@ -7870,22 +7849,21 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "БанківськіРахункиОрганізацій"
-    public static class БанківськіРахункиОрганізацій_Const
+    public class БанківськіРахункиОрганізацій_Const : DirectoryConst
     {
         public const string TABLE = "tab_a27";
         public const string TYPE = "БанківськіРахункиОрганізацій"; /* Назва вказівника */
         public const string POINTER = "Довідники.БанківськіРахункиОрганізацій"; /* Повна назва вказівника */
         public const string FULLNAME = "Банківські рахунки організацій"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_l1", ];
         
-        public const string Назва = "col_l1";
-        public const string Код = "col_l2";
-        public const string Валюта = "col_l3";
-        public const string Банк = "col_l4";
-        public const string Підрозділ = "col_l5";
-        public const string НомерРахунку = "col_l7";
-        public const string Організація = "col_a1";
+        public const string Назва = "col_l1"; /* Тип даних: string -> string */
+        public const string Код = "col_l2"; /* Тип даних: string -> string */
+        public const string Валюта = "col_l3"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Банк = "col_l4"; /* Тип даних: pointer -> Довідники.Банки_Pointer */
+        public const string Підрозділ = "col_l5"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string НомерРахунку = "col_l7"; /* Тип даних: string -> string */
+        public const string Організація = "col_a1"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
     }
 
     public class БанківськіРахункиОрганізацій_Object : DirectoryObject
@@ -8071,35 +8049,34 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ДоговориКонтрагентів"
-    public static class ДоговориКонтрагентів_Const
+    public class ДоговориКонтрагентів_Const : DirectoryConst
     {
         public const string TABLE = "tab_a28";
         public const string TYPE = "ДоговориКонтрагентів"; /* Назва вказівника */
         public const string POINTER = "Довідники.ДоговориКонтрагентів"; /* Повна назва вказівника */
         public const string FULLNAME = "Договори контрагентів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_n4", "col_b8", ];
         
-        public const string Назва = "col_n4";
-        public const string Код = "col_n5";
-        public const string БанківськийРахунок = "col_n6";
-        public const string БанківськийРахунокКонтрагента = "col_a1";
-        public const string ВалютаВзаєморозрахунків = "col_a2";
-        public const string ДатаПочаткуДії = "col_a4";
-        public const string ДатаЗакінченняДії = "col_a5";
-        public const string Організація = "col_a6";
-        public const string Контрагент = "col_a7";
-        public const string Дата = "col_a8";
-        public const string Номер = "col_a9";
-        public const string Підрозділ = "col_b1";
-        public const string Узгоджений = "col_b2";
-        public const string Статус = "col_b3";
-        public const string ГосподарськаОперація = "col_b4";
-        public const string ТипДоговору = "col_b5";
-        public const string ТипДоговоруПредставлення = "col_b8";
-        public const string ДопустимаСумаЗаборгованості = "col_b6";
-        public const string Сума = "col_b7";
-        public const string Коментар = "col_a3";
+        public const string Назва = "col_n4"; /* Тип даних: string -> string */
+        public const string Код = "col_n5"; /* Тип даних: string -> string */
+        public const string БанківськийРахунок = "col_n6"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string БанківськийРахунокКонтрагента = "col_a1"; /* Тип даних: pointer -> Довідники.БанківськіРахункиКонтрагентів_Pointer */
+        public const string ВалютаВзаєморозрахунків = "col_a2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string ДатаПочаткуДії = "col_a4"; /* Тип даних: date -> DateTime */
+        public const string ДатаЗакінченняДії = "col_a5"; /* Тип даних: date -> DateTime */
+        public const string Організація = "col_a6"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Контрагент = "col_a7"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Дата = "col_a8"; /* Тип даних: date -> DateTime */
+        public const string Номер = "col_a9"; /* Тип даних: string -> string */
+        public const string Підрозділ = "col_b1"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Узгоджений = "col_b2"; /* Тип даних: boolean -> bool */
+        public const string Статус = "col_b3"; /* Тип даних: enum -> Перелічення.СтатусиДоговорівКонтрагентів */
+        public const string ГосподарськаОперація = "col_b4"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string ТипДоговору = "col_b5"; /* Тип даних: enum -> Перелічення.ТипДоговорів */
+        public const string ТипДоговоруПредставлення = "col_b8"; /* Тип даних: string -> string */
+        public const string ДопустимаСумаЗаборгованості = "col_b6"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_b7"; /* Тип даних: numeric -> decimal */
+        public const string Коментар = "col_a3"; /* Тип даних: string -> string */
     }
 
     public class ДоговориКонтрагентів_Object : DirectoryObject
@@ -8352,21 +8329,20 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "БанківськіРахункиКонтрагентів"
-    public static class БанківськіРахункиКонтрагентів_Const
+    public class БанківськіРахункиКонтрагентів_Const : DirectoryConst
     {
         public const string TABLE = "tab_a29";
         public const string TYPE = "БанківськіРахункиКонтрагентів"; /* Назва вказівника */
         public const string POINTER = "Довідники.БанківськіРахункиКонтрагентів"; /* Повна назва вказівника */
         public const string FULLNAME = "Банківські рахунки контрагентів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_n7", ];
         
-        public const string Назва = "col_n7";
-        public const string Код = "col_n8";
-        public const string НомерРахунку = "col_n9";
-        public const string Банк = "col_m1";
-        public const string Валюта = "col_m5";
-        public const string Контрагент = "col_o3";
+        public const string Назва = "col_n7"; /* Тип даних: string -> string */
+        public const string Код = "col_n8"; /* Тип даних: string -> string */
+        public const string НомерРахунку = "col_n9"; /* Тип даних: string -> string */
+        public const string Банк = "col_m1"; /* Тип даних: pointer -> Довідники.Банки_Pointer */
+        public const string Валюта = "col_m5"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Контрагент = "col_o3"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
     }
 
     public class БанківськіРахункиКонтрагентів_Object : DirectoryObject
@@ -8547,20 +8523,19 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "СтаттяРухуКоштів"
-    public static class СтаттяРухуКоштів_Const
+    public class СтаттяРухуКоштів_Const : DirectoryConst
     {
         public const string TABLE = "tab_a45";
         public const string TYPE = "СтаттяРухуКоштів"; /* Назва вказівника */
         public const string POINTER = "Довідники.СтаттяРухуКоштів"; /* Повна назва вказівника */
         public const string FULLNAME = "Стаття руху коштів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_i7", ];
         
-        public const string Назва = "col_i7";
-        public const string Код = "col_i8";
-        public const string КореспондуючийРахунок = "col_i9";
-        public const string ВидРухуКоштів = "col_j2";
-        public const string Опис = "col_j1";
+        public const string Назва = "col_i7"; /* Тип даних: string -> string */
+        public const string Код = "col_i8"; /* Тип даних: string -> string */
+        public const string КореспондуючийРахунок = "col_i9"; /* Тип даних: string -> string */
+        public const string ВидРухуКоштів = "col_j2"; /* Тип даних: enum -> Перелічення.ВидиРухуКоштів */
+        public const string Опис = "col_j1"; /* Тип даних: string -> string */
     }
 
     public class СтаттяРухуКоштів_Object : DirectoryObject
@@ -8766,7 +8741,7 @@ namespace GeneratedCode.Довідники
 
         public const string TABLE = "tab_a46";
         
-        public const string ГосподарськаОперація = "col_j3";
+        public const string ГосподарськаОперація = "col_j3"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
 
         public СтаттяРухуКоштів_Object Owner { get; private set; }
         
@@ -8863,18 +8838,17 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "СеріїНоменклатури"
-    public static class СеріїНоменклатури_Const
+    public class СеріїНоменклатури_Const : DirectoryConst
     {
         public const string TABLE = "tab_b02";
         public const string TYPE = "СеріїНоменклатури"; /* Назва вказівника */
         public const string POINTER = "Довідники.СеріїНоменклатури"; /* Повна назва вказівника */
         public const string FULLNAME = "Серії"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a3", ];
         
-        public const string Номер = "col_a3";
-        public const string Коментар = "col_a1";
-        public const string ДатаСтворення = "col_a2";
+        public const string Номер = "col_a3"; /* Тип даних: string -> string */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string ДатаСтворення = "col_a2"; /* Тип даних: datetime -> DateTime */
     }
 
     public class СеріїНоменклатури_Object : DirectoryObject
@@ -9042,22 +9016,21 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ПартіяТоварівКомпозит"
-    public static class ПартіяТоварівКомпозит_Const
+    public class ПартіяТоварівКомпозит_Const : DirectoryConst
     {
         public const string TABLE = "tab_b06";
         public const string TYPE = "ПартіяТоварівКомпозит"; /* Назва вказівника */
         public const string POINTER = "Довідники.ПартіяТоварівКомпозит"; /* Повна назва вказівника */
         public const string FULLNAME = "Партія товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a1", ];
         
-        public const string Назва = "col_a1";
-        public const string Дата = "col_a2";
-        public const string ТипДокументу = "col_a3";
-        public const string ДокументКлюч = "col_a6";
-        public const string ПоступленняТоварівТаПослуг = "col_a4";
-        public const string ВведенняЗалишків = "col_a5";
-        public const string ВиготовленняПродукції = "col_a7";
+        public const string Назва = "col_a1"; /* Тип даних: string -> string */
+        public const string Дата = "col_a2"; /* Тип даних: datetime -> DateTime */
+        public const string ТипДокументу = "col_a3"; /* Тип даних: enum -> Перелічення.ТипДокументуПартіяТоварівКомпозит */
+        public const string ДокументКлюч = "col_a6"; /* Тип даних: any_pointer -> Guid */
+        public const string ПоступленняТоварівТаПослуг = "col_a4"; /* Тип даних: pointer -> Документи.ПоступленняТоварівТаПослуг_Pointer */
+        public const string ВведенняЗалишків = "col_a5"; /* Тип даних: pointer -> Документи.ВведенняЗалишків_Pointer */
+        public const string ВиготовленняПродукції = "col_a7"; /* Тип даних: pointer -> Документи.ВиготовленняПродукції_Pointer */
     }
 
     public class ПартіяТоварівКомпозит_Object : DirectoryObject
@@ -9241,22 +9214,21 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ВидиЗапасів"
-    public static class ВидиЗапасів_Const
+    public class ВидиЗапасів_Const : DirectoryConst
     {
         public const string TABLE = "tab_b13";
         public const string TYPE = "ВидиЗапасів"; /* Назва вказівника */
         public const string POINTER = "Довідники.ВидиЗапасів"; /* Повна назва вказівника */
         public const string FULLNAME = "Види запасів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a5", ];
         
-        public const string Назва = "col_a5";
-        public const string Організація = "col_b3";
-        public const string ТипЗапасів = "col_a7";
-        public const string Валюта = "col_a9";
-        public const string Контрагент = "col_b1";
-        public const string Договір = "col_b2";
-        public const string Код = "col_a1";
+        public const string Назва = "col_a5"; /* Тип даних: string -> string */
+        public const string Організація = "col_b3"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string ТипЗапасів = "col_a7"; /* Тип даних: enum -> Перелічення.ТипЗапасів */
+        public const string Валюта = "col_a9"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Контрагент = "col_b1"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Договір = "col_b2"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
     }
 
     public class ВидиЗапасів_Object : DirectoryObject
@@ -9442,43 +9414,42 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Банки"
-    public static class Банки_Const
+    public class Банки_Const : DirectoryConst
     {
         public const string TABLE = "tab_a39";
         public const string TYPE = "Банки"; /* Назва вказівника */
         public const string POINTER = "Довідники.Банки"; /* Повна назва вказівника */
         public const string FULLNAME = "Банки"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
-        public const string ТипНаселеногоПункту = "col_b4";
-        public const string КодМФО = "col_a3";
-        public const string НазваГоловноїУстановиАнг = "col_a4";
-        public const string КодЄДРПОУ = "col_a5";
-        public const string ПовнаНазва = "col_a6";
-        public const string УнікальнийКодБанку = "col_a7";
-        public const string КодОбластіОпераційноїДіяльності = "col_a8";
-        public const string НазваОбластіОпераційноїДіяльності = "col_a9";
-        public const string КодОбластіЗгідноСтатуту = "col_b1";
-        public const string НазваОбластіЗгідноСтатуту = "col_b2";
-        public const string ПоштовийІндекс = "col_b3";
-        public const string НазваНаселеногоПункту = "col_b5";
-        public const string Адреса = "col_b6";
-        public const string КодТелефонногоЗвязку = "col_b7";
-        public const string НомерТелефону = "col_b8";
-        public const string ЧисловийКодСтануУстанови = "col_b9";
-        public const string НазваСтануУстанови = "col_c1";
-        public const string ДатаЗміниСтану = "col_c2";
-        public const string ДатаВідкриттяУстанови = "col_c3";
-        public const string ДатаЗакриттяУстанови = "col_c4";
-        public const string КодНБУ = "col_c5";
-        public const string НомерЛіцензії = "col_c6";
-        public const string ДатаЛіцензії = "col_c7";
-        public const string КодСтатусу = "col_c8";
-        public const string Статус = "col_c9";
-        public const string ДатаЗапису = "col_d1";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string ТипНаселеногоПункту = "col_b4"; /* Тип даних: string -> string */
+        public const string КодМФО = "col_a3"; /* Тип даних: string -> string */
+        public const string НазваГоловноїУстановиАнг = "col_a4"; /* Тип даних: string -> string */
+        public const string КодЄДРПОУ = "col_a5"; /* Тип даних: string -> string */
+        public const string ПовнаНазва = "col_a6"; /* Тип даних: string -> string */
+        public const string УнікальнийКодБанку = "col_a7"; /* Тип даних: string -> string */
+        public const string КодОбластіОпераційноїДіяльності = "col_a8"; /* Тип даних: string -> string */
+        public const string НазваОбластіОпераційноїДіяльності = "col_a9"; /* Тип даних: string -> string */
+        public const string КодОбластіЗгідноСтатуту = "col_b1"; /* Тип даних: string -> string */
+        public const string НазваОбластіЗгідноСтатуту = "col_b2"; /* Тип даних: string -> string */
+        public const string ПоштовийІндекс = "col_b3"; /* Тип даних: string -> string */
+        public const string НазваНаселеногоПункту = "col_b5"; /* Тип даних: string -> string */
+        public const string Адреса = "col_b6"; /* Тип даних: string -> string */
+        public const string КодТелефонногоЗвязку = "col_b7"; /* Тип даних: string -> string */
+        public const string НомерТелефону = "col_b8"; /* Тип даних: string -> string */
+        public const string ЧисловийКодСтануУстанови = "col_b9"; /* Тип даних: string -> string */
+        public const string НазваСтануУстанови = "col_c1"; /* Тип даних: string -> string */
+        public const string ДатаЗміниСтану = "col_c2"; /* Тип даних: string -> string */
+        public const string ДатаВідкриттяУстанови = "col_c3"; /* Тип даних: string -> string */
+        public const string ДатаЗакриттяУстанови = "col_c4"; /* Тип даних: string -> string */
+        public const string КодНБУ = "col_c5"; /* Тип даних: string -> string */
+        public const string НомерЛіцензії = "col_c6"; /* Тип даних: string -> string */
+        public const string ДатаЛіцензії = "col_c7"; /* Тип даних: string -> string */
+        public const string КодСтатусу = "col_c8"; /* Тип даних: string -> string */
+        public const string Статус = "col_c9"; /* Тип даних: string -> string */
+        public const string ДатаЗапису = "col_d1"; /* Тип даних: string -> string */
     }
 
     public class Банки_Object : DirectoryObject
@@ -9769,18 +9740,17 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "СкладськіПриміщення"
-    public static class СкладськіПриміщення_Const
+    public class СкладськіПриміщення_Const : DirectoryConst
     {
         public const string TABLE = "tab_a71";
         public const string TYPE = "СкладськіПриміщення"; /* Назва вказівника */
         public const string POINTER = "Довідники.СкладськіПриміщення"; /* Повна назва вказівника */
         public const string FULLNAME = "Складські приміщення"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Назва = "col_a2";
-        public const string НалаштуванняАдресногоЗберігання = "col_a3";
-        public const string Склад = "col_a1";
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string НалаштуванняАдресногоЗберігання = "col_a3"; /* Тип даних: enum -> Перелічення.НалаштуванняАдресногоЗберігання */
+        public const string Склад = "col_a1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
     }
 
     public class СкладськіПриміщення_Object : DirectoryObject
@@ -9946,31 +9916,29 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "СкладськіКомірки"
-    public static class СкладськіКомірки_Const
+    public class СкладськіКомірки_Const : DirectoryConst
     {
         public const string TABLE = "tab_a72";
         public const string TYPE = "СкладськіКомірки"; /* Назва вказівника */
         public const string POINTER = "Довідники.СкладськіКомірки"; /* Повна назва вказівника */
         public const string FULLNAME = "Складські комірки"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Папка = "col_a1";
-        public const string Назва = "col_a2";
-        public const string ОбластьЗберігання = "col_a3";
-        public const string Лінія = "col_a4";
-        public const string Позиція = "col_a5";
-        public const string Приміщення = "col_a6";
-        public const string Стелаж = "col_a7";
-        public const string Ярус = "col_a8";
-        public const string ТипСкладськоїКомірки = "col_a9";
-        public const string Типорозмір = "col_b1";
+        public const string Папка = "col_a1"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Папки_Pointer */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string Лінія = "col_a4"; /* Тип даних: string -> string */
+        public const string Позиція = "col_a5"; /* Тип даних: string -> string */
+        public const string Приміщення = "col_a6"; /* Тип даних: pointer -> Довідники.СкладськіПриміщення_Pointer */
+        public const string Стелаж = "col_a7"; /* Тип даних: string -> string */
+        public const string Ярус = "col_a8"; /* Тип даних: string -> string */
+        public const string ТипСкладськоїКомірки = "col_a9"; /* Тип даних: enum -> Перелічення.ТипиСкладськихКомірок */
+        public const string Типорозмір = "col_b1"; /* Тип даних: pointer -> Довідники.ТипорозміриКомірок_Pointer */
     }
 
     public class СкладськіКомірки_Object : DirectoryObject
     {
         public СкладськіКомірки_Object() : base(Config.Kernel, "tab_a72", СкладськіКомірки_Const.TYPE,
-             ["col_a1", "col_a2", "col_a3", "col_a4", "col_a5", "col_a6", "col_a7", "col_a8", "col_a9", "col_b1", ], true)
+             ["col_a1", "col_a2", "col_a4", "col_a5", "col_a6", "col_a7", "col_a8", "col_a9", "col_b1", ], true)
         {
             
         }
@@ -9990,7 +9958,6 @@ namespace GeneratedCode.Довідники
             {
                 Папка = new Довідники.СкладськіКомірки_Папки_Pointer(base.FieldValue["col_a1"]);
                 Назва = base.FieldValue["col_a2"].ToString() ?? "";
-                ОбластьЗберігання = new Довідники.ОбластьЗберігання_Pointer(base.FieldValue["col_a3"]);
                 Лінія = base.FieldValue["col_a4"].ToString() ?? "";
                 Позиція = base.FieldValue["col_a5"].ToString() ?? "";
                 Приміщення = new Довідники.СкладськіПриміщення_Pointer(base.FieldValue["col_a6"]);
@@ -10012,7 +9979,6 @@ namespace GeneratedCode.Довідники
         {
             base.FieldValue["col_a1"] = Папка.IsEmpty() ? DBNull.Value : Папка.UniqueID.UGuid;
             base.FieldValue["col_a2"] = Назва;
-            base.FieldValue["col_a3"] = ОбластьЗберігання.IsEmpty() ? DBNull.Value : ОбластьЗберігання.UniqueID.UGuid;
             base.FieldValue["col_a4"] = Лінія;
             base.FieldValue["col_a5"] = Позиція;
             base.FieldValue["col_a6"] = Приміщення.IsEmpty() ? DBNull.Value : Приміщення.UniqueID.UGuid;
@@ -10038,7 +10004,6 @@ namespace GeneratedCode.Довідники
             {
                 Папка = Папка.Copy(),
                 Назва = Назва,
-                ОбластьЗберігання = ОбластьЗберігання.Copy(),
                 Лінія = Лінія,
                 Позиція = Позиція,
                 Приміщення = Приміщення.Copy(),
@@ -10074,7 +10039,6 @@ namespace GeneratedCode.Довідники
         
         public Довідники.СкладськіКомірки_Папки_Pointer Папка { get; set; } = new Довідники.СкладськіКомірки_Папки_Pointer();
         public string Назва { get; set; } = "";
-        public Довідники.ОбластьЗберігання_Pointer ОбластьЗберігання { get; set; } = new Довідники.ОбластьЗберігання_Pointer();
         public string Лінія { get; set; } = "";
         public string Позиція { get; set; } = "";
         public Довідники.СкладськіПриміщення_Pointer Приміщення { get; set; } = new Довідники.СкладськіПриміщення_Pointer();
@@ -10149,7 +10113,6 @@ namespace GeneratedCode.Довідники
         object getValue(string name) => Current != null && Current.Fields.TryGetValue(name, out object? value) ? value : throw new KeyNotFoundException($"Не знайдено поле '{name}' в колекції вибраних полів! Можливо потрібно спочатку додати поле в колекцію полів для вибору!");
         public Довідники.СкладськіКомірки_Папки_Pointer Папка { get { var obj = getValue("col_a1"); return new Довідники.СкладськіКомірки_Папки_Pointer(obj); } }
         public string Назва { get { var obj = getValue("col_a2"); return obj.ToString() ?? ""; } }
-        public Довідники.ОбластьЗберігання_Pointer ОбластьЗберігання { get { var obj = getValue("col_a3"); return new Довідники.ОбластьЗберігання_Pointer(obj); } }
         public string Лінія { get { var obj = getValue("col_a4"); return obj.ToString() ?? ""; } }
         public string Позиція { get { var obj = getValue("col_a5"); return obj.ToString() ?? ""; } }
         public Довідники.СкладськіПриміщення_Pointer Приміщення { get { var obj = getValue("col_a6"); return new Довідники.СкладськіПриміщення_Pointer(obj); } }
@@ -10164,197 +10127,21 @@ namespace GeneratedCode.Довідники
    
     #endregion
     
-    #region DIRECTORY "ОбластьЗберігання"
-    public static class ОбластьЗберігання_Const
-    {
-        public const string TABLE = "tab_a73";
-        public const string TYPE = "ОбластьЗберігання"; /* Назва вказівника */
-        public const string POINTER = "Довідники.ОбластьЗберігання"; /* Повна назва вказівника */
-        public const string FULLNAME = "Область зберігання"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
-        
-        public const string Назва = "col_a2";
-        public const string Опис = "col_a3";
-        public const string Приміщення = "col_a4";
-    }
-
-    public class ОбластьЗберігання_Object : DirectoryObject
-    {
-        public ОбластьЗберігання_Object() : base(Config.Kernel, "tab_a73", ОбластьЗберігання_Const.TYPE,
-             ["col_a2", "col_a3", "col_a4", ], true)
-        {
-            
-        }
-        
-        public async Task New()
-        {
-            BaseNew();
-            Caption = ОбластьЗберігання_Const.FULLNAME + " *";
-            
-                await Task.CompletedTask;
-              
-        }
-
-        public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
-        {
-            if (await BaseRead(uid))
-            {
-                Назва = base.FieldValue["col_a2"].ToString() ?? "";
-                Опис = base.FieldValue["col_a3"].ToString() ?? "";
-                Приміщення = new Довідники.СкладськіПриміщення_Pointer(base.FieldValue["col_a4"]);
-                
-                BaseClear();
-                
-                Caption = string.Join(", ", [Назва, ]);
-                return true;
-            }
-            else
-                return false;
-        }
-        
-        public async Task<bool> Save()
-        {
-            base.FieldValue["col_a2"] = Назва;
-            base.FieldValue["col_a3"] = Опис;
-            base.FieldValue["col_a4"] = Приміщення.IsEmpty() ? DBNull.Value : Приміщення.UniqueID.UGuid;
-            
-            bool result = await BaseSave();
-            if (result)
-            {
-                
-                await BaseWriteFullTextSearch(GetBasis(), [Назва, ]);
-                
-            }
-            Caption = string.Join(", ", [Назва, ]);
-            return result;
-        }
-
-        public async Task<ОбластьЗберігання_Object> Copy(bool copyTableParts = false)
-        {
-            ОбластьЗберігання_Object copy = new()
-            {
-                Назва = Назва,
-                Опис = Опис,
-                Приміщення = Приміщення.Copy(),
-                
-            };
-            
-
-            await copy.New();
-            
-            return copy;
-        }
-
-        public async Task SetDeletionLabel(bool label = true)
-        {
-            
-            await base.BaseDeletionLabel(label);
-        }
-
-        public async Task Delete()
-        {
-            
-            await base.BaseDelete([]);
-        }
-        
-        public ОбластьЗберігання_Pointer GetDirectoryPointer() => new(UniqueID);
-        public async Task<string> GetPresentation() => await base.BasePresentation(ОбластьЗберігання_Const.PRESENTATION_FIELDS);
-        
-        public string Назва { get; set; } = "";
-        public string Опис { get; set; } = "";
-        public Довідники.СкладськіПриміщення_Pointer Приміщення { get; set; } = new Довідники.СкладськіПриміщення_Pointer();
-        
-    }
-
-    public class ОбластьЗберігання_Pointer : DirectoryPointer
-    {
-        public ОбластьЗберігання_Pointer() : base(Config.Kernel, "tab_a73", ОбластьЗберігання_Const.TYPE) => base.Init(new UniqueID());
-        public ОбластьЗберігання_Pointer(object? uid) : base(Config.Kernel, "tab_a73", ОбластьЗберігання_Const.TYPE) => base.Init(new UniqueID(uid));
-        public ОбластьЗберігання_Pointer(object? uid, object? name) : base(Config.Kernel, "tab_a73", ОбластьЗберігання_Const.TYPE) => base.Init(new UniqueID(uid), name?.ToString());
-        public ОбластьЗберігання_Pointer(UniqueID uid) : base(Config.Kernel, "tab_a73", ОбластьЗберігання_Const.TYPE) => base.Init(uid);
-        public ОбластьЗберігання_Pointer(UniqueID uid, Dictionary<string, object>? fields) : base(Config.Kernel, "tab_a73", ОбластьЗберігання_Const.TYPE) => base.Init(uid, fields);
-        public ОбластьЗберігання_Pointer(UniqueID uid, Dictionary<string, object>? fields, object? name) : base(Config.Kernel, "tab_a73", ОбластьЗберігання_Const.TYPE) => base.Init(uid, fields, name?.ToString());
-        public async Task<ОбластьЗберігання_Object?> GetDirectoryObject(bool readAllTablePart = false)
-        {
-            if (this.IsEmpty()) return null;
-            ОбластьЗберігання_Object obj = new();
-            return await obj.Read(base.UniqueID, readAllTablePart) ? obj : null;
-        }
-        public ОбластьЗберігання_Pointer Copy() => new(base.UniqueID, base.Fields, Name);
-        public string Назва { get => Name; set => Name = value; }
-        public async Task<string> GetPresentation() => Name = await base.BasePresentation(ОбластьЗберігання_Const.PRESENTATION_FIELDS);
-        public static void GetJoin(Query querySelect, string joinField, string parentTable, string joinTableAlias, string fieldAlias)
-        {
-            string[] presentationField = new string [ОбластьЗберігання_Const.PRESENTATION_FIELDS.Length];
-            for (int i = 0; i < presentationField.Length; i++) presentationField[i] = $"{joinTableAlias}.{ОбластьЗберігання_Const.PRESENTATION_FIELDS[i]}";
-            querySelect.Joins.Add(new Join(ОбластьЗберігання_Const.TABLE, joinField, parentTable, joinTableAlias));
-            querySelect.FieldAndAlias.Add(new ValueName<string>(presentationField.Length switch { 1 => presentationField[0], >1 => $"concat_ws (', ', " + string.Join(", ", presentationField) + ")", _ => "'#'" }, fieldAlias));
-        }
-        public async Task<bool?> GetDeletionLabel() => await base.BaseGetDeletionLabel();
-        public async Task SetDeletionLabel(bool label = true)
-        {
-            
-            await base.BaseDeletionLabel(label);
-        }
-        public ОбластьЗберігання_Pointer GetEmptyPointer() => new();
-    }
-    
-    public class ОбластьЗберігання_Select : DirectorySelect
-    {
-        public ОбластьЗберігання_Select() : base(Config.Kernel, "tab_a73", ОбластьЗберігання_Const.TYPE, ОбластьЗберігання_Const.PRESENTATION_FIELDS) { }        
-        public async Task<bool> Select() => await base.BaseSelect();
-        public async Task<bool> SelectSingle() { if (await base.BaseSelectSingle()) { MoveNext(); return true; } else { Current = null; return false; } }
-        public bool MoveNext() { if (base.MoveToPosition() && base.CurrentPointerPosition.HasValue) { Current = new ОбластьЗберігання_Pointer(base.CurrentPointerPosition.Value.UniqueID, base.CurrentPointerPosition.Value.Fields, base.CurrentPointerPresentation); return true; } else { Current = null; return false; } }
-        public ОбластьЗберігання_Pointer? Current { get; private set; }
-        
-        public async Task<ОбластьЗберігання_Pointer> FindByField(string name, object value, string funcToField = "", string funcToField_Param1 = "")
-        {
-            bool result = await base.BaseFindByField(name, value, funcToField, funcToField_Param1);
-            return result && MoveNext() && Current != null ? Current : new();
-        }
-        
-        public async Task<List<ОбластьЗберігання_Pointer>> FindListByField(string name, object value, string funcToField = "", string funcToField_Param1 = "")
-        {
-            List<ОбластьЗберігання_Pointer> list = [];
-            if (await base.BaseFindListByField(name, value, funcToField, funcToField_Param1))
-                while(MoveNext()) if (Current != null) list.Add(Current);
-            return list;
-        }
-
-        public async Task<bool> SelectByField(string[] selectFields, string name, object value, string funcToField = "", string funcToField_Param1 = "")
-        {
-            bool result = await base.BaseSelectByField(selectFields, name, value, funcToField, funcToField_Param1);
-            return result && MoveNext() && Current != null;
-        }
-        
-        object getValue(string name) => Current != null && Current.Fields.TryGetValue(name, out object? value) ? value : throw new KeyNotFoundException($"Не знайдено поле '{name}' в колекції вибраних полів! Можливо потрібно спочатку додати поле в колекцію полів для вибору!");
-        public string Назва { get { var obj = getValue("col_a2"); return obj.ToString() ?? ""; } }
-        public string Опис { get { var obj = getValue("col_a3"); return obj.ToString() ?? ""; } }
-        public Довідники.СкладськіПриміщення_Pointer Приміщення { get { var obj = getValue("col_a4"); return new Довідники.СкладськіПриміщення_Pointer(obj); } }
-        
-    }
-
-    
-   
-    #endregion
-    
     #region DIRECTORY "ТипорозміриКомірок"
-    public static class ТипорозміриКомірок_Const
+    public class ТипорозміриКомірок_Const : DirectoryConst
     {
         public const string TABLE = "tab_a75";
         public const string TYPE = "ТипорозміриКомірок"; /* Назва вказівника */
         public const string POINTER = "Довідники.ТипорозміриКомірок"; /* Повна назва вказівника */
         public const string FULLNAME = "Типорозміри комірок"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Висота = "col_a1";
-        public const string Назва = "col_a2";
-        public const string Глибина = "col_a3";
-        public const string Вантажопідйомність = "col_a4";
-        public const string Обєм = "col_a5";
-        public const string Ширина = "col_a6";
+        public const string Висота = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string Глибина = "col_a3"; /* Тип даних: string -> string */
+        public const string Вантажопідйомність = "col_a4"; /* Тип даних: string -> string */
+        public const string Обєм = "col_a5"; /* Тип даних: string -> string */
+        public const string Ширина = "col_a6"; /* Тип даних: string -> string */
     }
 
     public class ТипорозміриКомірок_Object : DirectoryObject
@@ -10535,19 +10322,18 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "СкладськіКомірки_Папки"
-    public static class СкладськіКомірки_Папки_Const
+    public class СкладськіКомірки_Папки_Const : DirectoryConst
     {
         public const string TABLE = "tab_a76";
         public const string TYPE = "СкладськіКомірки_Папки"; /* Назва вказівника */
         public const string POINTER = "Довідники.СкладськіКомірки_Папки"; /* Повна назва вказівника */
         public const string FULLNAME = "Складські комірки папки"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_j1", ];
         
-        public const string Назва = "col_j1";
-        public const string Код = "col_j2";
-        public const string Родич = "col_j3";
-        public const string Власник = "col_a1";
+        public const string Назва = "col_j1"; /* Тип даних: string -> string */
+        public const string Код = "col_j2"; /* Тип даних: string -> string */
+        public const string Родич = "col_j3"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Папки_Pointer */
+        public const string Власник = "col_a1"; /* Тип даних: pointer -> Довідники.СкладськіПриміщення_Pointer */
     }
 
     public class СкладськіКомірки_Папки_Object : DirectoryObject
@@ -10747,20 +10533,19 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Блокнот"
-    public static class Блокнот_Const
+    public class Блокнот_Const : DirectoryConst
     {
         public const string TABLE = "tab_a41";
         public const string TYPE = "Блокнот"; /* Назва вказівника */
         public const string POINTER = "Довідники.Блокнот"; /* Повна назва вказівника */
         public const string FULLNAME = "Блокнот"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
-        public const string ДатаЗапису = "col_a3";
-        public const string Опис = "col_a4";
-        public const string Лінк = "col_a5";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string ДатаЗапису = "col_a3"; /* Тип даних: datetime -> DateTime */
+        public const string Опис = "col_a4"; /* Тип даних: string -> string */
+        public const string Лінк = "col_a5"; /* Тип даних: string -> string */
     }
 
     public class Блокнот_Object : DirectoryObject
@@ -10936,21 +10721,20 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ЗбереженіЗвіти"
-    public static class ЗбереженіЗвіти_Const
+    public class ЗбереженіЗвіти_Const : DirectoryConst
     {
         public const string TABLE = "tab_b04";
         public const string TYPE = "ЗбереженіЗвіти"; /* Назва вказівника */
         public const string POINTER = "Довідники.ЗбереженіЗвіти"; /* Повна назва вказівника */
         public const string FULLNAME = "Збережені звіти"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Додано = "col_a1";
-        public const string Назва = "col_a2";
-        public const string Користувач = "col_a3";
-        public const string Опис = "col_a4";
-        public const string Інформація = "col_a5";
-        public const string Код = "col_a6";
+        public const string Додано = "col_a1"; /* Тип даних: datetime -> DateTime */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string Користувач = "col_a3"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Опис = "col_a4"; /* Тип даних: string -> string */
+        public const string Інформація = "col_a5"; /* Тип даних: string -> string */
+        public const string Код = "col_a6"; /* Тип даних: string -> string */
     }
 
     public class ЗбереженіЗвіти_Object : DirectoryObject
@@ -11159,39 +10943,39 @@ namespace GeneratedCode.Довідники
 
         public const string TABLE = "tab_b15";
         
-        public const string А = "col_a2";
-        public const string Б = "col_a5";
-        public const string В = "col_a6";
-        public const string Г = "col_a7";
-        public const string Ґ = "col_a8";
-        public const string Д = "col_a9";
-        public const string Е = "col_b1";
-        public const string Є = "col_b2";
-        public const string Ж = "col_b3";
-        public const string З = "col_b4";
-        public const string И = "col_b5";
-        public const string І = "col_b6";
-        public const string Ї = "col_b7";
-        public const string Й = "col_b8";
-        public const string К = "col_b9";
-        public const string Л = "col_c1";
-        public const string М = "col_c2";
-        public const string Н = "col_c3";
-        public const string О = "col_c4";
-        public const string П = "col_c5";
-        public const string Р = "col_c6";
-        public const string С = "col_c7";
-        public const string Т = "col_c8";
-        public const string У = "col_c9";
-        public const string Ф = "col_d1";
-        public const string Х = "col_d2";
-        public const string Ц = "col_d3";
-        public const string Ч = "col_d4";
-        public const string Ш = "col_d5";
-        public const string Щ = "col_d6";
-        public const string Ь = "col_d7";
-        public const string Ю = "col_d8";
-        public const string Я = "col_d9";
+        public const string А = "col_a2"; /* Тип даних: string -> string */
+        public const string Б = "col_a5"; /* Тип даних: string -> string */
+        public const string В = "col_a6"; /* Тип даних: string -> string */
+        public const string Г = "col_a7"; /* Тип даних: string -> string */
+        public const string Ґ = "col_a8"; /* Тип даних: string -> string */
+        public const string Д = "col_a9"; /* Тип даних: string -> string */
+        public const string Е = "col_b1"; /* Тип даних: string -> string */
+        public const string Є = "col_b2"; /* Тип даних: string -> string */
+        public const string Ж = "col_b3"; /* Тип даних: string -> string */
+        public const string З = "col_b4"; /* Тип даних: string -> string */
+        public const string И = "col_b5"; /* Тип даних: string -> string */
+        public const string І = "col_b6"; /* Тип даних: string -> string */
+        public const string Ї = "col_b7"; /* Тип даних: string -> string */
+        public const string Й = "col_b8"; /* Тип даних: string -> string */
+        public const string К = "col_b9"; /* Тип даних: string -> string */
+        public const string Л = "col_c1"; /* Тип даних: string -> string */
+        public const string М = "col_c2"; /* Тип даних: string -> string */
+        public const string Н = "col_c3"; /* Тип даних: string -> string */
+        public const string О = "col_c4"; /* Тип даних: string -> string */
+        public const string П = "col_c5"; /* Тип даних: string -> string */
+        public const string Р = "col_c6"; /* Тип даних: string -> string */
+        public const string С = "col_c7"; /* Тип даних: string -> string */
+        public const string Т = "col_c8"; /* Тип даних: string -> string */
+        public const string У = "col_c9"; /* Тип даних: string -> string */
+        public const string Ф = "col_d1"; /* Тип даних: string -> string */
+        public const string Х = "col_d2"; /* Тип даних: string -> string */
+        public const string Ц = "col_d3"; /* Тип даних: string -> string */
+        public const string Ч = "col_d4"; /* Тип даних: string -> string */
+        public const string Ш = "col_d5"; /* Тип даних: string -> string */
+        public const string Щ = "col_d6"; /* Тип даних: string -> string */
+        public const string Ь = "col_d7"; /* Тип даних: string -> string */
+        public const string Ю = "col_d8"; /* Тип даних: string -> string */
+        public const string Я = "col_d9"; /* Тип даних: string -> string */
 
         public ЗбереженіЗвіти_Object Owner { get; private set; }
         
@@ -11424,19 +11208,18 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "КасиККМ"
-    public static class КасиККМ_Const
+    public class КасиККМ_Const : DirectoryConst
     {
         public const string TABLE = "tab_b52";
         public const string TYPE = "КасиККМ"; /* Назва вказівника */
         public const string POINTER = "Довідники.КасиККМ"; /* Повна назва вказівника */
         public const string FULLNAME = "Каси ККМ"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Назва = "col_a2";
-        public const string Склад = "col_a3";
-        public const string Тип = "col_a4";
-        public const string Валюта = "col_a1";
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string Склад = "col_a3"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Тип = "col_a4"; /* Тип даних: enum -> Перелічення.ТипККМ */
+        public const string Валюта = "col_a1"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
     }
 
     public class КасиККМ_Object : DirectoryObject
@@ -11605,27 +11388,26 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ПланРахунків"
-    public static class ПланРахунків_Const
+    public class ПланРахунків_Const : DirectoryConst
     {
         public const string TABLE = "tab_b57";
         public const string TYPE = "ПланРахунків"; /* Назва вказівника */
         public const string POINTER = "Довідники.ПланРахунків"; /* Повна назва вказівника */
         public const string FULLNAME = "План рахунків"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a1", "col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
-        public const string Родич = "col_a3";
-        public const string ЦеГрупа = "col_a4";
-        public const string Сумовий = "col_a5";
-        public const string Кількісний = "col_a6";
-        public const string Валютний = "col_a7";
-        public const string Забалансовий = "col_a8";
-        public const string Субконто1 = "col_a9";
-        public const string Субконто2 = "col_b1";
-        public const string Субконто3 = "col_b2";
-        public const string Клас = "col_b3";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string Родич = "col_a3"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string ЦеГрупа = "col_a4"; /* Тип даних: boolean -> bool */
+        public const string Сумовий = "col_a5"; /* Тип даних: boolean -> bool */
+        public const string Кількісний = "col_a6"; /* Тип даних: boolean -> bool */
+        public const string Валютний = "col_a7"; /* Тип даних: boolean -> bool */
+        public const string Забалансовий = "col_a8"; /* Тип даних: boolean -> bool */
+        public const string Субконто1 = "col_a9"; /* Тип даних: string -> string */
+        public const string Субконто2 = "col_b1"; /* Тип даних: string -> string */
+        public const string Субконто3 = "col_b2"; /* Тип даних: string -> string */
+        public const string Клас = "col_b3"; /* Тип даних: integer -> int */
     }
 
     public class ПланРахунків_Object : DirectoryObject
@@ -11871,24 +11653,23 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Категорії"
-    public static class Категорії_Const
+    public class Категорії_Const : DirectoryConst
     {
         public const string TABLE = "tab_b58";
         public const string TYPE = "Категорії"; /* Назва вказівника */
         public const string POINTER = "Довідники.Категорії"; /* Повна назва вказівника */
         public const string FULLNAME = "Категорії"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
-        public const string Родич = "col_a3";
-        public const string МетодСписання = "col_a4";
-        public const string РахунокОбліку = "col_a5";
-        public const string РахунокДоходів = "col_a6";
-        public const string СтаттяДоходів = "col_a7";
-        public const string РахунокВитрат = "col_a8";
-        public const string СтаттяВитрат = "col_a9";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string Родич = "col_a3"; /* Тип даних: pointer -> Довідники.Категорії_Pointer */
+        public const string МетодСписання = "col_a4"; /* Тип даних: enum -> Перелічення.МетодиСписання */
+        public const string РахунокОбліку = "col_a5"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string РахунокДоходів = "col_a6"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string СтаттяДоходів = "col_a7"; /* Тип даних: pointer -> Довідники.Статті_Pointer */
+        public const string РахунокВитрат = "col_a8"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string СтаттяВитрат = "col_a9"; /* Тип даних: pointer -> Довідники.Статті_Pointer */
     }
 
     public class Категорії_Object : DirectoryObject
@@ -12114,20 +11895,19 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Статті"
-    public static class Статті_Const
+    public class Статті_Const : DirectoryConst
     {
         public const string TABLE = "tab_b59";
         public const string TYPE = "Статті"; /* Назва вказівника */
         public const string POINTER = "Довідники.Статті"; /* Повна назва вказівника */
         public const string FULLNAME = "Статті"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
-        public const string Родич = "col_a3";
-        public const string ЦеПапка = "col_a4";
-        public const string КодЗПодатковоїДекларації = "col_a5";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string Родич = "col_a3"; /* Тип даних: pointer -> Довідники.Статті_Pointer */
+        public const string ЦеПапка = "col_a4"; /* Тип даних: boolean -> bool */
+        public const string КодЗПодатковоїДекларації = "col_a5"; /* Тип даних: string -> string */
     }
 
     public class Статті_Object : DirectoryObject
@@ -12329,17 +12109,16 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ВидиПодатків"
-    public static class ВидиПодатків_Const
+    public class ВидиПодатків_Const : DirectoryConst
     {
         public const string TABLE = "tab_b60";
         public const string TYPE = "ВидиПодатків"; /* Назва вказівника */
         public const string POINTER = "Довідники.ВидиПодатків"; /* Повна назва вказівника */
         public const string FULLNAME = "Види податків"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class ВидиПодатків_Object : DirectoryObject
@@ -12498,17 +12277,16 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ВидиЖурналів"
-    public static class ВидиЖурналів_Const
+    public class ВидиЖурналів_Const : DirectoryConst
     {
         public const string TABLE = "tab_b61";
         public const string TYPE = "ВидиЖурналів"; /* Назва вказівника */
         public const string POINTER = "Довідники.ВидиЖурналів"; /* Повна назва вказівника */
         public const string FULLNAME = "Види журналів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class ВидиЖурналів_Object : DirectoryObject
@@ -12667,17 +12445,16 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ОсновніЗасоби"
-    public static class ОсновніЗасоби_Const
+    public class ОсновніЗасоби_Const : DirectoryConst
     {
         public const string TABLE = "tab_b62";
         public const string TYPE = "ОсновніЗасоби"; /* Назва вказівника */
         public const string POINTER = "Довідники.ОсновніЗасоби"; /* Повна назва вказівника */
         public const string FULLNAME = "Основні засоби"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class ОсновніЗасоби_Object : DirectoryObject
@@ -12836,17 +12613,16 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "МалоцінніПредмети"
-    public static class МалоцінніПредмети_Const
+    public class МалоцінніПредмети_Const : DirectoryConst
     {
         public const string TABLE = "tab_b64";
         public const string TYPE = "МалоцінніПредмети"; /* Назва вказівника */
         public const string POINTER = "Довідники.МалоцінніПредмети"; /* Повна назва вказівника */
         public const string FULLNAME = "Малоцінні та швидкозношувані предмети"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class МалоцінніПредмети_Object : DirectoryObject
@@ -13005,17 +12781,16 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ГрошовіРахункиВласні"
-    public static class ГрошовіРахункиВласні_Const
+    public class ГрошовіРахункиВласні_Const : DirectoryConst
     {
         public const string TABLE = "tab_b65";
         public const string TYPE = "ГрошовіРахункиВласні"; /* Назва вказівника */
         public const string POINTER = "Довідники.ГрошовіРахункиВласні"; /* Повна назва вказівника */
         public const string FULLNAME = "Грошові рахунки власні"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class ГрошовіРахункиВласні_Object : DirectoryObject
@@ -13174,18 +12949,17 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "НоменклатураВнутрішня"
-    public static class НоменклатураВнутрішня_Const
+    public class НоменклатураВнутрішня_Const : DirectoryConst
     {
         public const string TABLE = "tab_b66";
         public const string TYPE = "НоменклатураВнутрішня"; /* Назва вказівника */
         public const string POINTER = "Довідники.НоменклатураВнутрішня"; /* Повна назва вказівника */
         public const string FULLNAME = "Номенклатура внутрішня"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
-        public const string Папка = "col_a3";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string Папка = "col_a3"; /* Тип даних: pointer -> Довідники.НоменклатураВнутрішня_Папки_Pointer */
     }
 
     public class НоменклатураВнутрішня_Object : DirectoryObject
@@ -13349,18 +13123,17 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "НоменклатураВнутрішня_Папки"
-    public static class НоменклатураВнутрішня_Папки_Const
+    public class НоменклатураВнутрішня_Папки_Const : DirectoryConst
     {
         public const string TABLE = "tab_b67";
         public const string TYPE = "НоменклатураВнутрішня_Папки"; /* Назва вказівника */
         public const string POINTER = "Довідники.НоменклатураВнутрішня_Папки"; /* Повна назва вказівника */
         public const string FULLNAME = "Номенклатура внутрішня (папки)"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
-        public const string Родич = "col_a3";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string Родич = "col_a3"; /* Тип даних: pointer -> Довідники.НоменклатураВнутрішня_Папки_Pointer */
     }
 
     public class НоменклатураВнутрішня_Папки_Object : DirectoryObject
@@ -13552,17 +13325,16 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Бланки"
-    public static class Бланки_Const
+    public class Бланки_Const : DirectoryConst
     {
         public const string TABLE = "tab_b68";
         public const string TYPE = "Бланки"; /* Назва вказівника */
         public const string POINTER = "Довідники.Бланки"; /* Повна назва вказівника */
         public const string FULLNAME = "Бланки"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class Бланки_Object : DirectoryObject
@@ -13721,17 +13493,16 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "Співробітники"
-    public static class Співробітники_Const
+    public class Співробітники_Const : DirectoryConst
     {
         public const string TABLE = "tab_b69";
         public const string TYPE = "Співробітники"; /* Назва вказівника */
         public const string POINTER = "Довідники.Співробітники"; /* Повна назва вказівника */
         public const string FULLNAME = "Співробітники"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class Співробітники_Object : DirectoryObject
@@ -13890,17 +13661,16 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "ТипиБухОперацій"
-    public static class ТипиБухОперацій_Const
+    public class ТипиБухОперацій_Const : DirectoryConst
     {
         public const string TABLE = "tab_b70";
         public const string TYPE = "ТипиБухОперацій"; /* Назва вказівника */
         public const string POINTER = "Довідники.ТипиБухОперацій"; /* Повна назва вказівника */
         public const string FULLNAME = "Типи бухгалтерських операцій"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class ТипиБухОперацій_Object : DirectoryObject
@@ -14059,19 +13829,18 @@ namespace GeneratedCode.Довідники
     #endregion
     
     #region DIRECTORY "КласифікаторОдиницьВиміру"
-    public static class КласифікаторОдиницьВиміру_Const
+    public class КласифікаторОдиницьВиміру_Const : DirectoryConst
     {
         public const string TABLE = "tab_c40";
         public const string TYPE = "КласифікаторОдиницьВиміру"; /* Назва вказівника */
         public const string POINTER = "Довідники.КласифікаторОдиницьВиміру"; /* Повна назва вказівника */
         public const string FULLNAME = "Класифікатор одиниць виміру"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
         public readonly static string[] PRESENTATION_FIELDS = ["col_a2", ];
         
-        public const string Код = "col_a1";
-        public const string Назва = "col_a2";
-        public const string ПовнаНазва = "col_a3";
-        public const string МіжнароднеСкорочення = "col_a4";
+        public const string Код = "col_a1"; /* Тип даних: string -> string */
+        public const string Назва = "col_a2"; /* Тип даних: string -> string */
+        public const string ПовнаНазва = "col_a3"; /* Тип даних: string -> string */
+        public const string МіжнароднеСкорочення = "col_a4"; /* Тип даних: string -> string */
     }
 
     public class КласифікаторОдиницьВиміру_Object : DirectoryObject
@@ -15676,45 +15445,42 @@ namespace GeneratedCode.Документи
 {
     
     #region DOCUMENT "ЗамовленняПостачальнику"
-    public static class ЗамовленняПостачальнику_Const
+    public class ЗамовленняПостачальнику_Const : DocumentConst
     {
         public const string TABLE = "tab_a25";
         public const string TYPE = "ЗамовленняПостачальнику"; /* Назва вказівника */
         public const string POINTER = "Документи.ЗамовленняПостачальнику"; /* Повна назва вказівника */
         public const string FULLNAME = "Замовлення постачальнику"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Контрагент = "col_k2";
-        public const string Організація = "col_k3";
-        public const string Склад = "col_k4";
-        public const string Валюта = "col_k5";
-        public const string СумаДокументу = "col_k6";
-        public const string Каса = "col_k7";
-        public const string БанківськийРахунок = "col_a1";
-        public const string Підрозділ = "col_a3";
-        public const string Договір = "col_a4";
-        public const string Автор = "col_a5";
-        public const string ДатаПоступлення = "col_a7";
-        public const string АдресаДоставкиДляПостачальника = "col_a8";
-        public const string ПовернутиТару = "col_a9";
-        public const string СпосібДоставки = "col_b1";
-        public const string ЧасДоставкиЗ = "col_b2";
-        public const string ЧасДоставкиДо = "col_b3";
-        public const string АдресаДоставки = "col_b4";
-        public const string ГосподарськаОперація = "col_a6";
-        public const string Статус = "col_b5";
-        public const string ФормаОплати = "col_b6";
-        public const string Менеджер = "col_b7";
-        public const string Підстава = "col_b8";
-        public const string Коментар = "col_a2";
-        public const string КлючовіСловаДляПошуку = "col_b9";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Контрагент = "col_k2"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Організація = "col_k3"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Склад = "col_k4"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Валюта = "col_k5"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СумаДокументу = "col_k6"; /* Тип даних: numeric -> decimal */
+        public const string Каса = "col_k7"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string БанківськийРахунок = "col_a1"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string Підрозділ = "col_a3"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Договір = "col_a4"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Автор = "col_a5"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string ДатаПоступлення = "col_a7"; /* Тип даних: date -> DateTime */
+        public const string АдресаДоставкиДляПостачальника = "col_a8"; /* Тип даних: string -> string */
+        public const string ПовернутиТару = "col_a9"; /* Тип даних: boolean -> bool */
+        public const string СпосібДоставки = "col_b1"; /* Тип даних: enum -> Перелічення.СпособиДоставки */
+        public const string ЧасДоставкиЗ = "col_b2"; /* Тип даних: time -> TimeSpan */
+        public const string ЧасДоставкиДо = "col_b3"; /* Тип даних: time -> TimeSpan */
+        public const string АдресаДоставки = "col_b4"; /* Тип даних: string -> string */
+        public const string ГосподарськаОперація = "col_a6"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string Статус = "col_b5"; /* Тип даних: enum -> Перелічення.СтатусиЗамовленьПостачальникам */
+        public const string ФормаОплати = "col_b6"; /* Тип даних: enum -> Перелічення.ФормаОплати */
+        public const string Менеджер = "col_b7"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Підстава = "col_b8"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Коментар = "col_a2"; /* Тип даних: string -> string */
+        public const string КлючовіСловаДляПошуку = "col_b9"; /* Тип даних: string -> string */
     }
 
     public class ЗамовленняПостачальнику_Object : DocumentObject
@@ -15982,7 +15748,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЗамовленняПостачальнику_Object? obj = await GetDocumentObject();
+            ЗамовленняПостачальнику_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -16102,18 +15868,18 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a30";
         
-        public const string НомерРядка = "col_b2";
-        public const string Номенклатура = "col_o4";
-        public const string ХарактеристикаНоменклатури = "col_a1";
-        public const string Пакування = "col_a2";
-        public const string Коєфіціент = "col_a3";
-        public const string Кількість = "col_a4";
-        public const string ДатаПоступлення = "col_a5";
-        public const string Ціна = "col_a6";
-        public const string Сума = "col_a7";
-        public const string Скидка = "col_a8";
-        public const string Склад = "col_a9";
-        public const string Підрозділ = "col_b1";
+        public const string НомерРядка = "col_b2"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_o4"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a1"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_a2"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a4"; /* Тип даних: numeric -> decimal */
+        public const string ДатаПоступлення = "col_a5"; /* Тип даних: date -> DateTime */
+        public const string Ціна = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Скидка = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_a9"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Підрозділ = "col_b1"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
 
         public ЗамовленняПостачальнику_Object Owner { get; private set; }
         
@@ -16298,53 +16064,50 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПоступленняТоварівТаПослуг"
-    public static class ПоступленняТоварівТаПослуг_Const
+    public class ПоступленняТоварівТаПослуг_Const : DocumentConst
     {
         public const string TABLE = "tab_a32";
         public const string TYPE = "ПоступленняТоварівТаПослуг"; /* Назва вказівника */
         public const string POINTER = "Документи.ПоступленняТоварівТаПослуг"; /* Повна назва вказівника */
         public const string FULLNAME = "Прибуткова накладна"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Валюта = "col_a3";
-        public const string ГосподарськаОперація = "col_a4";
-        public const string Підрозділ = "col_a5";
-        public const string Склад = "col_a6";
-        public const string Контрагент = "col_a7";
-        public const string СумаДокументу = "col_a8";
-        public const string ЗамовленняПостачальнику = "col_a9";
-        public const string ДатаОплати = "col_b2";
-        public const string ФормаОплати = "col_b3";
-        public const string Узгоджений = "col_b4";
-        public const string БанківськийРахунокОрганізації = "col_b5";
-        public const string НомерВхідногоДокументу = "col_b6";
-        public const string ДатаВхідногоДокументу = "col_b7";
-        public const string БанківськийРахунокКонтрагента = "col_b8";
-        public const string Договір = "col_b9";
-        public const string Автор = "col_c1";
-        public const string ПовернутиТару = "col_c2";
-        public const string ДатаПоверненняТари = "col_c3";
-        public const string СпосібДоставки = "col_c4";
-        public const string Організація = "col_c5";
-        public const string Курс = "col_c6";
-        public const string Кратність = "col_c7";
-        public const string ЧасДоставкиЗ = "col_c8";
-        public const string ЧасДоставкиДо = "col_c9";
-        public const string Менеджер = "col_d1";
-        public const string СтаттяРухуКоштів = "col_d2";
-        public const string Каса = "col_d3";
-        public const string Підстава = "col_a1";
-        public const string Коментар = "col_b1";
-        public const string КлючовіСловаДляПошуку = "col_a2";
-        public const string ДокументБухгалтерськаОперація = "col_d5";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_d4";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Валюта = "col_a3"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string ГосподарськаОперація = "col_a4"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string Підрозділ = "col_a5"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Склад = "col_a6"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Контрагент = "col_a7"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string СумаДокументу = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ЗамовленняПостачальнику = "col_a9"; /* Тип даних: pointer -> Документи.ЗамовленняПостачальнику_Pointer */
+        public const string ДатаОплати = "col_b2"; /* Тип даних: date -> DateTime */
+        public const string ФормаОплати = "col_b3"; /* Тип даних: enum -> Перелічення.ФормаОплати */
+        public const string Узгоджений = "col_b4"; /* Тип даних: boolean -> bool */
+        public const string БанківськийРахунокОрганізації = "col_b5"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string НомерВхідногоДокументу = "col_b6"; /* Тип даних: string -> string */
+        public const string ДатаВхідногоДокументу = "col_b7"; /* Тип даних: date -> DateTime */
+        public const string БанківськийРахунокКонтрагента = "col_b8"; /* Тип даних: pointer -> Довідники.БанківськіРахункиКонтрагентів_Pointer */
+        public const string Договір = "col_b9"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Автор = "col_c1"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string ПовернутиТару = "col_c2"; /* Тип даних: boolean -> bool */
+        public const string ДатаПоверненняТари = "col_c3"; /* Тип даних: date -> DateTime */
+        public const string СпосібДоставки = "col_c4"; /* Тип даних: enum -> Перелічення.СпособиДоставки */
+        public const string Організація = "col_c5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Курс = "col_c6"; /* Тип даних: numeric -> decimal */
+        public const string Кратність = "col_c7"; /* Тип даних: integer -> int */
+        public const string ЧасДоставкиЗ = "col_c8"; /* Тип даних: time -> TimeSpan */
+        public const string ЧасДоставкиДо = "col_c9"; /* Тип даних: time -> TimeSpan */
+        public const string Менеджер = "col_d1"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string СтаттяРухуКоштів = "col_d2"; /* Тип даних: pointer -> Довідники.СтаттяРухуКоштів_Pointer */
+        public const string Каса = "col_d3"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Підстава = "col_a1"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Коментар = "col_b1"; /* Тип даних: string -> string */
+        public const string КлючовіСловаДляПошуку = "col_a2"; /* Тип даних: string -> string */
+        public const string ДокументБухгалтерськаОперація = "col_d5"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_d4"; /* Тип даних: boolean -> bool */
     }
 
     public class ПоступленняТоварівТаПослуг_Object : DocumentObject
@@ -16667,7 +16430,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПоступленняТоварівТаПослуг_Object? obj = await GetDocumentObject();
+            ПоступленняТоварівТаПослуг_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -16804,20 +16567,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a33";
         
-        public const string НомерРядка = "col_b3";
-        public const string Номенклатура = "col_a9";
-        public const string ХарактеристикаНоменклатури = "col_b1";
-        public const string Серія = "col_b4";
-        public const string Пакування = "col_a1";
-        public const string Коєфіціент = "col_a2";
-        public const string Кількість = "col_a3";
-        public const string Ціна = "col_a4";
-        public const string Сума = "col_a5";
-        public const string Склад = "col_a6";
-        public const string ЗамовленняПостачальнику = "col_a7";
-        public const string Скидка = "col_a8";
-        public const string Підрозділ = "col_b2";
-        public const string ВидЦіни = "col_b5";
+        public const string НомерРядка = "col_b3"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_a9"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_b1"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_b4"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_a1"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_a2"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Ціна = "col_a4"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_a6"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ЗамовленняПостачальнику = "col_a7"; /* Тип даних: pointer -> Документи.ЗамовленняПостачальнику_Pointer */
+        public const string Скидка = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Підрозділ = "col_b2"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string ВидЦіни = "col_b5"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
 
         public ПоступленняТоварівТаПослуг_Object Owner { get; private set; }
         
@@ -17033,20 +16796,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b71";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Дебет = "col_b1";
-        public const string Кредит = "col_a5";
-        public const string Кількість = "col_b2";
-        public const string ВидПроводки = "col_a4";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a7";
-        public const string Аналітика3 = "col_a8";
-        public const string КореспондуючийРахунок = "col_a6";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
-        public const string Податки = "col_a9";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Дебет = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string Кредит = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_b2"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a4"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a7"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a8"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КореспондуючийРахунок = "col_a6"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a9"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
 
         public ПоступленняТоварівТаПослуг_Object Owner { get; private set; }
         
@@ -17249,49 +17012,46 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ЗамовленняКлієнта"
-    public static class ЗамовленняКлієнта_Const
+    public class ЗамовленняКлієнта_Const : DocumentConst
     {
         public const string TABLE = "tab_a34";
         public const string TYPE = "ЗамовленняКлієнта"; /* Назва вказівника */
         public const string POINTER = "Документи.ЗамовленняКлієнта"; /* Повна назва вказівника */
         public const string FULLNAME = "Замовлення клієнта"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Контрагент = "col_b4";
-        public const string Організація = "col_b5";
-        public const string Валюта = "col_b6";
-        public const string СумаДокументу = "col_b7";
-        public const string Склад = "col_b8";
-        public const string Статус = "col_a1";
-        public const string Узгоджений = "col_a2";
-        public const string ФормаОплати = "col_a3";
-        public const string БанківськийРахунок = "col_a4";
-        public const string БанківськийРахунокКонтрагента = "col_a5";
-        public const string Каса = "col_a6";
-        public const string СумаАвансуДоЗабезпечення = "col_a7";
-        public const string СумаПередоплатиДоВідгрузки = "col_a8";
-        public const string ДатаВідгрузки = "col_b1";
-        public const string АдресаДоставки = "col_a9";
-        public const string ГосподарськаОперація = "col_b9";
-        public const string Договір = "col_c2";
-        public const string Підрозділ = "col_c3";
-        public const string Автор = "col_c4";
-        public const string СпосібДоставки = "col_c5";
-        public const string ЧасДоставкиЗ = "col_c6";
-        public const string ЧасДоставкиДо = "col_c7";
-        public const string ПовернутиТару = "col_c8";
-        public const string ДатаПоверненняТари = "col_c9";
-        public const string Коментар = "col_c1";
-        public const string Менеджер = "col_b2";
-        public const string КлючовіСловаДляПошуку = "col_b3";
-        public const string Підстава = "col_d1";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Контрагент = "col_b4"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Організація = "col_b5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Валюта = "col_b6"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СумаДокументу = "col_b7"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_b8"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Статус = "col_a1"; /* Тип даних: enum -> Перелічення.СтатусиЗамовленьКлієнтів */
+        public const string Узгоджений = "col_a2"; /* Тип даних: boolean -> bool */
+        public const string ФормаОплати = "col_a3"; /* Тип даних: enum -> Перелічення.ФормаОплати */
+        public const string БанківськийРахунок = "col_a4"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string БанківськийРахунокКонтрагента = "col_a5"; /* Тип даних: pointer -> Довідники.БанківськіРахункиКонтрагентів_Pointer */
+        public const string Каса = "col_a6"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string СумаАвансуДоЗабезпечення = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string СумаПередоплатиДоВідгрузки = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ДатаВідгрузки = "col_b1"; /* Тип даних: date -> DateTime */
+        public const string АдресаДоставки = "col_a9"; /* Тип даних: string -> string */
+        public const string ГосподарськаОперація = "col_b9"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string Договір = "col_c2"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Підрозділ = "col_c3"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Автор = "col_c4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string СпосібДоставки = "col_c5"; /* Тип даних: enum -> Перелічення.СпособиДоставки */
+        public const string ЧасДоставкиЗ = "col_c6"; /* Тип даних: time -> TimeSpan */
+        public const string ЧасДоставкиДо = "col_c7"; /* Тип даних: time -> TimeSpan */
+        public const string ПовернутиТару = "col_c8"; /* Тип даних: boolean -> bool */
+        public const string ДатаПоверненняТари = "col_c9"; /* Тип даних: date -> DateTime */
+        public const string Коментар = "col_c1"; /* Тип даних: string -> string */
+        public const string Менеджер = "col_b2"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_b3"; /* Тип даних: string -> string */
+        public const string Підстава = "col_d1"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ЗамовленняКлієнта_Object : DocumentObject
@@ -17577,7 +17337,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЗамовленняКлієнта_Object? obj = await GetDocumentObject();
+            ЗамовленняКлієнта_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -17703,17 +17463,17 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a35";
         
-        public const string НомерРядка = "col_a2";
-        public const string Номенклатура = "col_b9";
-        public const string ХарактеристикаНоменклатури = "col_c1";
-        public const string Пакування = "col_c2";
-        public const string Коєфіціент = "col_c3";
-        public const string Кількість = "col_c4";
-        public const string ВидЦіни = "col_c5";
-        public const string Ціна = "col_c6";
-        public const string Сума = "col_c7";
-        public const string Скидка = "col_c8";
-        public const string Склад = "col_a1";
+        public const string НомерРядка = "col_a2"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_b9"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_c1"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_c2"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_c3"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_c4"; /* Тип даних: numeric -> decimal */
+        public const string ВидЦіни = "col_c5"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string Ціна = "col_c6"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_c7"; /* Тип даних: numeric -> decimal */
+        public const string Скидка = "col_c8"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_a1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
 
         public ЗамовленняКлієнта_Object Owner { get; private set; }
         
@@ -17894,52 +17654,49 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "РеалізаціяТоварівТаПослуг"
-    public static class РеалізаціяТоварівТаПослуг_Const
+    public class РеалізаціяТоварівТаПослуг_Const : DocumentConst
     {
         public const string TABLE = "tab_a36";
         public const string TYPE = "РеалізаціяТоварівТаПослуг"; /* Назва вказівника */
         public const string POINTER = "Документи.РеалізаціяТоварівТаПослуг"; /* Повна назва вказівника */
         public const string FULLNAME = "Видаткова накладна"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_a1";
-        public const string Валюта = "col_a2";
-        public const string БанківськийРахунокОрганізації = "col_a3";
-        public const string БанківськийРахунокКонтрагента = "col_a4";
-        public const string ДатаОплати = "col_a5";
-        public const string ЗамовленняКлієнта = "col_a6";
-        public const string Контрагент = "col_a7";
-        public const string СумаДокументу = "col_a8";
-        public const string Підрозділ = "col_a9";
-        public const string Склад = "col_b1";
-        public const string ФормаОплати = "col_b3";
-        public const string ГосподарськаОперація = "col_b4";
-        public const string Каса = "col_b5";
-        public const string Договір = "col_b6";
-        public const string Підстава = "col_b7";
-        public const string Статус = "col_b8";
-        public const string Автор = "col_b9";
-        public const string СумаПередоплати = "col_c1";
-        public const string СумаПередоплатиЗаТару = "col_c2";
-        public const string СпосібДоставки = "col_c3";
-        public const string ЧасДоставкиЗ = "col_c4";
-        public const string ЧасДоставкиДо = "col_c5";
-        public const string ПовернутиТару = "col_c6";
-        public const string ДатаПоверненняТари = "col_c7";
-        public const string Курс = "col_c8";
-        public const string Кратність = "col_d2";
-        public const string Коментар = "col_b2";
-        public const string Менеджер = "col_c9";
-        public const string КлючовіСловаДляПошуку = "col_d1";
-        public const string ДокументБухгалтерськаОперація = "col_d3";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_d4";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_a1"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Валюта = "col_a2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string БанківськийРахунокОрганізації = "col_a3"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string БанківськийРахунокКонтрагента = "col_a4"; /* Тип даних: pointer -> Довідники.БанківськіРахункиКонтрагентів_Pointer */
+        public const string ДатаОплати = "col_a5"; /* Тип даних: date -> DateTime */
+        public const string ЗамовленняКлієнта = "col_a6"; /* Тип даних: pointer -> Документи.ЗамовленняКлієнта_Pointer */
+        public const string Контрагент = "col_a7"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string СумаДокументу = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Підрозділ = "col_a9"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Склад = "col_b1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ФормаОплати = "col_b3"; /* Тип даних: enum -> Перелічення.ФормаОплати */
+        public const string ГосподарськаОперація = "col_b4"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string Каса = "col_b5"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Договір = "col_b6"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Підстава = "col_b7"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Статус = "col_b8"; /* Тип даних: enum -> Перелічення.СтатусиРеалізаціїТоварівТаПослуг */
+        public const string Автор = "col_b9"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string СумаПередоплати = "col_c1"; /* Тип даних: numeric -> decimal */
+        public const string СумаПередоплатиЗаТару = "col_c2"; /* Тип даних: numeric -> decimal */
+        public const string СпосібДоставки = "col_c3"; /* Тип даних: enum -> Перелічення.СпособиДоставки */
+        public const string ЧасДоставкиЗ = "col_c4"; /* Тип даних: time -> TimeSpan */
+        public const string ЧасДоставкиДо = "col_c5"; /* Тип даних: time -> TimeSpan */
+        public const string ПовернутиТару = "col_c6"; /* Тип даних: boolean -> bool */
+        public const string ДатаПоверненняТари = "col_c7"; /* Тип даних: date -> DateTime */
+        public const string Курс = "col_c8"; /* Тип даних: numeric -> decimal */
+        public const string Кратність = "col_d2"; /* Тип даних: integer -> int */
+        public const string Коментар = "col_b2"; /* Тип даних: string -> string */
+        public const string Менеджер = "col_c9"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_d1"; /* Тип даних: string -> string */
+        public const string ДокументБухгалтерськаОперація = "col_d3"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_d4"; /* Тип даних: boolean -> bool */
     }
 
     public class РеалізаціяТоварівТаПослуг_Object : DocumentObject
@@ -18252,7 +18009,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            РеалізаціяТоварівТаПослуг_Object? obj = await GetDocumentObject();
+            РеалізаціяТоварівТаПослуг_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -18389,21 +18146,21 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a37";
         
-        public const string НомерРядка = "col_a1";
-        public const string Номенклатура = "col_d2";
-        public const string ХарактеристикаНоменклатури = "col_d3";
-        public const string Серія = "col_a2";
-        public const string Пакування = "col_d4";
-        public const string Коєфіціент = "col_d5";
-        public const string Кількість = "col_d6";
-        public const string ВидЦіни = "col_d7";
-        public const string Ціна = "col_d8";
-        public const string Сума = "col_d9";
-        public const string Склад = "col_e1";
-        public const string ЗамовленняКлієнта = "col_e2";
-        public const string РахунокФактура = "col_a3";
-        public const string Скидка = "col_e3";
-        public const string Партія = "col_a4";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_d2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_d3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a2"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_d4"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_d5"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_d6"; /* Тип даних: numeric -> decimal */
+        public const string ВидЦіни = "col_d7"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string Ціна = "col_d8"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_d9"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_e1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ЗамовленняКлієнта = "col_e2"; /* Тип даних: pointer -> Документи.ЗамовленняКлієнта_Pointer */
+        public const string РахунокФактура = "col_a3"; /* Тип даних: pointer -> Документи.РахунокФактура_Pointer */
+        public const string Скидка = "col_e3"; /* Тип даних: numeric -> decimal */
+        public const string Партія = "col_a4"; /* Тип даних: pointer -> Довідники.ПартіяТоварівКомпозит_Pointer */
 
         public РеалізаціяТоварівТаПослуг_Object Owner { get; private set; }
         
@@ -18627,20 +18384,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c25";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a7";
-        public const string Аналітика3 = "col_a8";
-        public const string Податки = "col_a9";
-        public const string Дебет = "col_b1";
-        public const string Кількість = "col_b2";
-        public const string ВидПроводки = "col_a4";
-        public const string Кредит = "col_a5";
-        public const string КореспондуючийРахунок = "col_a6";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a7"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a8"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a9"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_b2"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a4"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_a6"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public РеалізаціяТоварівТаПослуг_Object Owner { get; private set; }
         
@@ -18843,28 +18600,25 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ВстановленняЦінНоменклатури"
-    public static class ВстановленняЦінНоменклатури_Const
+    public class ВстановленняЦінНоменклатури_Const : DocumentConst
     {
         public const string TABLE = "tab_a42";
         public const string TYPE = "ВстановленняЦінНоменклатури"; /* Назва вказівника */
         public const string POINTER = "Документи.ВстановленняЦінНоменклатури"; /* Повна назва вказівника */
         public const string FULLNAME = "Встановлення цін номенклатури"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_a2";
-        public const string Валюта = "col_a1";
-        public const string ВидЦіни = "col_a3";
-        public const string Коментар = "col_g9";
-        public const string Автор = "col_a4";
-        public const string КлючовіСловаДляПошуку = "col_a5";
-        public const string Підстава = "col_a6";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_a2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Валюта = "col_a1"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string ВидЦіни = "col_a3"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string Коментар = "col_g9"; /* Тип даних: string -> string */
+        public const string Автор = "col_a4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a5"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a6"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ВстановленняЦінНоменклатури_Object : DocumentObject
@@ -19056,7 +18810,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ВстановленняЦінНоменклатури_Object? obj = await GetDocumentObject();
+            ВстановленняЦінНоменклатури_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -19146,12 +18900,12 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a43";
         
-        public const string НомерРядка = "col_a1";
-        public const string Номенклатура = "col_h1";
-        public const string ХарактеристикаНоменклатури = "col_h2";
-        public const string Пакування = "col_h3";
-        public const string ВидЦіни = "col_h4";
-        public const string Ціна = "col_h5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_h1"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_h2"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_h3"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string ВидЦіни = "col_h4"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string Ціна = "col_h5"; /* Тип даних: numeric -> decimal */
 
         public ВстановленняЦінНоменклатури_Object Owner { get; private set; }
         
@@ -19308,38 +19062,35 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПрихіднийКасовийОрдер"
-    public static class ПрихіднийКасовийОрдер_Const
+    public class ПрихіднийКасовийОрдер_Const : DocumentConst
     {
         public const string TABLE = "tab_a44";
         public const string TYPE = "ПрихіднийКасовийОрдер"; /* Назва вказівника */
         public const string POINTER = "Документи.ПрихіднийКасовийОрдер"; /* Повна назва вказівника */
         public const string FULLNAME = "Прибутковий касовий ордер"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_h8";
-        public const string Каса = "col_h9";
-        public const string СумаДокументу = "col_i1";
-        public const string ГосподарськаОперація = "col_i2";
-        public const string Підстава = "col_i3";
-        public const string Контрагент = "col_i4";
-        public const string Договір = "col_a6";
-        public const string БанківськийРахунок = "col_i5";
-        public const string Валюта = "col_i6";
-        public const string СтаттяРухуКоштів = "col_a1";
-        public const string КасаВідправник = "col_a2";
-        public const string Курс = "col_a4";
-        public const string Коментар = "col_a3";
-        public const string Автор = "col_a5";
-        public const string КлючовіСловаДляПошуку = "col_a7";
-        public const string ДокументБухгалтерськаОперація = "col_a8";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a9";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_h8"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Каса = "col_h9"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string СумаДокументу = "col_i1"; /* Тип даних: numeric -> decimal */
+        public const string ГосподарськаОперація = "col_i2"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string Підстава = "col_i3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Контрагент = "col_i4"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Договір = "col_a6"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string БанківськийРахунок = "col_i5"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string Валюта = "col_i6"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СтаттяРухуКоштів = "col_a1"; /* Тип даних: pointer -> Довідники.СтаттяРухуКоштів_Pointer */
+        public const string КасаВідправник = "col_a2"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Курс = "col_a4"; /* Тип даних: numeric -> decimal */
+        public const string Коментар = "col_a3"; /* Тип даних: string -> string */
+        public const string Автор = "col_a5"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a7"; /* Тип даних: string -> string */
+        public const string ДокументБухгалтерськаОперація = "col_a8"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a9"; /* Тип даних: boolean -> bool */
     }
 
     public class ПрихіднийКасовийОрдер_Object : DocumentObject
@@ -19592,7 +19343,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПрихіднийКасовийОрдер_Object? obj = await GetDocumentObject();
+            ПрихіднийКасовийОрдер_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -19706,12 +19457,12 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a47";
         
-        public const string НомерРядка = "col_a1";
-        public const string Замовлення = "col_j4";
-        public const string Сума = "col_j5";
-        public const string Підрозділ = "col_j6";
-        public const string ВалютаВзаєморозрахунків = "col_j7";
-        public const string Організація = "col_j8";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Замовлення = "col_j4"; /* Тип даних: string -> string */
+        public const string Сума = "col_j5"; /* Тип даних: numeric -> decimal */
+        public const string Підрозділ = "col_j6"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string ВалютаВзаєморозрахунків = "col_j7"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Організація = "col_j8"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
 
         public ПрихіднийКасовийОрдер_Object Owner { get; private set; }
         
@@ -19875,20 +19626,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c32";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public ПрихіднийКасовийОрдер_Object Owner { get; private set; }
         
@@ -20091,40 +19842,37 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "РозхіднийКасовийОрдер"
-    public static class РозхіднийКасовийОрдер_Const
+    public class РозхіднийКасовийОрдер_Const : DocumentConst
     {
         public const string TABLE = "tab_a48";
         public const string TYPE = "РозхіднийКасовийОрдер"; /* Назва вказівника */
         public const string POINTER = "Документи.РозхіднийКасовийОрдер"; /* Повна назва вказівника */
         public const string FULLNAME = "Видатковий касовий ордер"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_k2";
-        public const string Каса = "col_k3";
-        public const string СумаДокументу = "col_a3";
-        public const string СумаДокументуПоКурсу = "col_a5";
-        public const string ГосподарськаОперація = "col_k5";
-        public const string ОрганізаціяОтримувач = "col_k4";
-        public const string Контрагент = "col_k7";
-        public const string Договір = "col_a4";
-        public const string БанківськийРахунок = "col_k8";
-        public const string Валюта = "col_k9";
-        public const string СтаттяРухуКоштів = "col_l2";
-        public const string КасаОтримувач = "col_k6";
-        public const string Курс = "col_a2";
-        public const string Підстава = "col_a1";
-        public const string Коментар = "col_l1";
-        public const string Автор = "col_a6";
-        public const string КлючовіСловаДляПошуку = "col_a7";
-        public const string ДокументБухгалтерськаОперація = "col_a8";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a9";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_k2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Каса = "col_k3"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string СумаДокументу = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string СумаДокументуПоКурсу = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string ГосподарськаОперація = "col_k5"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string ОрганізаціяОтримувач = "col_k4"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Контрагент = "col_k7"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Договір = "col_a4"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string БанківськийРахунок = "col_k8"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string Валюта = "col_k9"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СтаттяРухуКоштів = "col_l2"; /* Тип даних: pointer -> Довідники.СтаттяРухуКоштів_Pointer */
+        public const string КасаОтримувач = "col_k6"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Курс = "col_a2"; /* Тип даних: numeric -> decimal */
+        public const string Підстава = "col_a1"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Коментар = "col_l1"; /* Тип даних: string -> string */
+        public const string Автор = "col_a6"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a7"; /* Тип даних: string -> string */
+        public const string ДокументБухгалтерськаОперація = "col_a8"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a9"; /* Тип даних: boolean -> bool */
     }
 
     public class РозхіднийКасовийОрдер_Object : DocumentObject
@@ -20385,7 +20133,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            РозхіднийКасовийОрдер_Object? obj = await GetDocumentObject();
+            РозхіднийКасовийОрдер_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -20501,13 +20249,13 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a49";
         
-        public const string НомерРядка = "col_a1";
-        public const string Замовлення = "col_l4";
-        public const string Сума = "col_l5";
-        public const string ВалютаВзаєморозрахунків = "col_l6";
-        public const string Підрозділ = "col_l7";
-        public const string Коментар = "col_l8";
-        public const string Організація = "col_l9";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Замовлення = "col_l4"; /* Тип даних: string -> string */
+        public const string Сума = "col_l5"; /* Тип даних: numeric -> decimal */
+        public const string ВалютаВзаєморозрахунків = "col_l6"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Підрозділ = "col_l7"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Коментар = "col_l8"; /* Тип даних: string -> string */
+        public const string Організація = "col_l9"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
 
         public РозхіднийКасовийОрдер_Object Owner { get; private set; }
         
@@ -20675,20 +20423,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c33";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public РозхіднийКасовийОрдер_Object Owner { get; private set; }
         
@@ -20891,41 +20639,38 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПереміщенняТоварів"
-    public static class ПереміщенняТоварів_Const
+    public class ПереміщенняТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_a31";
         public const string TYPE = "ПереміщенняТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПереміщенняТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Переміщення товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_a3";
-        public const string БанківськийРахунокОрганізації = "col_a4";
-        public const string ВидЦіни = "col_a5";
-        public const string ОрганізаціяОтримувач = "col_a7";
-        public const string Відповідальний = "col_a8";
-        public const string Підрозділ = "col_a9";
-        public const string СкладВідправник = "col_b1";
-        public const string СкладОтримувач = "col_b2";
-        public const string Статус = "col_b3";
-        public const string ГосподарськаОперація = "col_b4";
-        public const string СпосібДоставки = "col_b5";
-        public const string АдресДоставки = "col_b6";
-        public const string ЧасДоставкиЗ = "col_b7";
-        public const string ЧасДоставкиДо = "col_b8";
-        public const string Коментар = "col_a6";
-        public const string Автор = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string КлючовіСловаДляПошуку = "col_b9";
-        public const string ДокументБухгалтерськаОперація = "col_c1";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_c2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_a3"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string БанківськийРахунокОрганізації = "col_a4"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string ВидЦіни = "col_a5"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string ОрганізаціяОтримувач = "col_a7"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Відповідальний = "col_a8"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Підрозділ = "col_a9"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string СкладВідправник = "col_b1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string СкладОтримувач = "col_b2"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Статус = "col_b3"; /* Тип даних: enum -> Перелічення.СтатусиПереміщенняТоварів */
+        public const string ГосподарськаОперація = "col_b4"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string СпосібДоставки = "col_b5"; /* Тип даних: enum -> Перелічення.СпособиДоставки */
+        public const string АдресДоставки = "col_b6"; /* Тип даних: string -> string */
+        public const string ЧасДоставкиЗ = "col_b7"; /* Тип даних: time -> TimeSpan */
+        public const string ЧасДоставкиДо = "col_b8"; /* Тип даних: time -> TimeSpan */
+        public const string Коментар = "col_a6"; /* Тип даних: string -> string */
+        public const string Автор = "col_a1"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КлючовіСловаДляПошуку = "col_b9"; /* Тип даних: string -> string */
+        public const string ДокументБухгалтерськаОперація = "col_c1"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_c2"; /* Тип даних: boolean -> bool */
     }
 
     public class ПереміщенняТоварів_Object : DocumentObject
@@ -21190,7 +20935,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПереміщенняТоварів_Object? obj = await GetDocumentObject();
+            ПереміщенняТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -21307,14 +21052,14 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a50";
         
-        public const string НомерРядка = "col_b8";
-        public const string Номенклатура = "col_b3";
-        public const string ХарактеристикаНоменклатури = "col_b4";
-        public const string Серія = "col_a1";
-        public const string Пакування = "col_b5";
-        public const string Коєфіціент = "col_b6";
-        public const string Кількість = "col_b7";
-        public const string Партія = "col_a2";
+        public const string НомерРядка = "col_b8"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_b3"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_b4"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a1"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_b5"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_b6"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_b7"; /* Тип даних: numeric -> decimal */
+        public const string Партія = "col_a2"; /* Тип даних: pointer -> Довідники.ПартіяТоварівКомпозит_Pointer */
 
         public ПереміщенняТоварів_Object Owner { get; private set; }
         
@@ -21494,20 +21239,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c30";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public ПереміщенняТоварів_Object Owner { get; private set; }
         
@@ -21710,43 +21455,40 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПоверненняТоварівПостачальнику"
-    public static class ПоверненняТоварівПостачальнику_Const
+    public class ПоверненняТоварівПостачальнику_Const : DocumentConst
     {
         public const string TABLE = "tab_a51";
         public const string TYPE = "ПоверненняТоварівПостачальнику"; /* Назва вказівника */
         public const string POINTER = "Документи.ПоверненняТоварівПостачальнику"; /* Повна назва вказівника */
         public const string FULLNAME = "Повернення товарів постачальнику"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_c2";
-        public const string Контрагент = "col_c3";
-        public const string Підрозділ = "col_c4";
-        public const string Валюта = "col_c5";
-        public const string Склад = "col_c6";
-        public const string СумаДокументу = "col_c7";
-        public const string ГосподарськаОперація = "col_c9";
-        public const string БанківськийРахунокОрганізації = "col_d1";
-        public const string БанківськийРахунокКонтрагента = "col_d2";
-        public const string Договір = "col_d3";
-        public const string СпосібДоставки = "col_d4";
-        public const string АдресДоставки = "col_d5";
-        public const string ЧасДоставкиЗ = "col_d6";
-        public const string ЧасДоставкиДо = "col_d7";
-        public const string Каса = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string Коментар = "col_c8";
-        public const string Автор = "col_a3";
-        public const string Менеджер = "col_a4";
-        public const string КлючовіСловаДляПошуку = "col_a5";
-        public const string ДокументБухгалтерськаОперація = "col_a6";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a7";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_c2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Контрагент = "col_c3"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Підрозділ = "col_c4"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Валюта = "col_c5"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Склад = "col_c6"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string СумаДокументу = "col_c7"; /* Тип даних: numeric -> decimal */
+        public const string ГосподарськаОперація = "col_c9"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string БанківськийРахунокОрганізації = "col_d1"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string БанківськийРахунокКонтрагента = "col_d2"; /* Тип даних: pointer -> Довідники.БанківськіРахункиКонтрагентів_Pointer */
+        public const string Договір = "col_d3"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string СпосібДоставки = "col_d4"; /* Тип даних: enum -> Перелічення.СпособиДоставки */
+        public const string АдресДоставки = "col_d5"; /* Тип даних: string -> string */
+        public const string ЧасДоставкиЗ = "col_d6"; /* Тип даних: time -> TimeSpan */
+        public const string ЧасДоставкиДо = "col_d7"; /* Тип даних: time -> TimeSpan */
+        public const string Каса = "col_a1"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Коментар = "col_c8"; /* Тип даних: string -> string */
+        public const string Автор = "col_a3"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Менеджер = "col_a4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a5"; /* Тип даних: string -> string */
+        public const string ДокументБухгалтерськаОперація = "col_a6"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a7"; /* Тип даних: boolean -> bool */
     }
 
     public class ПоверненняТоварівПостачальнику_Object : DocumentObject
@@ -22023,7 +21765,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПоверненняТоварівПостачальнику_Object? obj = await GetDocumentObject();
+            ПоверненняТоварівПостачальнику_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -22146,16 +21888,16 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a52";
         
-        public const string НомерРядка = "col_a1";
-        public const string Номенклатура = "col_d8";
-        public const string ХарактеристикаНоменклатури = "col_d9";
-        public const string Серія = "col_a3";
-        public const string Пакування = "col_e1";
-        public const string Коєфіціент = "col_e2";
-        public const string Кількість = "col_e3";
-        public const string Ціна = "col_e4";
-        public const string Сума = "col_e5";
-        public const string ДокументПоступлення = "col_a2";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_d8"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_d9"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a3"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_e1"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_e2"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_e3"; /* Тип даних: numeric -> decimal */
+        public const string Ціна = "col_e4"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_e5"; /* Тип даних: numeric -> decimal */
+        public const string ДокументПоступлення = "col_a2"; /* Тип даних: pointer -> Документи.ПоступленняТоварівТаПослуг_Pointer */
 
         public ПоверненняТоварівПостачальнику_Object Owner { get; private set; }
         
@@ -22343,20 +22085,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c28";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public ПоверненняТоварівПостачальнику_Object Owner { get; private set; }
         
@@ -22559,39 +22301,36 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПоверненняТоварівВідКлієнта"
-    public static class ПоверненняТоварівВідКлієнта_Const
+    public class ПоверненняТоварівВідКлієнта_Const : DocumentConst
     {
         public const string TABLE = "tab_a53";
         public const string TYPE = "ПоверненняТоварівВідКлієнта"; /* Назва вказівника */
         public const string POINTER = "Документи.ПоверненняТоварівВідКлієнта"; /* Повна назва вказівника */
         public const string FULLNAME = "Повернення товарів від клієнта"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_e8";
-        public const string Валюта = "col_e9";
-        public const string СумаДокументу = "col_f1";
-        public const string Склад = "col_f2";
-        public const string Підрозділ = "col_f3";
-        public const string Менеджер = "col_f5";
-        public const string ДокументПродажу = "col_f7";
-        public const string ГосподарськаОперація = "col_f8";
-        public const string Договір = "col_f9";
-        public const string ПричинаПовернення = "col_g1";
-        public const string Контрагент = "col_g2";
-        public const string Каса = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string Коментар = "col_f6";
-        public const string Автор = "col_a3";
-        public const string КлючовіСловаДляПошуку = "col_a4";
-        public const string ДокументБухгалтерськаОперація = "col_a5";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a6";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_e8"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Валюта = "col_e9"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СумаДокументу = "col_f1"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_f2"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Підрозділ = "col_f3"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Менеджер = "col_f5"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string ДокументПродажу = "col_f7"; /* Тип даних: pointer -> Документи.РеалізаціяТоварівТаПослуг_Pointer */
+        public const string ГосподарськаОперація = "col_f8"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string Договір = "col_f9"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string ПричинаПовернення = "col_g1"; /* Тип даних: string -> string */
+        public const string Контрагент = "col_g2"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Каса = "col_a1"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Коментар = "col_f6"; /* Тип даних: string -> string */
+        public const string Автор = "col_a3"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a4"; /* Тип даних: string -> string */
+        public const string ДокументБухгалтерськаОперація = "col_a5"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a6"; /* Тип даних: boolean -> bool */
     }
 
     public class ПоверненняТоварівВідКлієнта_Object : DocumentObject
@@ -22852,7 +22591,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПоверненняТоварівВідКлієнта_Object? obj = await GetDocumentObject();
+            ПоверненняТоварівВідКлієнта_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -22971,17 +22710,17 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a54";
         
-        public const string НомерРядка = "col_h2";
-        public const string Номенклатура = "col_g3";
-        public const string ХарактеристикаНоменклатури = "col_g4";
-        public const string Серія = "col_a1";
-        public const string Пакування = "col_g5";
-        public const string Коєфіціент = "col_g6";
-        public const string Кількість = "col_g7";
-        public const string Ціна = "col_g8";
-        public const string Сума = "col_g9";
-        public const string Штрихкод = "col_h1";
-        public const string ДокументРеалізації = "col_a2";
+        public const string НомерРядка = "col_h2"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_g3"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_g4"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a1"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_g5"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_g6"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_g7"; /* Тип даних: numeric -> decimal */
+        public const string Ціна = "col_g8"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_g9"; /* Тип даних: numeric -> decimal */
+        public const string Штрихкод = "col_h1"; /* Тип даних: string -> string */
+        public const string ДокументРеалізації = "col_a2"; /* Тип даних: pointer -> Документи.РеалізаціяТоварівТаПослуг_Pointer */
 
         public ПоверненняТоварівВідКлієнта_Object Owner { get; private set; }
         
@@ -23173,20 +22912,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c29";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public ПоверненняТоварівВідКлієнта_Object Owner { get; private set; }
         
@@ -23389,38 +23128,35 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "АктВиконанихРобіт"
-    public static class АктВиконанихРобіт_Const
+    public class АктВиконанихРобіт_Const : DocumentConst
     {
         public const string TABLE = "tab_a81";
         public const string TYPE = "АктВиконанихРобіт"; /* Назва вказівника */
         public const string POINTER = "Документи.АктВиконанихРобіт"; /* Повна назва вказівника */
         public const string FULLNAME = "Акт виконаних робіт"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Валюта = "col_b2";
-        public const string ЗамовленняКлієнта = "col_b3";
-        public const string Каса = "col_b4";
-        public const string Контрагент = "col_b5";
-        public const string Організація = "col_b6";
-        public const string Підрозділ = "col_a5";
-        public const string СумаДокументу = "col_a2";
-        public const string ФормаОплати = "col_a3";
-        public const string Договір = "col_a4";
-        public const string ГосподарськаОперація = "col_a6";
-        public const string Коментар = "col_a1";
-        public const string Автор = "col_a7";
-        public const string Менеджер = "col_a8";
-        public const string КлючовіСловаДляПошуку = "col_a9";
-        public const string Підстава = "col_b1";
-        public const string ДокументБухгалтерськаОперація = "col_b7";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_b8";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Валюта = "col_b2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string ЗамовленняКлієнта = "col_b3"; /* Тип даних: pointer -> Документи.ЗамовленняКлієнта_Pointer */
+        public const string Каса = "col_b4"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Контрагент = "col_b5"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Організація = "col_b6"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_a5"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string СумаДокументу = "col_a2"; /* Тип даних: numeric -> decimal */
+        public const string ФормаОплати = "col_a3"; /* Тип даних: enum -> Перелічення.ФормаОплати */
+        public const string Договір = "col_a4"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string ГосподарськаОперація = "col_a6"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Автор = "col_a7"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Менеджер = "col_a8"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a9"; /* Тип даних: string -> string */
+        public const string Підстава = "col_b1"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string ДокументБухгалтерськаОперація = "col_b7"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_b8"; /* Тип даних: boolean -> bool */
     }
 
     public class АктВиконанихРобіт_Object : DocumentObject
@@ -23671,7 +23407,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            АктВиконанихРобіт_Object? obj = await GetDocumentObject();
+            АктВиконанихРобіт_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -23783,12 +23519,12 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a82";
         
-        public const string НомерРядка = "col_c4";
-        public const string Номенклатура = "col_b8";
-        public const string ХарактеристикаНоменклатури = "col_b9";
-        public const string Кількість = "col_c1";
-        public const string Ціна = "col_c3";
-        public const string Сума = "col_c2";
+        public const string НомерРядка = "col_c4"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_b8"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_b9"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Кількість = "col_c1"; /* Тип даних: numeric -> decimal */
+        public const string Ціна = "col_c3"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_c2"; /* Тип даних: numeric -> decimal */
 
         public АктВиконанихРобіт_Object Owner { get; private set; }
         
@@ -23948,20 +23684,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c26";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public АктВиконанихРобіт_Object Owner { get; private set; }
         
@@ -24164,34 +23900,31 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ВведенняЗалишків"
-    public static class ВведенняЗалишків_Const
+    public class ВведенняЗалишків_Const : DocumentConst
     {
         public const string TABLE = "tab_a83";
         public const string TYPE = "ВведенняЗалишків"; /* Назва вказівника */
         public const string POINTER = "Документи.ВведенняЗалишків"; /* Повна назва вказівника */
         public const string FULLNAME = "Введення початкових залишків"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_c8";
-        public const string Підрозділ = "col_d5";
-        public const string Склад = "col_c9";
-        public const string Валюта = "col_d2";
-        public const string Контрагент = "col_d3";
-        public const string Договір = "col_d4";
-        public const string ГосподарськаОперація = "col_a1";
-        public const string Коментар = "col_d1";
-        public const string Автор = "col_a3";
-        public const string КлючовіСловаДляПошуку = "col_a2";
-        public const string Підстава = "col_a4";
-        public const string ДокументБухгалтерськаОперація = "col_a5";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a6";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_c8"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_d5"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Склад = "col_c9"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Валюта = "col_d2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Контрагент = "col_d3"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Договір = "col_d4"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string ГосподарськаОперація = "col_a1"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string Коментар = "col_d1"; /* Тип даних: string -> string */
+        public const string Автор = "col_a3"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a2"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string ДокументБухгалтерськаОперація = "col_a5"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a6"; /* Тип даних: boolean -> bool */
     }
 
     public class ВведенняЗалишків_Object : DocumentObject
@@ -24457,7 +24190,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ВведенняЗалишків_Object? obj = await GetDocumentObject();
+            ВведенняЗалишків_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -24575,15 +24308,15 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a84";
         
-        public const string НомерРядка = "col_e4";
-        public const string Номенклатура = "col_d6";
-        public const string ХарактеристикаНоменклатури = "col_d7";
-        public const string Серія = "col_a1";
-        public const string Пакування = "col_d8";
-        public const string Коєфіціент = "col_d9";
-        public const string Кількість = "col_e1";
-        public const string Ціна = "col_e2";
-        public const string Сума = "col_e3";
+        public const string НомерРядка = "col_e4"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_d6"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_d7"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a1"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_d8"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_d9"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_e1"; /* Тип даних: numeric -> decimal */
+        public const string Ціна = "col_e2"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_e3"; /* Тип даних: numeric -> decimal */
 
         public ВведенняЗалишків_Object Owner { get; private set; }
         
@@ -24763,9 +24496,9 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a85";
         
-        public const string НомерРядка = "col_a1";
-        public const string Каса = "col_e5";
-        public const string Сума = "col_e6";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Каса = "col_e5"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Сума = "col_e6"; /* Тип даних: numeric -> decimal */
 
         public ВведенняЗалишків_Object Owner { get; private set; }
         
@@ -24909,9 +24642,9 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a86";
         
-        public const string НомерРядка = "col_a1";
-        public const string БанківськийРахунок = "col_e7";
-        public const string Сума = "col_e8";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string БанківськийРахунок = "col_e7"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string Сума = "col_e8"; /* Тип даних: numeric -> decimal */
 
         public ВведенняЗалишків_Object Owner { get; private set; }
         
@@ -25055,11 +24788,11 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a87";
         
-        public const string НомерРядка = "col_a1";
-        public const string Контрагент = "col_e9";
-        public const string Валюта = "col_f1";
-        public const string Сума = "col_f2";
-        public const string ТипКонтрагента = "col_a2";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Контрагент = "col_e9"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Валюта = "col_f1"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Сума = "col_f2"; /* Тип даних: numeric -> decimal */
+        public const string ТипКонтрагента = "col_a2"; /* Тип даних: enum -> Перелічення.ТипиКонтрагентів */
 
         public ВведенняЗалишків_Object Owner { get; private set; }
         
@@ -25215,20 +24948,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c31";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public ВведенняЗалишків_Object Owner { get; private set; }
         
@@ -25431,28 +25164,25 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "НадлишкиТоварів"
-    public static class НадлишкиТоварів_Const
+    public class НадлишкиТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_a88";
         public const string TYPE = "НадлишкиТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.НадлишкиТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Надлишки товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Організація = "col_f6";
-        public const string Підрозділ = "col_f7";
-        public const string Склад = "col_f8";
-        public const string ВидЦіни = "col_f9";
-        public const string Коментар = "col_g1";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Назва = "docname";
-        public const string Автор = "col_a1";
-        public const string КлючовіСловаДляПошуку = "col_a2";
+        public const string Організація = "col_f6"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_f7"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Склад = "col_f8"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ВидЦіни = "col_f9"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string Коментар = "col_g1"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string Автор = "col_a1"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class НадлишкиТоварів_Object : DocumentObject
@@ -25634,7 +25364,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            НадлишкиТоварів_Object? obj = await GetDocumentObject();
+            НадлишкиТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -25727,12 +25457,12 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a89";
         
-        public const string Номенклатура = "col_g2";
-        public const string ХарактеристикаНоменклатури = "col_g3";
-        public const string Кількість = "col_g4";
-        public const string Ціна = "col_g5";
-        public const string Сума = "col_g6";
-        public const string НомерРядка = "col_a1";
+        public const string Номенклатура = "col_g2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_g3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Кількість = "col_g4"; /* Тип даних: numeric -> decimal */
+        public const string Ціна = "col_g5"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_g6"; /* Тип даних: numeric -> decimal */
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
 
         public НадлишкиТоварів_Object Owner { get; private set; }
         
@@ -25881,28 +25611,25 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПересортицяТоварів"
-    public static class ПересортицяТоварів_Const
+    public class ПересортицяТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_a90";
         public const string TYPE = "ПересортицяТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПересортицяТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Пересортиця товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_h2";
-        public const string Підрозділ = "col_h3";
-        public const string Склад = "col_h4";
-        public const string ВидЦіни = "col_h5";
-        public const string Коментар = "col_h6";
-        public const string Автор = "col_a1";
-        public const string КлючовіСловаДляПошуку = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_h2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_h3"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Склад = "col_h4"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ВидЦіни = "col_h5"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string Коментар = "col_h6"; /* Тип даних: string -> string */
+        public const string Автор = "col_a1"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a2"; /* Тип даних: string -> string */
     }
 
     public class ПересортицяТоварів_Object : DocumentObject
@@ -26084,7 +25811,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПересортицяТоварів_Object? obj = await GetDocumentObject();
+            ПересортицяТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -26177,11 +25904,11 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a91";
         
-        public const string НомерРядка = "col_a1";
-        public const string Номенклатура = "col_h7";
-        public const string ХарактеристикаНоменклатури = "col_h8";
-        public const string Кількість = "col_i1";
-        public const string Ціна = "col_h9";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_h7"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_h8"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Кількість = "col_i1"; /* Тип даних: numeric -> decimal */
+        public const string Ціна = "col_h9"; /* Тип даних: numeric -> decimal */
 
         public ПересортицяТоварів_Object Owner { get; private set; }
         
@@ -26326,29 +26053,26 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПерерахунокТоварів"
-    public static class ПерерахунокТоварів_Const
+    public class ПерерахунокТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_a92";
         public const string TYPE = "ПерерахунокТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПерерахунокТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Перерахунок товарів (Інвентаризація)"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Склад = "col_i6";
-        public const string Відповідальний = "col_i7";
-        public const string Коментар = "col_i5";
-        public const string Автор = "col_a1";
-        public const string КлючовіСловаДляПошуку = "col_a2";
-        public const string Організація = "col_a3";
-        public const string Підрозділ = "col_a4";
-        public const string Підстава = "col_a5";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Склад = "col_i6"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Відповідальний = "col_i7"; /* Тип даних: pointer -> Довідники.ФізичніОсоби_Pointer */
+        public const string Коментар = "col_i5"; /* Тип даних: string -> string */
+        public const string Автор = "col_a1"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a2"; /* Тип даних: string -> string */
+        public const string Організація = "col_a3"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_a4"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Підстава = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПерерахунокТоварів_Object : DocumentObject
@@ -26542,7 +26266,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПерерахунокТоварів_Object? obj = await GetDocumentObject();
+            ПерерахунокТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -26636,15 +26360,15 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a93";
         
-        public const string Кількість = "col_i8";
-        public const string КількістьФакт = "col_i9";
-        public const string Коєфіціент = "col_j1";
-        public const string КоєфіціентФакт = "col_j3";
-        public const string Номенклатура = "col_j4";
-        public const string Пакування = "col_j5";
-        public const string ХарактеристикаНоменклатури = "col_j6";
-        public const string НомерРядка = "col_a1";
-        public const string Коментар = "col_a2";
+        public const string Кількість = "col_i8"; /* Тип даних: numeric -> decimal */
+        public const string КількістьФакт = "col_i9"; /* Тип даних: numeric -> decimal */
+        public const string Коєфіціент = "col_j1"; /* Тип даних: numeric -> decimal */
+        public const string КоєфіціентФакт = "col_j3"; /* Тип даних: numeric -> decimal */
+        public const string Номенклатура = "col_j4"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string Пакування = "col_j5"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_j6"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Коментар = "col_a2"; /* Тип даних: string -> string */
 
         public ПерерахунокТоварів_Object Owner { get; private set; }
         
@@ -26809,30 +26533,27 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПсуванняТоварів"
-    public static class ПсуванняТоварів_Const
+    public class ПсуванняТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_a94";
         public const string TYPE = "ПсуванняТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПсуванняТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Псування товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_a6";
-        public const string Підрозділ = "col_a7";
-        public const string Склад = "col_a4";
-        public const string Причина = "col_a8";
-        public const string СумаДокументу = "col_a1";
-        public const string Коментар = "col_a5";
-        public const string Автор = "col_a2";
-        public const string КлючовіСловаДляПошуку = "col_a3";
-        public const string Підстава = "col_b2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_a6"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_a7"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Склад = "col_a4"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Причина = "col_a8"; /* Тип даних: string -> string */
+        public const string СумаДокументу = "col_a1"; /* Тип даних: numeric -> decimal */
+        public const string Коментар = "col_a5"; /* Тип даних: string -> string */
+        public const string Автор = "col_a2"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a3"; /* Тип даних: string -> string */
+        public const string Підстава = "col_b2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПсуванняТоварів_Object : DocumentObject
@@ -27044,7 +26765,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПсуванняТоварів_Object? obj = await GetDocumentObject();
+            ПсуванняТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -27153,16 +26874,16 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a95";
         
-        public const string НомерРядка = "col_a3";
-        public const string Номенклатура = "col_b2";
-        public const string ХарактеристикаНоменклатури = "col_b3";
-        public const string Серія = "col_a1";
-        public const string Пакування = "col_a4";
-        public const string Коєфіціент = "col_a5";
-        public const string Кількість = "col_b4";
-        public const string Ціна = "col_b5";
-        public const string Сума = "col_a2";
-        public const string Партія = "col_a6";
+        public const string НомерРядка = "col_a3"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_b2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_b3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a1"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_a4"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_b4"; /* Тип даних: numeric -> decimal */
+        public const string Ціна = "col_b5"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a2"; /* Тип даних: numeric -> decimal */
+        public const string Партія = "col_a6"; /* Тип даних: pointer -> Довідники.ПартіяТоварівКомпозит_Pointer */
 
         public ПсуванняТоварів_Object Owner { get; private set; }
         
@@ -27339,33 +27060,30 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ВнутрішнєСпоживанняТоварів"
-    public static class ВнутрішнєСпоживанняТоварів_Const
+    public class ВнутрішнєСпоживанняТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_b07";
         public const string TYPE = "ВнутрішнєСпоживанняТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.ВнутрішнєСпоживанняТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Внутрішнє споживання товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_a1";
-        public const string Склад = "col_b1";
-        public const string Валюта = "col_a2";
-        public const string Підрозділ = "col_a9";
-        public const string СумаДокументу = "col_a8";
-        public const string Підстава = "col_b7";
-        public const string Автор = "col_b9";
-        public const string ГосподарськаОперація = "col_b4";
-        public const string Коментар = "col_b2";
-        public const string КлючовіСловаДляПошуку = "col_a3";
-        public const string ДокументБухгалтерськаОперація = "col_a4";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a5";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_a1"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Склад = "col_b1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Валюта = "col_a2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Підрозділ = "col_a9"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string СумаДокументу = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Підстава = "col_b7"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Автор = "col_b9"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string ГосподарськаОперація = "col_b4"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string Коментар = "col_b2"; /* Тип даних: string -> string */
+        public const string КлючовіСловаДляПошуку = "col_a3"; /* Тип даних: string -> string */
+        public const string ДокументБухгалтерськаОперація = "col_a4"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a5"; /* Тип даних: boolean -> bool */
     }
 
     public class ВнутрішнєСпоживанняТоварів_Object : DocumentObject
@@ -27598,7 +27316,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ВнутрішнєСпоживанняТоварів_Object? obj = await GetDocumentObject();
+            ВнутрішнєСпоживанняТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -27707,16 +27425,16 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b08";
         
-        public const string НомерРядка = "col_a1";
-        public const string Номенклатура = "col_d2";
-        public const string ХарактеристикаНоменклатури = "col_d3";
-        public const string Серія = "col_a2";
-        public const string Пакування = "col_d4";
-        public const string Коєфіціент = "col_d5";
-        public const string Кількість = "col_d6";
-        public const string Ціна = "col_d8";
-        public const string Сума = "col_d9";
-        public const string Партія = "col_a3";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_d2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_d3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a2"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_d4"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_d5"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_d6"; /* Тип даних: numeric -> decimal */
+        public const string Ціна = "col_d8"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_d9"; /* Тип даних: numeric -> decimal */
+        public const string Партія = "col_a3"; /* Тип даних: pointer -> Довідники.ПартіяТоварівКомпозит_Pointer */
 
         public ВнутрішнєСпоживанняТоварів_Object Owner { get; private set; }
         
@@ -27904,20 +27622,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c37";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public ВнутрішнєСпоживанняТоварів_Object Owner { get; private set; }
         
@@ -28120,41 +27838,38 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "РахунокФактура"
-    public static class РахунокФактура_Const
+    public class РахунокФактура_Const : DocumentConst
     {
         public const string TABLE = "tab_b10";
         public const string TYPE = "РахунокФактура"; /* Назва вказівника */
         public const string POINTER = "Документи.РахунокФактура"; /* Повна назва вказівника */
         public const string FULLNAME = "Рахунок фактура"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Контрагент = "col_b4";
-        public const string Організація = "col_b5";
-        public const string Валюта = "col_b6";
-        public const string СумаДокументу = "col_b7";
-        public const string Склад = "col_b8";
-        public const string Статус = "col_a1";
-        public const string ФормаОплати = "col_a3";
-        public const string БанківськийРахунок = "col_a4";
-        public const string БанківськийРахунокКонтрагента = "col_a5";
-        public const string Каса = "col_a6";
-        public const string ГосподарськаОперація = "col_b9";
-        public const string Договір = "col_c2";
-        public const string Підрозділ = "col_c3";
-        public const string Автор = "col_c4";
-        public const string Коментар = "col_c1";
-        public const string Менеджер = "col_a2";
-        public const string КлючовіСловаДляПошуку = "col_a7";
-        public const string Підстава = "col_a8";
-        public const string ДокументБухгалтерськаОперація = "col_a9";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_b1";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Контрагент = "col_b4"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Організація = "col_b5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Валюта = "col_b6"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СумаДокументу = "col_b7"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_b8"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Статус = "col_a1"; /* Тип даних: enum -> Перелічення.СтатусиЗамовленьКлієнтів */
+        public const string ФормаОплати = "col_a3"; /* Тип даних: enum -> Перелічення.ФормаОплати */
+        public const string БанківськийРахунок = "col_a4"; /* Тип даних: pointer -> Довідники.БанківськіРахункиОрганізацій_Pointer */
+        public const string БанківськийРахунокКонтрагента = "col_a5"; /* Тип даних: pointer -> Довідники.БанківськіРахункиКонтрагентів_Pointer */
+        public const string Каса = "col_a6"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string ГосподарськаОперація = "col_b9"; /* Тип даних: enum -> Перелічення.ГосподарськіОперації */
+        public const string Договір = "col_c2"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Підрозділ = "col_c3"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Автор = "col_c4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Коментар = "col_c1"; /* Тип даних: string -> string */
+        public const string Менеджер = "col_a2"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a7"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a8"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string ДокументБухгалтерськаОперація = "col_a9"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_b1"; /* Тип даних: boolean -> bool */
     }
 
     public class РахунокФактура_Object : DocumentObject
@@ -28415,7 +28130,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            РахунокФактура_Object? obj = await GetDocumentObject();
+            РахунокФактура_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -28528,17 +28243,17 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b11";
         
-        public const string НомерРядка = "col_a2";
-        public const string Номенклатура = "col_b9";
-        public const string ХарактеристикаНоменклатури = "col_c1";
-        public const string Пакування = "col_c2";
-        public const string Коєфіціент = "col_c3";
-        public const string Кількість = "col_c4";
-        public const string ВидЦіни = "col_c5";
-        public const string Ціна = "col_c6";
-        public const string Сума = "col_c7";
-        public const string Скидка = "col_c8";
-        public const string Склад = "col_a1";
+        public const string НомерРядка = "col_a2"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_b9"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_c1"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_c2"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_c3"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_c4"; /* Тип даних: numeric -> decimal */
+        public const string ВидЦіни = "col_c5"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string Ціна = "col_c6"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_c7"; /* Тип даних: numeric -> decimal */
+        public const string Скидка = "col_c8"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_a1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
 
         public РахунокФактура_Object Owner { get; private set; }
         
@@ -28730,20 +28445,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c27";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public РахунокФактура_Object Owner { get; private set; }
         
@@ -28946,29 +28661,26 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "РозміщенняТоварівНаСкладі"
-    public static class РозміщенняТоварівНаСкладі_Const
+    public class РозміщенняТоварівНаСкладі_Const : DocumentConst
     {
         public const string TABLE = "tab_a64";
         public const string TYPE = "РозміщенняТоварівНаСкладі"; /* Назва вказівника */
         public const string POINTER = "Документи.РозміщенняТоварівНаСкладі"; /* Повна назва вказівника */
         public const string FULLNAME = "Розміщення товарів на складі"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string ДатаДок = "docdate";
-        public const string НомерДок = "docnomer";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string Склад = "col_a3";
-        public const string Автор = "col_a4";
-        public const string Організація = "col_a5";
-        public const string Підрозділ = "col_a6";
-        public const string ДокументПоступлення = "col_a7";
-        public const string КлючовіСловаДляПошуку = "col_a8";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Склад = "col_a3"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Автор = "col_a4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Організація = "col_a5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_a6"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string ДокументПоступлення = "col_a7"; /* Тип даних: pointer -> Документи.ПоступленняТоварівТаПослуг_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a8"; /* Тип даних: string -> string */
     }
 
     public class РозміщенняТоварівНаСкладі_Object : DocumentObject
@@ -29172,7 +28884,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            РозміщенняТоварівНаСкладі_Object? obj = await GetDocumentObject();
+            РозміщенняТоварівНаСкладі_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -29276,14 +28988,14 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_a68";
         
-        public const string НомерРядка = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Серія = "col_a4";
-        public const string Пакування = "col_a5";
-        public const string Коєфіціент = "col_a6";
-        public const string Кількість = "col_a7";
-        public const string Комірка = "col_a8";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a4"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_a5"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Комірка = "col_a8"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Pointer */
 
         public РозміщенняТоварівНаСкладі_Object Owner { get; private set; }
         
@@ -29452,28 +29164,25 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПереміщенняТоварівНаСкладі"
-    public static class ПереміщенняТоварівНаСкладі_Const
+    public class ПереміщенняТоварівНаСкладі_Const : DocumentConst
     {
         public const string TABLE = "tab_b09";
         public const string TYPE = "ПереміщенняТоварівНаСкладі"; /* Назва вказівника */
         public const string POINTER = "Документи.ПереміщенняТоварівНаСкладі"; /* Повна назва вказівника */
         public const string FULLNAME = "Переміщення товарів на складі"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string ДатаДок = "docdate";
-        public const string НомерДок = "docnomer";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string Склад = "col_a3";
-        public const string Автор = "col_a4";
-        public const string Організація = "col_a5";
-        public const string Підрозділ = "col_a6";
-        public const string КлючовіСловаДляПошуку = "col_a7";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Склад = "col_a3"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Автор = "col_a4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Організація = "col_a5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_a6"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a7"; /* Тип даних: string -> string */
     }
 
     public class ПереміщенняТоварівНаСкладі_Object : DocumentObject
@@ -29673,7 +29382,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПереміщенняТоварівНаСкладі_Object? obj = await GetDocumentObject();
+            ПереміщенняТоварівНаСкладі_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -29776,15 +29485,15 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b26";
         
-        public const string НомерРядка = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Серія = "col_a4";
-        public const string Пакування = "col_a5";
-        public const string Коєфіціент = "col_a6";
-        public const string Кількість = "col_a7";
-        public const string КоміркаВідправник = "col_a8";
-        public const string КоміркаОтримувач = "col_a9";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a4"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_a5"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string КоміркаВідправник = "col_a8"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Pointer */
+        public const string КоміркаОтримувач = "col_a9"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Pointer */
 
         public ПереміщенняТоварівНаСкладі_Object Owner { get; private set; }
         
@@ -29961,29 +29670,26 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ЗбіркаТоварівНаСкладі"
-    public static class ЗбіркаТоварівНаСкладі_Const
+    public class ЗбіркаТоварівНаСкладі_Const : DocumentConst
     {
         public const string TABLE = "tab_b27";
         public const string TYPE = "ЗбіркаТоварівНаСкладі"; /* Назва вказівника */
         public const string POINTER = "Документи.ЗбіркаТоварівНаСкладі"; /* Повна назва вказівника */
         public const string FULLNAME = "Збірка товарів на складі"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string ДатаДок = "docdate";
-        public const string НомерДок = "docnomer";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string Склад = "col_a3";
-        public const string Автор = "col_a4";
-        public const string Організація = "col_a5";
-        public const string Підрозділ = "col_a6";
-        public const string ДокументРеалізації = "col_a7";
-        public const string КлючовіСловаДляПошуку = "col_a8";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Склад = "col_a3"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Автор = "col_a4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Організація = "col_a5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_a6"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string ДокументРеалізації = "col_a7"; /* Тип даних: pointer -> Документи.РеалізаціяТоварівТаПослуг_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a8"; /* Тип даних: string -> string */
     }
 
     public class ЗбіркаТоварівНаСкладі_Object : DocumentObject
@@ -30187,7 +29893,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЗбіркаТоварівНаСкладі_Object? obj = await GetDocumentObject();
+            ЗбіркаТоварівНаСкладі_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -30291,14 +29997,14 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b28";
         
-        public const string НомерРядка = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Серія = "col_a4";
-        public const string Пакування = "col_a5";
-        public const string Коєфіціент = "col_a6";
-        public const string Кількість = "col_a7";
-        public const string Комірка = "col_a8";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a4"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_a5"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Комірка = "col_a8"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Pointer */
 
         public ЗбіркаТоварівНаСкладі_Object Owner { get; private set; }
         
@@ -30467,28 +30173,25 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "РозміщенняНоменклатуриПоКоміркам"
-    public static class РозміщенняНоменклатуриПоКоміркам_Const
+    public class РозміщенняНоменклатуриПоКоміркам_Const : DocumentConst
     {
         public const string TABLE = "tab_b29";
         public const string TYPE = "РозміщенняНоменклатуриПоКоміркам"; /* Назва вказівника */
         public const string POINTER = "Документи.РозміщенняНоменклатуриПоКоміркам"; /* Повна назва вказівника */
         public const string FULLNAME = "Розміщення номенклатури по коміркам"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_a2";
-        public const string Склад = "col_a1";
-        public const string Коментар = "col_g9";
-        public const string Автор = "col_a4";
-        public const string Підрозділ = "col_a3";
-        public const string Підстава = "col_a5";
-        public const string КлючовіСловаДляПошуку = "col_a6";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_a2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Склад = "col_a1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Коментар = "col_g9"; /* Тип даних: string -> string */
+        public const string Автор = "col_a4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Підрозділ = "col_a3"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Підстава = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КлючовіСловаДляПошуку = "col_a6"; /* Тип даних: string -> string */
     }
 
     public class РозміщенняНоменклатуриПоКоміркам_Object : DocumentObject
@@ -30678,7 +30381,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            РозміщенняНоменклатуриПоКоміркам_Object? obj = await GetDocumentObject();
+            РозміщенняНоменклатуриПоКоміркам_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -30771,10 +30474,10 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b32";
         
-        public const string НомерРядка = "col_a1";
-        public const string Номенклатура = "col_h1";
-        public const string Комірка = "col_a2";
-        public const string Пакування = "col_h3";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_h1"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string Комірка = "col_a2"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Pointer */
+        public const string Пакування = "col_h3"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
 
         public РозміщенняНоменклатуриПоКоміркам_Object Owner { get; private set; }
         
@@ -30919,29 +30622,26 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "КорегуванняБоргу"
-    public static class КорегуванняБоргу_Const
+    public class КорегуванняБоргу_Const : DocumentConst
     {
         public const string TABLE = "tab_a65";
         public const string TYPE = "КорегуванняБоргу"; /* Назва вказівника */
         public const string POINTER = "Документи.КорегуванняБоргу"; /* Повна назва вказівника */
         public const string FULLNAME = "Коригування боргу контрагентів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Організація = "col_c8";
-        public const string Підрозділ = "col_d5";
-        public const string Коментар = "col_d1";
-        public const string Автор = "col_a3";
-        public const string КлючовіСловаДляПошуку = "col_a2";
-        public const string Підстава = "col_a1";
-        public const string ДокументБухгалтерськаОперація = "col_a4";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a5";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Організація = "col_c8"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_d5"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Коментар = "col_d1"; /* Тип даних: string -> string */
+        public const string Автор = "col_a3"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a2"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a1"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string ДокументБухгалтерськаОперація = "col_a4"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a5"; /* Тип даних: boolean -> bool */
     }
 
     public class КорегуванняБоргу_Object : DocumentObject
@@ -31156,7 +30856,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            КорегуванняБоргу_Object? obj = await GetDocumentObject();
+            КорегуванняБоргу_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -31259,11 +30959,11 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b12";
         
-        public const string НомерРядка = "col_a1";
-        public const string Контрагент = "col_e9";
-        public const string Валюта = "col_f1";
-        public const string Сума = "col_f2";
-        public const string ТипКонтрагента = "col_a2";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Контрагент = "col_e9"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Валюта = "col_f1"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Сума = "col_f2"; /* Тип даних: numeric -> decimal */
+        public const string ТипКонтрагента = "col_a2"; /* Тип даних: enum -> Перелічення.ТипиКонтрагентів */
 
         public КорегуванняБоргу_Object Owner { get; private set; }
         
@@ -31419,20 +31119,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c34";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public КорегуванняБоргу_Object Owner { get; private set; }
         
@@ -31635,35 +31335,32 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ЗакриттяЗамовленняКлієнта"
-    public static class ЗакриттяЗамовленняКлієнта_Const
+    public class ЗакриттяЗамовленняКлієнта_Const : DocumentConst
     {
         public const string TABLE = "tab_a96";
         public const string TYPE = "ЗакриттяЗамовленняКлієнта"; /* Назва вказівника */
         public const string POINTER = "Документи.ЗакриттяЗамовленняКлієнта"; /* Повна назва вказівника */
         public const string FULLNAME = "Закриття замовлення клієнта"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Контрагент = "col_b4";
-        public const string Організація = "col_b5";
-        public const string Валюта = "col_b6";
-        public const string ПричинаЗакриттяЗамовлення = "col_a2";
-        public const string Склад = "col_b8";
-        public const string ЗамовленняКлієнта = "col_a1";
-        public const string Каса = "col_a6";
-        public const string Договір = "col_c2";
-        public const string Автор = "col_c4";
-        public const string Коментар = "col_c1";
-        public const string Менеджер = "col_b2";
-        public const string КлючовіСловаДляПошуку = "col_b3";
-        public const string СумаДокументу = "col_a3";
-        public const string Підстава = "col_a4";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Контрагент = "col_b4"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Організація = "col_b5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Валюта = "col_b6"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string ПричинаЗакриттяЗамовлення = "col_a2"; /* Тип даних: enum -> Перелічення.ПричиниЗакриттяЗамовленняКлієнта */
+        public const string Склад = "col_b8"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ЗамовленняКлієнта = "col_a1"; /* Тип даних: pointer -> Документи.ЗамовленняКлієнта_Pointer */
+        public const string Каса = "col_a6"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Договір = "col_c2"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Автор = "col_c4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Коментар = "col_c1"; /* Тип даних: string -> string */
+        public const string Менеджер = "col_b2"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_b3"; /* Тип даних: string -> string */
+        public const string СумаДокументу = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Підстава = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ЗакриттяЗамовленняКлієнта_Object : DocumentObject
@@ -31893,7 +31590,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЗакриттяЗамовленняКлієнта_Object? obj = await GetDocumentObject();
+            ЗакриттяЗамовленняКлієнта_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -32005,15 +31702,15 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b39";
         
-        public const string НомерРядка = "col_a2";
-        public const string Номенклатура = "col_b9";
-        public const string ХарактеристикаНоменклатури = "col_c1";
-        public const string Пакування = "col_c2";
-        public const string Коєфіціент = "col_c3";
-        public const string Кількість = "col_c4";
-        public const string Склад = "col_a1";
-        public const string Ціна = "col_a3";
-        public const string Сума = "col_a4";
+        public const string НомерРядка = "col_a2"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_b9"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_c1"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_c2"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_c3"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_c4"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_a1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Ціна = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a4"; /* Тип даних: numeric -> decimal */
 
         public ЗакриттяЗамовленняКлієнта_Object Owner { get; private set; }
         
@@ -32182,35 +31879,32 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ЗакриттяРахункуФактури"
-    public static class ЗакриттяРахункуФактури_Const
+    public class ЗакриттяРахункуФактури_Const : DocumentConst
     {
         public const string TABLE = "tab_b41";
         public const string TYPE = "ЗакриттяРахункуФактури"; /* Назва вказівника */
         public const string POINTER = "Документи.ЗакриттяРахункуФактури"; /* Повна назва вказівника */
         public const string FULLNAME = "Закриття рахунку фактури"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Контрагент = "col_b4";
-        public const string Організація = "col_b5";
-        public const string Валюта = "col_b6";
-        public const string ПричинаЗакриттяРахунку = "col_a2";
-        public const string Склад = "col_b8";
-        public const string РахунокФактура = "col_a1";
-        public const string Каса = "col_a6";
-        public const string Договір = "col_c2";
-        public const string Автор = "col_c4";
-        public const string Коментар = "col_c1";
-        public const string Менеджер = "col_b2";
-        public const string КлючовіСловаДляПошуку = "col_b3";
-        public const string СумаДокументу = "col_a3";
-        public const string Підстава = "col_a4";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Контрагент = "col_b4"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Організація = "col_b5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Валюта = "col_b6"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string ПричинаЗакриттяРахунку = "col_a2"; /* Тип даних: enum -> Перелічення.ПричиниЗакриттяРахункуФактури */
+        public const string Склад = "col_b8"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string РахунокФактура = "col_a1"; /* Тип даних: pointer -> Документи.РахунокФактура_Pointer */
+        public const string Каса = "col_a6"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Договір = "col_c2"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Автор = "col_c4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Коментар = "col_c1"; /* Тип даних: string -> string */
+        public const string Менеджер = "col_b2"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_b3"; /* Тип даних: string -> string */
+        public const string СумаДокументу = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Підстава = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ЗакриттяРахункуФактури_Object : DocumentObject
@@ -32438,7 +32132,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЗакриттяРахункуФактури_Object? obj = await GetDocumentObject();
+            ЗакриттяРахункуФактури_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -32548,15 +32242,15 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b42";
         
-        public const string НомерРядка = "col_a2";
-        public const string Номенклатура = "col_b9";
-        public const string ХарактеристикаНоменклатури = "col_c1";
-        public const string Пакування = "col_c2";
-        public const string Коєфіціент = "col_c3";
-        public const string Кількість = "col_c4";
-        public const string Склад = "col_a1";
-        public const string Ціна = "col_a3";
-        public const string Сума = "col_a4";
+        public const string НомерРядка = "col_a2"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_b9"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_c1"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_c2"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_c3"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_c4"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_a1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Ціна = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a4"; /* Тип даних: numeric -> decimal */
 
         public ЗакриттяРахункуФактури_Object Owner { get; private set; }
         
@@ -32725,35 +32419,32 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ЗакриттяЗамовленняПостачальнику"
-    public static class ЗакриттяЗамовленняПостачальнику_Const
+    public class ЗакриттяЗамовленняПостачальнику_Const : DocumentConst
     {
         public const string TABLE = "tab_b44";
         public const string TYPE = "ЗакриттяЗамовленняПостачальнику"; /* Назва вказівника */
         public const string POINTER = "Документи.ЗакриттяЗамовленняПостачальнику"; /* Повна назва вказівника */
         public const string FULLNAME = "Закриття замовлення постачальнику"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Контрагент = "col_b4";
-        public const string Організація = "col_b5";
-        public const string Валюта = "col_b6";
-        public const string ПричинаЗакриттяЗамовлення = "col_a2";
-        public const string Склад = "col_b8";
-        public const string ЗамовленняПостачальнику = "col_a1";
-        public const string Каса = "col_a6";
-        public const string Договір = "col_c2";
-        public const string Автор = "col_c4";
-        public const string Коментар = "col_c1";
-        public const string Менеджер = "col_b2";
-        public const string КлючовіСловаДляПошуку = "col_b3";
-        public const string СумаДокументу = "col_a3";
-        public const string Підстава = "col_a4";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Контрагент = "col_b4"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Організація = "col_b5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Валюта = "col_b6"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string ПричинаЗакриттяЗамовлення = "col_a2"; /* Тип даних: enum -> Перелічення.ПричиниЗакриттяЗамовленняПостачальнику */
+        public const string Склад = "col_b8"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ЗамовленняПостачальнику = "col_a1"; /* Тип даних: pointer -> Документи.ЗамовленняПостачальнику_Pointer */
+        public const string Каса = "col_a6"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Договір = "col_c2"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Автор = "col_c4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Коментар = "col_c1"; /* Тип даних: string -> string */
+        public const string Менеджер = "col_b2"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_b3"; /* Тип даних: string -> string */
+        public const string СумаДокументу = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Підстава = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ЗакриттяЗамовленняПостачальнику_Object : DocumentObject
@@ -32981,7 +32672,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЗакриттяЗамовленняПостачальнику_Object? obj = await GetDocumentObject();
+            ЗакриттяЗамовленняПостачальнику_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -33091,15 +32782,15 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b47";
         
-        public const string НомерРядка = "col_a2";
-        public const string Номенклатура = "col_b9";
-        public const string ХарактеристикаНоменклатури = "col_c1";
-        public const string Пакування = "col_c2";
-        public const string Коєфіціент = "col_c3";
-        public const string Кількість = "col_c4";
-        public const string Склад = "col_a1";
-        public const string Ціна = "col_a3";
-        public const string Сума = "col_a4";
+        public const string НомерРядка = "col_a2"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_b9"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_c1"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_c2"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_c3"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_c4"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_a1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Ціна = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a4"; /* Тип даних: numeric -> decimal */
 
         public ЗакриттяЗамовленняПостачальнику_Object Owner { get; private set; }
         
@@ -33268,32 +32959,29 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ЧекККМ"
-    public static class ЧекККМ_Const
+    public class ЧекККМ_Const : DocumentConst
     {
         public const string TABLE = "tab_b51";
         public const string TYPE = "ЧекККМ"; /* Назва вказівника */
         public const string POINTER = "Документи.ЧекККМ"; /* Повна назва вказівника */
         public const string FULLNAME = "Чек ККМ"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string Організація = "col_a3";
-        public const string Валюта = "col_a4";
-        public const string СумаДокументу = "col_a5";
-        public const string Склад = "col_a7";
-        public const string КасаККМ = "col_a8";
-        public const string Автор = "col_a9";
-        public const string КлючовіСловаДляПошуку = "col_b1";
-        public const string Знижка = "col_a6";
-        public const string СумаБезЗнижки = "col_b2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Організація = "col_a3"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Валюта = "col_a4"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СумаДокументу = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string Склад = "col_a7"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string КасаККМ = "col_a8"; /* Тип даних: pointer -> Довідники.КасиККМ_Pointer */
+        public const string Автор = "col_a9"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_b1"; /* Тип даних: string -> string */
+        public const string Знижка = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string СумаБезЗнижки = "col_b2"; /* Тип даних: numeric -> decimal */
     }
 
     public class ЧекККМ_Object : DocumentObject
@@ -33513,7 +33201,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЧекККМ_Object? obj = await GetDocumentObject();
+            ЧекККМ_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -33624,18 +33312,18 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_b50";
         
-        public const string НомерРядка = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Серія = "col_a4";
-        public const string Пакування = "col_a5";
-        public const string Коєфіціент = "col_a6";
-        public const string Кількість = "col_a7";
-        public const string Ціна = "col_a8";
-        public const string Сума = "col_a9";
-        public const string Знижка = "col_b1";
-        public const string ВидЦіни = "col_b2";
-        public const string СумаБезЗнижки = "col_b3";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a4"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Пакування = "col_a5"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Коєфіціент = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Ціна = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a9"; /* Тип даних: numeric -> decimal */
+        public const string Знижка = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string ВидЦіни = "col_b2"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string СумаБезЗнижки = "col_b3"; /* Тип даних: numeric -> decimal */
 
         public ЧекККМ_Object Owner { get; private set; }
         
@@ -33820,25 +33508,22 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "БухгалтерськаОперація"
-    public static class БухгалтерськаОперація_Const
+    public class БухгалтерськаОперація_Const : DocumentConst
     {
         public const string TABLE = "acc_operations";
         public const string TYPE = "БухгалтерськаОперація"; /* Назва вказівника */
         public const string POINTER = "Документи.БухгалтерськаОперація"; /* Повна назва вказівника */
         public const string FULLNAME = "Бухгалтерська операція"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "comment";
-        public const string Підстава = "base";
-        public const string Автор = "author";
-        public const string Організація = "col_a1";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "comment"; /* Тип даних: string -> string */
+        public const string Підстава = "base"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Автор = "author"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Організація = "col_a1"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
     }
 
     public class БухгалтерськаОперація_Object : DocumentObject
@@ -34024,7 +33709,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            БухгалтерськаОперація_Object? obj = await GetDocumentObject();
+            БухгалтерськаОперація_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -34124,27 +33809,27 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "acc_operations_tp_operation";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a3";
-        public const string Аналітика1 = "col_a4";
-        public const string Аналітика2 = "col_a5";
-        public const string Аналітика3 = "col_a6";
-        public const string Сума = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string Валюта = "col_a9";
-        public const string СумаВВалюті = "col_b1";
-        public const string СумаПО = "col_b2";
-        public const string Коментар = "col_b8";
-        public const string КореспондуючийРахунок = "col_b9";
-        public const string КорАналітика1 = "col_c1";
-        public const string КорАналітика2 = "col_c2";
-        public const string КорАналітика3 = "col_c3";
-        public const string Податок = "col_c4";
-        public const string СумаПодатку = "col_c5";
-        public const string Журнал = "col_c6";
-        public const string ТипБухОперації = "col_c7";
-        public const string КурсВалюти = "col_c8";
-        public const string ВидПроводки = "col_d2";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a3"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a6"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Сума = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Валюта = "col_a9"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СумаВВалюті = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string СумаПО = "col_b2"; /* Тип даних: numeric -> decimal */
+        public const string Коментар = "col_b8"; /* Тип даних: string -> string */
+        public const string КореспондуючийРахунок = "col_b9"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_c1"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_c2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_c3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податок = "col_c4"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string СумаПодатку = "col_c5"; /* Тип даних: numeric -> decimal */
+        public const string Журнал = "col_c6"; /* Тип даних: pointer -> Довідники.ВидиЖурналів_Pointer */
+        public const string ТипБухОперації = "col_c7"; /* Тип даних: pointer -> Довідники.ТипиБухОперацій_Pointer */
+        public const string КурсВалюти = "col_c8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_d2"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
 
         public БухгалтерськаОперація_Object Owner { get; private set; }
         
@@ -34385,33 +34070,30 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "АвансовийЗвіт"
-    public static class АвансовийЗвіт_Const
+    public class АвансовийЗвіт_Const : DocumentConst
     {
         public const string TABLE = "tab_b72";
         public const string TYPE = "АвансовийЗвіт"; /* Назва вказівника */
         public const string POINTER = "Документи.АвансовийЗвіт"; /* Повна назва вказівника */
         public const string FULLNAME = "Авансовий звіт"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string Організація = "col_a3";
-        public const string ДокументБухгалтерськаОперація = "col_a4";
-        public const string Валюта = "col_a5";
-        public const string ФізичнаОсоба = "col_a6";
-        public const string СумаДокументу = "col_a7";
-        public const string Автор = "col_a8";
-        public const string ПризначенняАвансу = "col_a9";
-        public const string ВидЦіни = "col_b1";
-        public const string Підрозділ = "col_b2";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_b3";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Організація = "col_a3"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string ДокументБухгалтерськаОперація = "col_a4"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string Валюта = "col_a5"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string ФізичнаОсоба = "col_a6"; /* Тип даних: pointer -> Довідники.ФізичніОсоби_Pointer */
+        public const string СумаДокументу = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Автор = "col_a8"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string ПризначенняАвансу = "col_a9"; /* Тип даних: string -> string */
+        public const string ВидЦіни = "col_b1"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string Підрозділ = "col_b2"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_b3"; /* Тип даних: boolean -> bool */
     }
 
     public class АвансовийЗвіт_Object : DocumentObject
@@ -34638,7 +34320,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            АвансовийЗвіт_Object? obj = await GetDocumentObject();
+            АвансовийЗвіт_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -34743,20 +34425,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c35";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Аналітика1 = "col_a3";
-        public const string Аналітика2 = "col_a4";
-        public const string Аналітика3 = "col_a5";
-        public const string Податки = "col_a6";
-        public const string Дебет = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string ВидПроводки = "col_a9";
-        public const string Кредит = "col_b1";
-        public const string КореспондуючийРахунок = "col_b2";
-        public const string КорАналітика1 = "col_b3";
-        public const string КорАналітика2 = "col_b4";
-        public const string КорАналітика3 = "col_b5";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "col_a3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a6"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Дебет = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВидПроводки = "col_a9"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string Кредит = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string КореспондуючийРахунок = "col_b2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b4"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
 
         public АвансовийЗвіт_Object Owner { get; private set; }
         
@@ -34970,9 +34652,9 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c36";
         
-        public const string НомерРядка = "col_a1";
-        public const string ДокументАвансу = "col_a2";
-        public const string Сума = "col_a3";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string ДокументАвансу = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Сума = "col_a3"; /* Тип даних: numeric -> decimal */
 
         public АвансовийЗвіт_Object Owner { get; private set; }
         
@@ -35097,27 +34779,24 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "Амортизація"
-    public static class Амортизація_Const
+    public class Амортизація_Const : DocumentConst
     {
         public const string TABLE = "tab_b73";
         public const string TYPE = "Амортизація"; /* Назва вказівника */
         public const string POINTER = "Документи.Амортизація"; /* Повна назва вказівника */
         public const string FULLNAME = "Амортизація"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string Організація = "col_a3";
-        public const string Автор = "col_a4";
-        public const string ДокументБухгалтерськаОперація = "col_a5";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a6";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Організація = "col_a3"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Автор = "col_a4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string ДокументБухгалтерськаОперація = "col_a5"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a6"; /* Тип даних: boolean -> bool */
     }
 
     public class Амортизація_Object : DocumentObject
@@ -35292,7 +34971,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            Амортизація_Object? obj = await GetDocumentObject();
+            Амортизація_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -35380,27 +35059,24 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ВизначенняФінансовогоРезультату"
-    public static class ВизначенняФінансовогоРезультату_Const
+    public class ВизначенняФінансовогоРезультату_Const : DocumentConst
     {
         public const string TABLE = "tab_b74";
         public const string TYPE = "ВизначенняФінансовогоРезультату"; /* Назва вказівника */
         public const string POINTER = "Документи.ВизначенняФінансовогоРезультату"; /* Повна назва вказівника */
         public const string FULLNAME = "Визначення фінансового результату"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string Організація = "col_a3";
-        public const string Автор = "col_a4";
-        public const string ДокументБухгалтерськаОперація = "col_a5";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a6";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Організація = "col_a3"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Автор = "col_a4"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string ДокументБухгалтерськаОперація = "col_a5"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a6"; /* Тип даних: boolean -> bool */
     }
 
     public class ВизначенняФінансовогоРезультату_Object : DocumentObject
@@ -35573,7 +35249,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ВизначенняФінансовогоРезультату_Object? obj = await GetDocumentObject();
+            ВизначенняФінансовогоРезультату_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -35664,23 +35340,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ВиплатаЗаробітноїПлати"
-    public static class ВиплатаЗаробітноїПлати_Const
+    public class ВиплатаЗаробітноїПлати_Const : DocumentConst
     {
         public const string TABLE = "tab_b75";
         public const string TYPE = "ВиплатаЗаробітноїПлати"; /* Назва вказівника */
         public const string POINTER = "Документи.ВиплатаЗаробітноїПлати"; /* Повна назва вказівника */
         public const string FULLNAME = "Виплата заробітної плати"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ВиплатаЗаробітноїПлати_Object : DocumentObject
@@ -35837,7 +35510,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ВиплатаЗаробітноїПлати_Object? obj = await GetDocumentObject();
+            ВиплатаЗаробітноїПлати_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -35924,31 +35597,28 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ВиготовленняПродукції"
-    public static class ВиготовленняПродукції_Const
+    public class ВиготовленняПродукції_Const : DocumentConst
     {
         public const string TABLE = "tab_b76";
         public const string TYPE = "ВиготовленняПродукції"; /* Назва вказівника */
         public const string POINTER = "Документи.ВиготовленняПродукції"; /* Повна назва вказівника */
         public const string FULLNAME = "Виготовлення продукції"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
-        public const string Організація = "col_a3";
-        public const string Підрозділ = "col_a4";
-        public const string Автор = "col_a5";
-        public const string КлючовіСловаДляПошуку = "col_a6";
-        public const string ДокументБухгалтерськаОперація = "col_a7";
-        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a8";
-        public const string Валюта = "col_a9";
-        public const string СкладКомплектуючих = "col_b3";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Організація = "col_a3"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Підрозділ = "col_a4"; /* Тип даних: pointer -> Довідники.СтруктураПідприємства_Pointer */
+        public const string Автор = "col_a5"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string КлючовіСловаДляПошуку = "col_a6"; /* Тип даних: string -> string */
+        public const string ДокументБухгалтерськаОперація = "col_a7"; /* Тип даних: pointer -> Документи.БухгалтерськаОперація_Pointer */
+        public const string ВідобразитиВБухгалтерськомуОбліку = "col_a8"; /* Тип даних: boolean -> bool */
+        public const string Валюта = "col_a9"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СкладКомплектуючих = "col_b3"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
     }
 
     public class ВиготовленняПродукції_Object : DocumentObject
@@ -36184,7 +35854,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ВиготовленняПродукції_Object? obj = await GetDocumentObject();
+            ВиготовленняПродукції_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -36295,17 +35965,17 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c38";
         
-        public const string НомерРядка = "col_a1";
-        public const string Артикул = "col_a2";
-        public const string Номенклатура = "col_a3";
-        public const string ХарактеристикаНоменклатури = "col_a4";
-        public const string Замовлення = "col_a5";
-        public const string Склад = "col_a6";
-        public const string ОдиницяВиміру = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string Коментар = "col_a9";
-        public const string Серія = "col_b1";
-        public const string Коєфіціент = "col_b2";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Артикул = "col_a2"; /* Тип даних: string -> string */
+        public const string Номенклатура = "col_a3"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a4"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Замовлення = "col_a5"; /* Тип даних: pointer -> Документи.ЗамовленняКлієнта_Pointer */
+        public const string Склад = "col_a6"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ОдиницяВиміру = "col_a7"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Коментар = "col_a9"; /* Тип даних: string -> string */
+        public const string Серія = "col_b1"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Коєфіціент = "col_b2"; /* Тип даних: numeric -> decimal */
 
         public ВиготовленняПродукції_Object Owner { get; private set; }
         
@@ -36493,17 +36163,17 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c39";
         
-        public const string НомерРядка = "col_a1";
-        public const string Артикул = "col_a6";
-        public const string Номенклатура = "col_a7";
-        public const string ХарактеристикаНоменклатури = "col_a8";
-        public const string Партія = "col_a9";
-        public const string Склад = "col_b1";
-        public const string ОдиницяВиміру = "col_b2";
-        public const string Кількість = "col_b3";
-        public const string Коментар = "col_b4";
-        public const string Серія = "col_a2";
-        public const string Коєфіціент = "col_a3";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Артикул = "col_a6"; /* Тип даних: string -> string */
+        public const string Номенклатура = "col_a7"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a8"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Партія = "col_a9"; /* Тип даних: pointer -> Довідники.ПартіяТоварівКомпозит_Pointer */
+        public const string Склад = "col_b1"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ОдиницяВиміру = "col_b2"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Кількість = "col_b3"; /* Тип даних: numeric -> decimal */
+        public const string Коментар = "col_b4"; /* Тип даних: string -> string */
+        public const string Серія = "col_a2"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Коєфіціент = "col_a3"; /* Тип даних: numeric -> decimal */
 
         public ВиготовленняПродукції_Object Owner { get; private set; }
         
@@ -36691,20 +36361,20 @@ namespace GeneratedCode.Документи
 
         public const string TABLE = "tab_c41";
         
-        public const string НомерРядка = "col_a1";
-        public const string Рахунок = "col_a2";
-        public const string Дебет = "col_a3";
-        public const string Кредит = "col_a4";
-        public const string Кількість = "col_a5";
-        public const string Аналітика1 = "col_a6";
-        public const string Аналітика2 = "col_a7";
-        public const string Аналітика3 = "col_a8";
-        public const string ВидПроводки = "col_b3";
-        public const string КореспондуючийРахунок = "col_b4";
-        public const string КорАналітика1 = "col_b5";
-        public const string КорАналітика2 = "col_b6";
-        public const string КорАналітика3 = "col_b7";
-        public const string Податки = "col_a9";
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
+        public const string Рахунок = "col_a2"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Дебет = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Кредит = "col_a4"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string Аналітика1 = "col_a6"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "col_a7"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "col_a8"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string ВидПроводки = "col_b3"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string КореспондуючийРахунок = "col_b4"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "col_b5"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "col_b6"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "col_b7"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податки = "col_a9"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
 
         public ВиготовленняПродукції_Object Owner { get; private set; }
         
@@ -36907,23 +36577,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "Додаток1ДоПодатковоїНакладної"
-    public static class Додаток1ДоПодатковоїНакладної_Const
+    public class Додаток1ДоПодатковоїНакладної_Const : DocumentConst
     {
         public const string TABLE = "tab_b77";
         public const string TYPE = "Додаток1ДоПодатковоїНакладної"; /* Назва вказівника */
         public const string POINTER = "Документи.Додаток1ДоПодатковоїНакладної"; /* Повна назва вказівника */
         public const string FULLNAME = "Додаток 1 до податкової накладної"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class Додаток1ДоПодатковоїНакладної_Object : DocumentObject
@@ -37080,7 +36747,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            Додаток1ДоПодатковоїНакладної_Object? obj = await GetDocumentObject();
+            Додаток1ДоПодатковоїНакладної_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -37167,23 +36834,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "Додаток2ДоПодатковоїНакладної"
-    public static class Додаток2ДоПодатковоїНакладної_Const
+    public class Додаток2ДоПодатковоїНакладної_Const : DocumentConst
     {
         public const string TABLE = "tab_b78";
         public const string TYPE = "Додаток2ДоПодатковоїНакладної"; /* Назва вказівника */
         public const string POINTER = "Документи.Додаток2ДоПодатковоїНакладної"; /* Повна назва вказівника */
         public const string FULLNAME = "Додаток 2 до податкової накладної"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class Додаток2ДоПодатковоїНакладної_Object : DocumentObject
@@ -37330,7 +36994,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            Додаток2ДоПодатковоїНакладної_Object? obj = await GetDocumentObject();
+            Додаток2ДоПодатковоїНакладної_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -37407,23 +37071,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ЗаписКнигиПридбання"
-    public static class ЗаписКнигиПридбання_Const
+    public class ЗаписКнигиПридбання_Const : DocumentConst
     {
         public const string TABLE = "tab_b79";
         public const string TYPE = "ЗаписКнигиПридбання"; /* Назва вказівника */
         public const string POINTER = "Документи.ЗаписКнигиПридбання"; /* Повна назва вказівника */
         public const string FULLNAME = "Запис книги придбання"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ЗаписКнигиПридбання_Object : DocumentObject
@@ -37580,7 +37241,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЗаписКнигиПридбання_Object? obj = await GetDocumentObject();
+            ЗаписКнигиПридбання_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -37667,23 +37328,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ЗмінаПараметрівОсновнихЗасобів"
-    public static class ЗмінаПараметрівОсновнихЗасобів_Const
+    public class ЗмінаПараметрівОсновнихЗасобів_Const : DocumentConst
     {
         public const string TABLE = "tab_b80";
         public const string TYPE = "ЗмінаПараметрівОсновнихЗасобів"; /* Назва вказівника */
         public const string POINTER = "Документи.ЗмінаПараметрівОсновнихЗасобів"; /* Повна назва вказівника */
         public const string FULLNAME = "Зміна параметрів основних засобів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ЗмінаПараметрівОсновнихЗасобів_Object : DocumentObject
@@ -37840,7 +37498,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЗмінаПараметрівОсновнихЗасобів_Object? obj = await GetDocumentObject();
+            ЗмінаПараметрівОсновнихЗасобів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -37927,23 +37585,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ЗвітКомісіонераПроПродажТоварів"
-    public static class ЗвітКомісіонераПроПродажТоварів_Const
+    public class ЗвітКомісіонераПроПродажТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_b81";
         public const string TYPE = "ЗвітКомісіонераПроПродажТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.ЗвітКомісіонераПроПродажТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Звіт комісіонера про продаж товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ЗвітКомісіонераПроПродажТоварів_Object : DocumentObject
@@ -38100,7 +37755,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЗвітКомісіонераПроПродажТоварів_Object? obj = await GetDocumentObject();
+            ЗвітКомісіонераПроПродажТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -38187,23 +37842,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ЗвітКомітентуПроПродажТоварів"
-    public static class ЗвітКомітентуПроПродажТоварів_Const
+    public class ЗвітКомітентуПроПродажТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_b82";
         public const string TYPE = "ЗвітКомітентуПроПродажТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.ЗвітКомітентуПроПродажТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Звіт комітенту про продаж товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ЗвітКомітентуПроПродажТоварів_Object : DocumentObject
@@ -38360,7 +38012,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ЗвітКомітентуПроПродажТоварів_Object? obj = await GetDocumentObject();
+            ЗвітКомітентуПроПродажТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -38447,23 +38099,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "КоригуванняНезавершеногоВиробництва"
-    public static class КоригуванняНезавершеногоВиробництва_Const
+    public class КоригуванняНезавершеногоВиробництва_Const : DocumentConst
     {
         public const string TABLE = "tab_b83";
         public const string TYPE = "КоригуванняНезавершеногоВиробництва"; /* Назва вказівника */
         public const string POINTER = "Документи.КоригуванняНезавершеногоВиробництва"; /* Повна назва вказівника */
         public const string FULLNAME = "Коригування незавершеного виробництва"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class КоригуванняНезавершеногоВиробництва_Object : DocumentObject
@@ -38620,7 +38269,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            КоригуванняНезавершеногоВиробництва_Object? obj = await GetDocumentObject();
+            КоригуванняНезавершеногоВиробництва_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -38707,23 +38356,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "КоригуванняПДВ"
-    public static class КоригуванняПДВ_Const
+    public class КоригуванняПДВ_Const : DocumentConst
     {
         public const string TABLE = "tab_b84";
         public const string TYPE = "КоригуванняПДВ"; /* Назва вказівника */
         public const string POINTER = "Документи.КоригуванняПДВ"; /* Повна назва вказівника */
         public const string FULLNAME = "Коригування ПДВ"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class КоригуванняПДВ_Object : DocumentObject
@@ -38880,7 +38526,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            КоригуванняПДВ_Object? obj = await GetDocumentObject();
+            КоригуванняПДВ_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -38967,23 +38613,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "КоригуванняІншихВитрат"
-    public static class КоригуванняІншихВитрат_Const
+    public class КоригуванняІншихВитрат_Const : DocumentConst
     {
         public const string TABLE = "tab_b85";
         public const string TYPE = "КоригуванняІншихВитрат"; /* Назва вказівника */
         public const string POINTER = "Документи.КоригуванняІншихВитрат"; /* Повна назва вказівника */
         public const string FULLNAME = "Коригування інших витрат"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class КоригуванняІншихВитрат_Object : DocumentObject
@@ -39140,7 +38783,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            КоригуванняІншихВитрат_Object? obj = await GetDocumentObject();
+            КоригуванняІншихВитрат_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -39227,23 +38870,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "Модернізація"
-    public static class Модернізація_Const
+    public class Модернізація_Const : DocumentConst
     {
         public const string TABLE = "tab_b86";
         public const string TYPE = "Модернізація"; /* Назва вказівника */
         public const string POINTER = "Документи.Модернізація"; /* Повна назва вказівника */
         public const string FULLNAME = "Модернізація"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class Модернізація_Object : DocumentObject
@@ -39400,7 +39040,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            Модернізація_Object? obj = await GetDocumentObject();
+            Модернізація_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -39487,23 +39127,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "Комплектація"
-    public static class Комплектація_Const
+    public class Комплектація_Const : DocumentConst
     {
         public const string TABLE = "tab_b87";
         public const string TYPE = "Комплектація"; /* Назва вказівника */
         public const string POINTER = "Документи.Комплектація"; /* Повна назва вказівника */
         public const string FULLNAME = "Комплектація"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class Комплектація_Object : DocumentObject
@@ -39660,7 +39297,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            Комплектація_Object? obj = await GetDocumentObject();
+            Комплектація_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -39747,23 +39384,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "НакладнаВимога"
-    public static class НакладнаВимога_Const
+    public class НакладнаВимога_Const : DocumentConst
     {
         public const string TABLE = "tab_b88";
         public const string TYPE = "НакладнаВимога"; /* Назва вказівника */
         public const string POINTER = "Документи.НакладнаВимога"; /* Повна назва вказівника */
         public const string FULLNAME = "Накладна-вимога"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class НакладнаВимога_Object : DocumentObject
@@ -39920,7 +39554,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            НакладнаВимога_Object? obj = await GetDocumentObject();
+            НакладнаВимога_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -40007,23 +39641,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "Наряд"
-    public static class Наряд_Const
+    public class Наряд_Const : DocumentConst
     {
         public const string TABLE = "tab_b89";
         public const string TYPE = "Наряд"; /* Назва вказівника */
         public const string POINTER = "Документи.Наряд"; /* Повна назва вказівника */
         public const string FULLNAME = "Наряд"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class Наряд_Object : DocumentObject
@@ -40180,7 +39811,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            Наряд_Object? obj = await GetDocumentObject();
+            Наряд_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -40267,23 +39898,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "НарахуванняЗаробітньоїПлати"
-    public static class НарахуванняЗаробітньоїПлати_Const
+    public class НарахуванняЗаробітньоїПлати_Const : DocumentConst
     {
         public const string TABLE = "tab_b90";
         public const string TYPE = "НарахуванняЗаробітньоїПлати"; /* Назва вказівника */
         public const string POINTER = "Документи.НарахуванняЗаробітньоїПлати"; /* Повна назва вказівника */
         public const string FULLNAME = "Нарахування заробітньої плати"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class НарахуванняЗаробітньоїПлати_Object : DocumentObject
@@ -40440,7 +40068,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            НарахуванняЗаробітньоїПлати_Object? obj = await GetDocumentObject();
+            НарахуванняЗаробітньоїПлати_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -40527,23 +40155,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПередачаМатеріалівВЕксплуатацію"
-    public static class ПередачаМатеріалівВЕксплуатацію_Const
+    public class ПередачаМатеріалівВЕксплуатацію_Const : DocumentConst
     {
         public const string TABLE = "tab_b91";
         public const string TYPE = "ПередачаМатеріалівВЕксплуатацію"; /* Назва вказівника */
         public const string POINTER = "Документи.ПередачаМатеріалівВЕксплуатацію"; /* Повна назва вказівника */
         public const string FULLNAME = "Передача матеріалів в експлуатацію"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПередачаМатеріалівВЕксплуатацію_Object : DocumentObject
@@ -40700,7 +40325,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПередачаМатеріалівВЕксплуатацію_Object? obj = await GetDocumentObject();
+            ПередачаМатеріалівВЕксплуатацію_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -40787,23 +40412,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПереміщенняМатеріалівВЕксплуатації"
-    public static class ПереміщенняМатеріалівВЕксплуатації_Const
+    public class ПереміщенняМатеріалівВЕксплуатації_Const : DocumentConst
     {
         public const string TABLE = "tab_b92";
         public const string TYPE = "ПереміщенняМатеріалівВЕксплуатації"; /* Назва вказівника */
         public const string POINTER = "Документи.ПереміщенняМатеріалівВЕксплуатації"; /* Повна назва вказівника */
         public const string FULLNAME = "Переміщення матеріалів в експлуатації"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПереміщенняМатеріалівВЕксплуатації_Object : DocumentObject
@@ -40960,7 +40582,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПереміщенняМатеріалівВЕксплуатації_Object? obj = await GetDocumentObject();
+            ПереміщенняМатеріалівВЕксплуатації_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -41047,23 +40669,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПередачаНематеріальнихАктивів"
-    public static class ПередачаНематеріальнихАктивів_Const
+    public class ПередачаНематеріальнихАктивів_Const : DocumentConst
     {
         public const string TABLE = "tab_b93";
         public const string TYPE = "ПередачаНематеріальнихАктивів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПередачаНематеріальнихАктивів"; /* Повна назва вказівника */
         public const string FULLNAME = "Передача нематеріальних активів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПередачаНематеріальнихАктивів_Object : DocumentObject
@@ -41220,7 +40839,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПередачаНематеріальнихАктивів_Object? obj = await GetDocumentObject();
+            ПередачаНематеріальнихАктивів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -41307,23 +40926,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПереміщенняНематеріальнихАктивів"
-    public static class ПереміщенняНематеріальнихАктивів_Const
+    public class ПереміщенняНематеріальнихАктивів_Const : DocumentConst
     {
         public const string TABLE = "tab_b94";
         public const string TYPE = "ПереміщенняНематеріальнихАктивів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПереміщенняНематеріальнихАктивів"; /* Повна назва вказівника */
         public const string FULLNAME = "Переміщення нематеріальних активів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПереміщенняНематеріальнихАктивів_Object : DocumentObject
@@ -41480,7 +41096,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПереміщенняНематеріальнихАктивів_Object? obj = await GetDocumentObject();
+            ПереміщенняНематеріальнихАктивів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -41567,23 +41183,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПередачаОбладнанняВМонтаж"
-    public static class ПередачаОбладнанняВМонтаж_Const
+    public class ПередачаОбладнанняВМонтаж_Const : DocumentConst
     {
         public const string TABLE = "tab_b95";
         public const string TYPE = "ПередачаОбладнанняВМонтаж"; /* Назва вказівника */
         public const string POINTER = "Документи.ПередачаОбладнанняВМонтаж"; /* Повна назва вказівника */
         public const string FULLNAME = "Передача обладнання в монтаж"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПередачаОбладнанняВМонтаж_Object : DocumentObject
@@ -41740,7 +41353,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПередачаОбладнанняВМонтаж_Object? obj = await GetDocumentObject();
+            ПередачаОбладнанняВМонтаж_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -41827,23 +41440,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПередачаОсновнихЗасобів"
-    public static class ПередачаОсновнихЗасобів_Const
+    public class ПередачаОсновнихЗасобів_Const : DocumentConst
     {
         public const string TABLE = "tab_b96";
         public const string TYPE = "ПередачаОсновнихЗасобів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПередачаОсновнихЗасобів"; /* Повна назва вказівника */
         public const string FULLNAME = "Передача основних засобів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПередачаОсновнихЗасобів_Object : DocumentObject
@@ -42000,7 +41610,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПередачаОсновнихЗасобів_Object? obj = await GetDocumentObject();
+            ПередачаОсновнихЗасобів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -42087,23 +41697,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПереміщенняОсновнихЗасобів"
-    public static class ПереміщенняОсновнихЗасобів_Const
+    public class ПереміщенняОсновнихЗасобів_Const : DocumentConst
     {
         public const string TABLE = "tab_b97";
         public const string TYPE = "ПереміщенняОсновнихЗасобів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПереміщенняОсновнихЗасобів"; /* Повна назва вказівника */
         public const string FULLNAME = "Переміщення основних засобів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПереміщенняОсновнихЗасобів_Object : DocumentObject
@@ -42260,7 +41867,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПереміщенняОсновнихЗасобів_Object? obj = await GetDocumentObject();
+            ПереміщенняОсновнихЗасобів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -42347,23 +41954,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПередачаТоварів"
-    public static class ПередачаТоварів_Const
+    public class ПередачаТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_b98";
         public const string TYPE = "ПередачаТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПередачаТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Передача товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПередачаТоварів_Object : DocumentObject
@@ -42520,7 +42124,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПередачаТоварів_Object? obj = await GetDocumentObject();
+            ПередачаТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -42607,23 +42211,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПереоцінкаВалюти"
-    public static class ПереоцінкаВалюти_Const
+    public class ПереоцінкаВалюти_Const : DocumentConst
     {
         public const string TABLE = "tab_b99";
         public const string TYPE = "ПереоцінкаВалюти"; /* Назва вказівника */
         public const string POINTER = "Документи.ПереоцінкаВалюти"; /* Повна назва вказівника */
         public const string FULLNAME = "Переоцінка валюти"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПереоцінкаВалюти_Object : DocumentObject
@@ -42780,7 +42381,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПереоцінкаВалюти_Object? obj = await GetDocumentObject();
+            ПереоцінкаВалюти_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -42867,23 +42468,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПереоцінкаОсновнихЗасобів"
-    public static class ПереоцінкаОсновнихЗасобів_Const
+    public class ПереоцінкаОсновнихЗасобів_Const : DocumentConst
     {
         public const string TABLE = "tab_c01";
         public const string TYPE = "ПереоцінкаОсновнихЗасобів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПереоцінкаОсновнихЗасобів"; /* Повна назва вказівника */
         public const string FULLNAME = "Переоцінка основних засобів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПереоцінкаОсновнихЗасобів_Object : DocumentObject
@@ -43040,7 +42638,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПереоцінкаОсновнихЗасобів_Object? obj = await GetDocumentObject();
+            ПереоцінкаОсновнихЗасобів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -43127,23 +42725,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПереоцінкаТоварів"
-    public static class ПереоцінкаТоварів_Const
+    public class ПереоцінкаТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_c02";
         public const string TYPE = "ПереоцінкаТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПереоцінкаТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Переоцінка товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПереоцінкаТоварів_Object : DocumentObject
@@ -43300,7 +42895,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПереоцінкаТоварів_Object? obj = await GetDocumentObject();
+            ПереоцінкаТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -43387,23 +42982,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПлатіжнеДорученняВхідне"
-    public static class ПлатіжнеДорученняВхідне_Const
+    public class ПлатіжнеДорученняВхідне_Const : DocumentConst
     {
         public const string TABLE = "tab_c03";
         public const string TYPE = "ПлатіжнеДорученняВхідне"; /* Назва вказівника */
         public const string POINTER = "Документи.ПлатіжнеДорученняВхідне"; /* Повна назва вказівника */
         public const string FULLNAME = "Платіжне доручення вхідне"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПлатіжнеДорученняВхідне_Object : DocumentObject
@@ -43560,7 +43152,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПлатіжнеДорученняВхідне_Object? obj = await GetDocumentObject();
+            ПлатіжнеДорученняВхідне_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -43647,23 +43239,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПлатіжнеДорученняВихідне"
-    public static class ПлатіжнеДорученняВихідне_Const
+    public class ПлатіжнеДорученняВихідне_Const : DocumentConst
     {
         public const string TABLE = "tab_c04";
         public const string TYPE = "ПлатіжнеДорученняВихідне"; /* Назва вказівника */
         public const string POINTER = "Документи.ПлатіжнеДорученняВихідне"; /* Повна назва вказівника */
         public const string FULLNAME = "Платіжне доручення вихідне"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПлатіжнеДорученняВихідне_Object : DocumentObject
@@ -43820,7 +43409,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПлатіжнеДорученняВихідне_Object? obj = await GetDocumentObject();
+            ПлатіжнеДорученняВихідне_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -43907,23 +43496,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПодатковаНакладна"
-    public static class ПодатковаНакладна_Const
+    public class ПодатковаНакладна_Const : DocumentConst
     {
         public const string TABLE = "tab_c05";
         public const string TYPE = "ПодатковаНакладна"; /* Назва вказівника */
         public const string POINTER = "Документи.ПодатковаНакладна"; /* Повна назва вказівника */
         public const string FULLNAME = "Податкова накладна"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПодатковаНакладна_Object : DocumentObject
@@ -44080,7 +43666,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПодатковаНакладна_Object? obj = await GetDocumentObject();
+            ПодатковаНакладна_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -44167,23 +43753,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПокупкаАбоПродажВалюти"
-    public static class ПокупкаАбоПродажВалюти_Const
+    public class ПокупкаАбоПродажВалюти_Const : DocumentConst
     {
         public const string TABLE = "tab_c06";
         public const string TYPE = "ПокупкаАбоПродажВалюти"; /* Назва вказівника */
         public const string POINTER = "Документи.ПокупкаАбоПродажВалюти"; /* Повна назва вказівника */
         public const string FULLNAME = "Покупка або продаж валюти"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПокупкаАбоПродажВалюти_Object : DocumentObject
@@ -44340,7 +43923,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПокупкаАбоПродажВалюти_Object? obj = await GetDocumentObject();
+            ПокупкаАбоПродажВалюти_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -44427,23 +44010,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПідготовкаДоПередачіОсновнихЗасобів"
-    public static class ПідготовкаДоПередачіОсновнихЗасобів_Const
+    public class ПідготовкаДоПередачіОсновнихЗасобів_Const : DocumentConst
     {
         public const string TABLE = "tab_c07";
         public const string TYPE = "ПідготовкаДоПередачіОсновнихЗасобів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПідготовкаДоПередачіОсновнихЗасобів"; /* Повна назва вказівника */
         public const string FULLNAME = "Підготовка до передачі основних засобів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПідготовкаДоПередачіОсновнихЗасобів_Object : DocumentObject
@@ -44600,7 +44180,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПідготовкаДоПередачіОсновнихЗасобів_Object? obj = await GetDocumentObject();
+            ПідготовкаДоПередачіОсновнихЗасобів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -44687,23 +44267,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПослугиСторонньоїОрганізації"
-    public static class ПослугиСторонньоїОрганізації_Const
+    public class ПослугиСторонньоїОрганізації_Const : DocumentConst
     {
         public const string TABLE = "tab_c08";
         public const string TYPE = "ПослугиСторонньоїОрганізації"; /* Назва вказівника */
         public const string POINTER = "Документи.ПослугиСторонньоїОрганізації"; /* Повна назва вказівника */
         public const string FULLNAME = "Послуги сторонньої організації"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПослугиСторонньоїОрганізації_Object : DocumentObject
@@ -44860,7 +44437,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПослугиСторонньоїОрганізації_Object? obj = await GetDocumentObject();
+            ПослугиСторонньоїОрганізації_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -44947,23 +44524,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПрибуткуванняМатеріалівЗВиробництва"
-    public static class ПрибуткуванняМатеріалівЗВиробництва_Const
+    public class ПрибуткуванняМатеріалівЗВиробництва_Const : DocumentConst
     {
         public const string TABLE = "tab_c09";
         public const string TYPE = "ПрибуткуванняМатеріалівЗВиробництва"; /* Назва вказівника */
         public const string POINTER = "Документи.ПрибуткуванняМатеріалівЗВиробництва"; /* Повна назва вказівника */
         public const string FULLNAME = "Прибуткування матеріалів з виробництва"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПрибуткуванняМатеріалівЗВиробництва_Object : DocumentObject
@@ -45120,7 +44694,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПрибуткуванняМатеріалівЗВиробництва_Object? obj = await GetDocumentObject();
+            ПрибуткуванняМатеріалівЗВиробництва_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -45207,23 +44781,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПрибуткуванняТоварівВПереробку"
-    public static class ПрибуткуванняТоварівВПереробку_Const
+    public class ПрибуткуванняТоварівВПереробку_Const : DocumentConst
     {
         public const string TABLE = "tab_c10";
         public const string TYPE = "ПрибуткуванняТоварівВПереробку"; /* Назва вказівника */
         public const string POINTER = "Документи.ПрибуткуванняТоварівВПереробку"; /* Повна назва вказівника */
         public const string FULLNAME = "Прибуткування товарів в переробку"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПрибуткуванняТоварівВПереробку_Object : DocumentObject
@@ -45380,7 +44951,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПрибуткуванняТоварівВПереробку_Object? obj = await GetDocumentObject();
+            ПрибуткуванняТоварівВПереробку_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -45467,23 +45038,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПрибуткуванняТоварівЗПереробки"
-    public static class ПрибуткуванняТоварівЗПереробки_Const
+    public class ПрибуткуванняТоварівЗПереробки_Const : DocumentConst
     {
         public const string TABLE = "tab_c11";
         public const string TYPE = "ПрибуткуванняТоварівЗПереробки"; /* Назва вказівника */
         public const string POINTER = "Документи.ПрибуткуванняТоварівЗПереробки"; /* Повна назва вказівника */
         public const string FULLNAME = "Прибуткування товарів з переробки"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПрибуткуванняТоварівЗПереробки_Object : DocumentObject
@@ -45640,7 +45208,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПрибуткуванняТоварівЗПереробки_Object? obj = await GetDocumentObject();
+            ПрибуткуванняТоварівЗПереробки_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -45727,23 +45295,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПрибуткуванняНезавершеногоВиробництва"
-    public static class ПрибуткуванняНезавершеногоВиробництва_Const
+    public class ПрибуткуванняНезавершеногоВиробництва_Const : DocumentConst
     {
         public const string TABLE = "tab_c12";
         public const string TYPE = "ПрибуткуванняНезавершеногоВиробництва"; /* Назва вказівника */
         public const string POINTER = "Документи.ПрибуткуванняНезавершеногоВиробництва"; /* Повна назва вказівника */
         public const string FULLNAME = "Прибуткування незавершеного виробництва"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПрибуткуванняНезавершеногоВиробництва_Object : DocumentObject
@@ -45900,7 +45465,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПрибуткуванняНезавершеногоВиробництва_Object? obj = await GetDocumentObject();
+            ПрибуткуванняНезавершеногоВиробництва_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -45987,23 +45552,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПрийняттяДоОбліку"
-    public static class ПрийняттяДоОбліку_Const
+    public class ПрийняттяДоОбліку_Const : DocumentConst
     {
         public const string TABLE = "tab_c13";
         public const string TYPE = "ПрийняттяДоОбліку"; /* Назва вказівника */
         public const string POINTER = "Документи.ПрийняттяДоОбліку"; /* Повна назва вказівника */
         public const string FULLNAME = "Прийняття до обліку"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПрийняттяДоОбліку_Object : DocumentObject
@@ -46160,7 +45722,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПрийняттяДоОбліку_Object? obj = await GetDocumentObject();
+            ПрийняттяДоОбліку_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -46247,23 +45809,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "ПоверненняПереданихТоварів"
-    public static class ПоверненняПереданихТоварів_Const
+    public class ПоверненняПереданихТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_c14";
         public const string TYPE = "ПоверненняПереданихТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.ПоверненняПереданихТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Повернення переданих товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class ПоверненняПереданихТоварів_Object : DocumentObject
@@ -46420,7 +45979,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            ПоверненняПереданихТоварів_Object? obj = await GetDocumentObject();
+            ПоверненняПереданихТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -46507,23 +46066,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "РемонтОсновнихЗасобів"
-    public static class РемонтОсновнихЗасобів_Const
+    public class РемонтОсновнихЗасобів_Const : DocumentConst
     {
         public const string TABLE = "tab_c15";
         public const string TYPE = "РемонтОсновнихЗасобів"; /* Назва вказівника */
         public const string POINTER = "Документи.РемонтОсновнихЗасобів"; /* Повна назва вказівника */
         public const string FULLNAME = "Ремонт основних засобів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class РемонтОсновнихЗасобів_Object : DocumentObject
@@ -46680,7 +46236,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            РемонтОсновнихЗасобів_Object? obj = await GetDocumentObject();
+            РемонтОсновнихЗасобів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -46767,23 +46323,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "РозподілІншихВитрат"
-    public static class РозподілІншихВитрат_Const
+    public class РозподілІншихВитрат_Const : DocumentConst
     {
         public const string TABLE = "tab_c16";
         public const string TYPE = "РозподілІншихВитрат"; /* Назва вказівника */
         public const string POINTER = "Документи.РозподілІншихВитрат"; /* Повна назва вказівника */
         public const string FULLNAME = "Розподіл інших витрат"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class РозподілІншихВитрат_Object : DocumentObject
@@ -46940,7 +46493,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            РозподілІншихВитрат_Object? obj = await GetDocumentObject();
+            РозподілІншихВитрат_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -47027,23 +46580,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "РозрахунокСобівартостіВипуску"
-    public static class РозрахунокСобівартостіВипуску_Const
+    public class РозрахунокСобівартостіВипуску_Const : DocumentConst
     {
         public const string TABLE = "tab_c17";
         public const string TYPE = "РозрахунокСобівартостіВипуску"; /* Назва вказівника */
         public const string POINTER = "Документи.РозрахунокСобівартостіВипуску"; /* Повна назва вказівника */
         public const string FULLNAME = "Розрахунок собівартості випуску"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class РозрахунокСобівартостіВипуску_Object : DocumentObject
@@ -47200,7 +46750,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            РозрахунокСобівартостіВипуску_Object? obj = await GetDocumentObject();
+            РозрахунокСобівартостіВипуску_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -47287,23 +46837,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "СписанняМатеріалів"
-    public static class СписанняМатеріалів_Const
+    public class СписанняМатеріалів_Const : DocumentConst
     {
         public const string TABLE = "tab_c18";
         public const string TYPE = "СписанняМатеріалів"; /* Назва вказівника */
         public const string POINTER = "Документи.СписанняМатеріалів"; /* Повна назва вказівника */
         public const string FULLNAME = "Списання матеріалів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class СписанняМатеріалів_Object : DocumentObject
@@ -47460,7 +47007,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            СписанняМатеріалів_Object? obj = await GetDocumentObject();
+            СписанняМатеріалів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -47547,23 +47094,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "СписанняНезавершеногоВиробництва"
-    public static class СписанняНезавершеногоВиробництва_Const
+    public class СписанняНезавершеногоВиробництва_Const : DocumentConst
     {
         public const string TABLE = "tab_c19";
         public const string TYPE = "СписанняНезавершеногоВиробництва"; /* Назва вказівника */
         public const string POINTER = "Документи.СписанняНезавершеногоВиробництва"; /* Повна назва вказівника */
         public const string FULLNAME = "Списання незавершеного виробництва"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class СписанняНезавершеногоВиробництва_Object : DocumentObject
@@ -47720,7 +47264,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            СписанняНезавершеногоВиробництва_Object? obj = await GetDocumentObject();
+            СписанняНезавершеногоВиробництва_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -47807,23 +47351,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "СписанняНематеріальнихАктивів"
-    public static class СписанняНематеріальнихАктивів_Const
+    public class СписанняНематеріальнихАктивів_Const : DocumentConst
     {
         public const string TABLE = "tab_c20";
         public const string TYPE = "СписанняНематеріальнихАктивів"; /* Назва вказівника */
         public const string POINTER = "Документи.СписанняНематеріальнихАктивів"; /* Повна назва вказівника */
         public const string FULLNAME = "Списання нематеріальних активів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class СписанняНематеріальнихАктивів_Object : DocumentObject
@@ -47980,7 +47521,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            СписанняНематеріальнихАктивів_Object? obj = await GetDocumentObject();
+            СписанняНематеріальнихАктивів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -48067,23 +47608,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "СписанняОсновнихЗасобів"
-    public static class СписанняОсновнихЗасобів_Const
+    public class СписанняОсновнихЗасобів_Const : DocumentConst
     {
         public const string TABLE = "tab_c21";
         public const string TYPE = "СписанняОсновнихЗасобів"; /* Назва вказівника */
         public const string POINTER = "Документи.СписанняОсновнихЗасобів"; /* Повна назва вказівника */
         public const string FULLNAME = "Списання основних засобів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class СписанняОсновнихЗасобів_Object : DocumentObject
@@ -48240,7 +47778,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            СписанняОсновнихЗасобів_Object? obj = await GetDocumentObject();
+            СписанняОсновнихЗасобів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -48327,23 +47865,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "СписанняВитратМайбутніхПеріодів"
-    public static class СписанняВитратМайбутніхПеріодів_Const
+    public class СписанняВитратМайбутніхПеріодів_Const : DocumentConst
     {
         public const string TABLE = "tab_c22";
         public const string TYPE = "СписанняВитратМайбутніхПеріодів"; /* Назва вказівника */
         public const string POINTER = "Документи.СписанняВитратМайбутніхПеріодів"; /* Повна назва вказівника */
         public const string FULLNAME = "Списання витрат майбутніх періодів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class СписанняВитратМайбутніхПеріодів_Object : DocumentObject
@@ -48500,7 +48035,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            СписанняВитратМайбутніхПеріодів_Object? obj = await GetDocumentObject();
+            СписанняВитратМайбутніхПеріодів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -48587,23 +48122,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "СписанняТоварів"
-    public static class СписанняТоварів_Const
+    public class СписанняТоварів_Const : DocumentConst
     {
         public const string TABLE = "tab_c23";
         public const string TYPE = "СписанняТоварів"; /* Назва вказівника */
         public const string POINTER = "Документи.СписанняТоварів"; /* Повна назва вказівника */
         public const string FULLNAME = "Списання товарів"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class СписанняТоварів_Object : DocumentObject
@@ -48760,7 +48292,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            СписанняТоварів_Object? obj = await GetDocumentObject();
+            СписанняТоварів_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -48847,23 +48379,20 @@ namespace GeneratedCode.Документи
     #endregion
     
     #region DOCUMENT "Сторнування"
-    public static class Сторнування_Const
+    public class Сторнування_Const : DocumentConst
     {
         public const string TABLE = "tab_c24";
         public const string TYPE = "Сторнування"; /* Назва вказівника */
         public const string POINTER = "Документи.Сторнування"; /* Повна назва вказівника */
         public const string FULLNAME = "Сторнування"; /* Повна назва об'єкта */
-        public const string DELETION_LABEL = "deletion_label"; /* Помітка на видалення true|false */
-        public const string SPEND = "spend"; /* Проведений true|false */
-        public const string SPEND_DATE = "spend_date"; /* Дата проведення DateTime */
         public readonly static string[] PRESENTATION_FIELDS = ["docname", ];
         
         
-        public const string Назва = "docname";
-        public const string НомерДок = "docnomer";
-        public const string ДатаДок = "docdate";
-        public const string Коментар = "col_a1";
-        public const string Підстава = "col_a2";
+        public const string Назва = "docname"; /* Тип даних: string -> string */
+        public const string НомерДок = "docnomer"; /* Тип даних: string -> string */
+        public const string ДатаДок = "docdate"; /* Тип даних: datetime -> DateTime */
+        public const string Коментар = "col_a1"; /* Тип даних: string -> string */
+        public const string Підстава = "col_a2"; /* Тип даних: composite_pointer -> UuidAndText */
     }
 
     public class Сторнування_Object : DocumentObject
@@ -49020,7 +48549,7 @@ namespace GeneratedCode.Документи
         public async Task<(bool? Spend, DateTime SpendDate)> GetSpend() => await base.BaseGetSpend();
         public async Task<bool> SpendTheDocument(DateTime spendDate)
         {
-            Сторнування_Object? obj = await GetDocumentObject();
+            Сторнування_Object? obj = await GetDocumentObject(true); //Зчитуються всі таб частини
             return obj != null && await obj.SpendTheDocument(spendDate);
         }
         public async Task ClearSpendTheDocument()
@@ -49213,18 +48742,18 @@ namespace GeneratedCode.РегістриВідомостей
 {
     
     #region REGISTER "ЦіниНоменклатури"
-    public static class ЦіниНоменклатури_Const
+    public class ЦіниНоменклатури_Const
     {
+        public const string TABLE = "tab_a40";
         public const string TYPENAME = "РегістриВідомостей.ЦіниНоменклатури";
         public const string FULLNAME = "Ціни номенклатури";
-        public const string TABLE = "tab_a40";
         
-        public const string Номенклатура = "col_f5";
-        public const string ХарактеристикаНоменклатури = "col_f6";
-        public const string ВидЦіни = "col_f7";
-        public const string Ціна = "col_f8";
-        public const string Пакування = "col_f9";
-        public const string Валюта = "col_g2";
+        public const string Номенклатура = "col_f5"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_f6"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string ВидЦіни = "col_f7"; /* Тип даних: pointer -> Довідники.ВидиЦін_Pointer */
+        public const string Ціна = "col_f8"; /* Тип даних: numeric -> decimal */
+        public const string Пакування = "col_f9"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Валюта = "col_g2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
     }
 
     public class ЦіниНоменклатури_RecordsSet : RegisterInformationRecordsSet
@@ -49438,15 +48967,15 @@ namespace GeneratedCode.РегістриВідомостей
     #endregion
   
     #region REGISTER "КурсиВалют"
-    public static class КурсиВалют_Const
+    public class КурсиВалют_Const
     {
+        public const string TABLE = "tab_a59";
         public const string TYPENAME = "РегістриВідомостей.КурсиВалют";
         public const string FULLNAME = "Курси валют";
-        public const string TABLE = "tab_a59";
         
-        public const string Валюта = "col_a1";
-        public const string Курс = "col_a2";
-        public const string Кратність = "col_a3";
+        public const string Валюта = "col_a1"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Курс = "col_a2"; /* Тип даних: numeric -> decimal */
+        public const string Кратність = "col_a3"; /* Тип даних: integer -> int */
     }
 
     public class КурсиВалют_RecordsSet : RegisterInformationRecordsSet
@@ -49623,16 +49152,16 @@ namespace GeneratedCode.РегістриВідомостей
     #endregion
   
     #region REGISTER "ШтрихкодиНоменклатури"
-    public static class ШтрихкодиНоменклатури_Const
+    public class ШтрихкодиНоменклатури_Const
     {
+        public const string TABLE = "tab_b17";
         public const string TYPENAME = "РегістриВідомостей.ШтрихкодиНоменклатури";
         public const string FULLNAME = "Штрихкоди номенклатури";
-        public const string TABLE = "tab_b17";
         
-        public const string Штрихкод = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Пакування = "col_a4";
+        public const string Штрихкод = "col_a1"; /* Тип даних: string -> string */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_a4"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
     }
 
     public class ШтрихкодиНоменклатури_RecordsSet : RegisterInformationRecordsSet
@@ -49824,13 +49353,13 @@ namespace GeneratedCode.РегістриВідомостей
     #endregion
   
     #region REGISTER "ФайлиДокументів"
-    public static class ФайлиДокументів_Const
+    public class ФайлиДокументів_Const
     {
+        public const string TABLE = "tab_b23";
         public const string TYPENAME = "РегістриВідомостей.ФайлиДокументів";
         public const string FULLNAME = "Файли документів";
-        public const string TABLE = "tab_b23";
         
-        public const string Файл = "col_a1";
+        public const string Файл = "col_a1"; /* Тип даних: pointer -> Довідники.Файли_Pointer */
     }
 
     public class ФайлиДокументів_RecordsSet : RegisterInformationRecordsSet
@@ -49993,16 +49522,16 @@ namespace GeneratedCode.РегістриВідомостей
     #endregion
   
     #region REGISTER "РозміщенняНоменклатуриПоКоміркамНаСкладі"
-    public static class РозміщенняНоменклатуриПоКоміркамНаСкладі_Const
+    public class РозміщенняНоменклатуриПоКоміркамНаСкладі_Const
     {
+        public const string TABLE = "tab_a74";
         public const string TYPENAME = "РегістриВідомостей.РозміщенняНоменклатуриПоКоміркамНаСкладі";
         public const string FULLNAME = "Розміщення номенклатури по комірках";
-        public const string TABLE = "tab_a74";
         
-        public const string Номенклатура = "col_a1";
-        public const string Склад = "col_a2";
-        public const string Приміщення = "col_a3";
-        public const string Комірка = "col_a4";
+        public const string Номенклатура = "col_a1"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string Склад = "col_a2"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Приміщення = "col_a3"; /* Тип даних: pointer -> Довідники.СкладськіПриміщення_Pointer */
+        public const string Комірка = "col_a4"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Pointer */
     }
 
     public class РозміщенняНоменклатуриПоКоміркамНаСкладі_RecordsSet : RegisterInformationRecordsSet
@@ -51962,20 +51491,20 @@ WHERE
 
     
     #region REGISTER "ТовариНаСкладах"
-    public static class ТовариНаСкладах_Const
+    public class ТовариНаСкладах_Const
     {
+        public const string TABLE = "tab_a38";
         public const string TYPENAME = "РегістриНакопичення.ТовариНаСкладах";
         public const string FULLNAME = "Товари на складах";
-        public const string TABLE = "tab_a38";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a32", "tab_a36", "tab_a31", "tab_a51", "tab_a53", "tab_a83", "tab_a94", "tab_b07", "tab_b51", "tab_b76", ];
 		    public static readonly string[] AllowDocumentSpendType = ["ПоступленняТоварівТаПослуг", "РеалізаціяТоварівТаПослуг", "ПереміщенняТоварів", "ПоверненняТоварівПостачальнику", "ПоверненняТоварівВідКлієнта", "ВведенняЗалишків", "ПсуванняТоварів", "ВнутрішнєСпоживанняТоварів", "ЧекККМ", "ВиготовленняПродукції", ];
         
-        public const string Номенклатура = "col_e4";
-        public const string ХарактеристикаНоменклатури = "col_e5";
-        public const string Склад = "col_e6";
-        public const string Серія = "col_a1";
-        public const string ВНаявності = "col_e7";
-        public const string ДоВідвантаження = "col_e8";
+        public const string Номенклатура = "col_e4"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_e5"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_e6"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Серія = "col_a1"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string ВНаявності = "col_e7"; /* Тип даних: numeric -> decimal */
+        public const string ДоВідвантаження = "col_e8"; /* Тип даних: numeric -> decimal */
     }
 	
     public class ТовариНаСкладах_RecordsSet : RegisterAccumulationRecordsSet
@@ -52103,13 +51632,13 @@ WHERE
         
         public const string TABLE = "tab_b24";
         
-        public const string Період = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Склад = "col_a4";
-        public const string Серія = "col_a5";
-        public const string ВНаявності = "col_a6";
-        public const string ДоВідвантаження = "col_a7";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_a4"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Серія = "col_a5"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string ВНаявності = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string ДоВідвантаження = "col_a7"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -52201,17 +51730,17 @@ WHERE
         
         public const string TABLE = "tab_b30";
         
-        public const string Період = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Склад = "col_a4";
-        public const string Серія = "col_a5";
-        public const string ВНаявностіПрихід = "col_a6";
-        public const string ВНаявностіРозхід = "col_a7";
-        public const string ВНаявностіЗалишок = "col_a8";
-        public const string ДоВідвантаженняПрихід = "col_a9";
-        public const string ДоВідвантаженняРозхід = "col_b1";
-        public const string ДоВідвантаженняЗалишок = "col_b2";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_a4"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Серія = "col_a5"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string ВНаявностіПрихід = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string ВНаявностіРозхід = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string ВНаявностіЗалишок = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ДоВідвантаженняПрихід = "col_a9"; /* Тип даних: numeric -> decimal */
+        public const string ДоВідвантаженняРозхід = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string ДоВідвантаженняЗалишок = "col_b2"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -52315,12 +51844,12 @@ WHERE
         
         public const string TABLE = "tab_a97";
         
-        public const string Номенклатура = "col_a1";
-        public const string ХарактеристикаНоменклатури = "col_a2";
-        public const string Склад = "col_a3";
-        public const string Серія = "col_a4";
-        public const string ВНаявності = "col_a5";
-        public const string ДоВідвантаження = "col_a6";
+        public const string Номенклатура = "col_a1"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a2"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_a3"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Серія = "col_a4"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string ВНаявності = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string ДоВідвантаження = "col_a6"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -52404,20 +51933,20 @@ WHERE
     #endregion
   
     #region REGISTER "ЗамовленняКлієнтів"
-    public static class ЗамовленняКлієнтів_Const
+    public class ЗамовленняКлієнтів_Const
     {
+        public const string TABLE = "tab_a55";
         public const string TYPENAME = "РегістриНакопичення.ЗамовленняКлієнтів";
         public const string FULLNAME = "Замовлення клієнтів";
-        public const string TABLE = "tab_a55";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a34", "tab_a36", "tab_a96", "tab_b76", ];
 		    public static readonly string[] AllowDocumentSpendType = ["ЗамовленняКлієнта", "РеалізаціяТоварівТаПослуг", "ЗакриттяЗамовленняКлієнта", "ВиготовленняПродукції", ];
         
-        public const string ЗамовленняКлієнта = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Склад = "col_a4";
-        public const string Замовлено = "col_a5";
-        public const string Сума = "col_a6";
+        public const string ЗамовленняКлієнта = "col_a1"; /* Тип даних: pointer -> Документи.ЗамовленняКлієнта_Pointer */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_a4"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Замовлено = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a6"; /* Тип даних: numeric -> decimal */
     }
 	
     public class ЗамовленняКлієнтів_RecordsSet : RegisterAccumulationRecordsSet
@@ -52545,13 +52074,13 @@ WHERE
         
         public const string TABLE = "tab_b31";
         
-        public const string Період = "col_a1";
-        public const string ЗамовленняКлієнта = "col_a2";
-        public const string Номенклатура = "col_a3";
-        public const string ХарактеристикаНоменклатури = "col_a4";
-        public const string Склад = "col_a5";
-        public const string Замовлено = "col_a6";
-        public const string Сума = "col_a7";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string ЗамовленняКлієнта = "col_a2"; /* Тип даних: pointer -> Документи.ЗамовленняКлієнта_Pointer */
+        public const string Номенклатура = "col_a3"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a4"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_a5"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Замовлено = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a7"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -52638,17 +52167,17 @@ WHERE
     #endregion
   
     #region REGISTER "РозрахункиЗКлієнтами"
-    public static class РозрахункиЗКлієнтами_Const
+    public class РозрахункиЗКлієнтами_Const
     {
+        public const string TABLE = "tab_a56";
         public const string TYPENAME = "РегістриНакопичення.РозрахункиЗКлієнтами";
         public const string FULLNAME = "Розрахунки з клієнтами";
-        public const string TABLE = "tab_a56";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a36", "tab_a44", "tab_a48", "tab_a53", "tab_a81", "tab_a83", "tab_a65", ];
 		    public static readonly string[] AllowDocumentSpendType = ["РеалізаціяТоварівТаПослуг", "ПрихіднийКасовийОрдер", "РозхіднийКасовийОрдер", "ПоверненняТоварівВідКлієнта", "АктВиконанихРобіт", "ВведенняЗалишків", "КорегуванняБоргу", ];
         
-        public const string Валюта = "col_a2";
-        public const string Контрагент = "col_a5";
-        public const string Сума = "col_a4";
+        public const string Валюта = "col_a2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Контрагент = "col_a5"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Сума = "col_a4"; /* Тип даних: numeric -> decimal */
     }
 	
     public class РозрахункиЗКлієнтами_RecordsSet : RegisterAccumulationRecordsSet
@@ -52759,10 +52288,10 @@ WHERE
         
         public const string TABLE = "tab_b34";
         
-        public const string Період = "col_a1";
-        public const string Валюта = "col_a2";
-        public const string Контрагент = "col_a3";
-        public const string Сума = "col_a4";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Валюта = "col_a2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Контрагент = "col_a3"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Сума = "col_a4"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -52845,12 +52374,12 @@ WHERE
         
         public const string TABLE = "tab_b36";
         
-        public const string Період = "col_a1";
-        public const string Валюта = "col_a2";
-        public const string Контрагент = "col_a3";
-        public const string СумаПрихід = "col_a4";
-        public const string СумаРозхід = "col_a5";
-        public const string СумаЗалишок = "col_a6";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Валюта = "col_a2"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Контрагент = "col_a3"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string СумаПрихід = "col_a4"; /* Тип даних: numeric -> decimal */
+        public const string СумаРозхід = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string СумаЗалишок = "col_a6"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -52934,23 +52463,23 @@ WHERE
     #endregion
   
     #region REGISTER "Закупівлі"
-    public static class Закупівлі_Const
+    public class Закупівлі_Const
     {
+        public const string TABLE = "tab_a57";
         public const string TYPENAME = "РегістриНакопичення.Закупівлі";
         public const string FULLNAME = "Закупівлі";
-        public const string TABLE = "tab_a57";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a32", "tab_a51", ];
 		    public static readonly string[] AllowDocumentSpendType = ["ПоступленняТоварівТаПослуг", "ПоверненняТоварівПостачальнику", ];
         
-        public const string Організація = "col_a5";
-        public const string Склад = "col_a6";
-        public const string Контрагент = "col_a7";
-        public const string Договір = "col_b3";
-        public const string Номенклатура = "col_a1";
-        public const string ХарактеристикаНоменклатури = "col_a2";
-        public const string Кількість = "col_a8";
-        public const string Сума = "col_b1";
-        public const string Собівартість = "col_a3";
+        public const string Організація = "col_a5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Склад = "col_a6"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Контрагент = "col_a7"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Договір = "col_b3"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Номенклатура = "col_a1"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a2"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string Собівартість = "col_a3"; /* Тип даних: numeric -> decimal */
     }
 	
     public class Закупівлі_RecordsSet : RegisterAccumulationRecordsSet
@@ -53095,16 +52624,16 @@ WHERE
         
         public const string TABLE = "tab_a63";
         
-        public const string Період = "col_a1";
-        public const string Організація = "col_a2";
-        public const string Склад = "col_a3";
-        public const string Контрагент = "col_a4";
-        public const string Договір = "col_a5";
-        public const string Номенклатура = "col_a6";
-        public const string ХарактеристикаНоменклатури = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string Сума = "col_a9";
-        public const string Собівартість = "col_b1";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Організація = "col_a2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Склад = "col_a3"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Контрагент = "col_a4"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Договір = "col_a5"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Номенклатура = "col_a6"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a7"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a9"; /* Тип даних: numeric -> decimal */
+        public const string Собівартість = "col_b1"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -53200,21 +52729,21 @@ WHERE
     #endregion
   
     #region REGISTER "ВільніЗалишки"
-    public static class ВільніЗалишки_Const
+    public class ВільніЗалишки_Const
     {
+        public const string TABLE = "tab_a58";
         public const string TYPENAME = "РегістриНакопичення.ВільніЗалишки";
         public const string FULLNAME = "Вільні залишки";
-        public const string TABLE = "tab_a58";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a32", "tab_a34", "tab_a36", "tab_a31", "tab_a51", "tab_a53", "tab_a83", "tab_a94", "tab_b07", "tab_b10", "tab_a96", "tab_b41", "tab_b51", "tab_b76", ];
 		    public static readonly string[] AllowDocumentSpendType = ["ПоступленняТоварівТаПослуг", "ЗамовленняКлієнта", "РеалізаціяТоварівТаПослуг", "ПереміщенняТоварів", "ПоверненняТоварівПостачальнику", "ПоверненняТоварівВідКлієнта", "ВведенняЗалишків", "ПсуванняТоварів", "ВнутрішнєСпоживанняТоварів", "РахунокФактура", "ЗакриттяЗамовленняКлієнта", "ЗакриттяРахункуФактури", "ЧекККМ", "ВиготовленняПродукції", ];
         
-        public const string Номенклатура = "col_a5";
-        public const string ХарактеристикаНоменклатури = "col_a6";
-        public const string Склад = "col_a7";
-        public const string ВНаявності = "col_a8";
-        public const string ВРезервіЗіСкладу = "col_b1";
-        public const string ВРезервіПідЗамовлення = "col_b2";
-        public const string ДокументРезерву = "col_a1";
+        public const string Номенклатура = "col_a5"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a6"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_a7"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ВНаявності = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВРезервіЗіСкладу = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string ВРезервіПідЗамовлення = "col_b2"; /* Тип даних: numeric -> decimal */
+        public const string ДокументРезерву = "col_a1"; /* Тип даних: any_pointer -> Guid */
     }
 	
     public class ВільніЗалишки_RecordsSet : RegisterAccumulationRecordsSet
@@ -53341,13 +52870,13 @@ WHERE
         
         public const string TABLE = "tab_b37";
         
-        public const string Період = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Склад = "col_a4";
-        public const string ВНаявності = "col_a5";
-        public const string ВРезервіЗіСкладу = "col_a6";
-        public const string ВРезервіПідЗамовлення = "col_a7";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_a4"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ВНаявності = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string ВРезервіЗіСкладу = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string ВРезервіПідЗамовлення = "col_a7"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -53439,12 +52968,12 @@ WHERE
         
         public const string TABLE = "tab_a77";
         
-        public const string Номенклатура = "col_a1";
-        public const string ХарактеристикаНоменклатури = "col_a2";
-        public const string Склад = "col_a3";
-        public const string ВНаявності = "col_a4";
-        public const string ВРезервіЗіСкладу = "col_a5";
-        public const string ВРезервіПідЗамовлення = "col_a6";
+        public const string Номенклатура = "col_a1"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a2"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_a3"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string ВНаявності = "col_a4"; /* Тип даних: numeric -> decimal */
+        public const string ВРезервіЗіСкладу = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string ВРезервіПідЗамовлення = "col_a6"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -53528,19 +53057,19 @@ WHERE
     #endregion
   
     #region REGISTER "ЗамовленняПостачальникам"
-    public static class ЗамовленняПостачальникам_Const
+    public class ЗамовленняПостачальникам_Const
     {
+        public const string TABLE = "tab_a60";
         public const string TYPENAME = "РегістриНакопичення.ЗамовленняПостачальникам";
         public const string FULLNAME = "Замовлення постачальникам";
-        public const string TABLE = "tab_a60";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a25", "tab_a32", "tab_b44", ];
 		    public static readonly string[] AllowDocumentSpendType = ["ЗамовленняПостачальнику", "ПоступленняТоварівТаПослуг", "ЗакриттяЗамовленняПостачальнику", ];
         
-        public const string ЗамовленняПостачальнику = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Склад = "col_a4";
-        public const string Замовлено = "col_a5";
+        public const string ЗамовленняПостачальнику = "col_a1"; /* Тип даних: pointer -> Документи.ЗамовленняПостачальнику_Pointer */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_a4"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Замовлено = "col_a5"; /* Тип даних: numeric -> decimal */
     }
 	
     public class ЗамовленняПостачальникам_RecordsSet : RegisterAccumulationRecordsSet
@@ -53665,12 +53194,12 @@ WHERE
         
         public const string TABLE = "tab_b40";
         
-        public const string Період = "col_a1";
-        public const string ЗамовленняПостачальнику = "col_a2";
-        public const string Номенклатура = "col_a3";
-        public const string ХарактеристикаНоменклатури = "col_a4";
-        public const string Склад = "col_a5";
-        public const string Замовлено = "col_a6";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string ЗамовленняПостачальнику = "col_a2"; /* Тип даних: pointer -> Документи.ЗамовленняПостачальнику_Pointer */
+        public const string Номенклатура = "col_a3"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a4"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Склад = "col_a5"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Замовлено = "col_a6"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -53754,17 +53283,17 @@ WHERE
     #endregion
   
     #region REGISTER "РозрахункиЗПостачальниками"
-    public static class РозрахункиЗПостачальниками_Const
+    public class РозрахункиЗПостачальниками_Const
     {
+        public const string TABLE = "tab_a61";
         public const string TYPENAME = "РегістриНакопичення.РозрахункиЗПостачальниками";
         public const string FULLNAME = "Розрахунки з постачальниками";
-        public const string TABLE = "tab_a61";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a32", "tab_a44", "tab_a48", "tab_a51", "tab_a83", "tab_a65", ];
 		    public static readonly string[] AllowDocumentSpendType = ["ПоступленняТоварівТаПослуг", "ПрихіднийКасовийОрдер", "РозхіднийКасовийОрдер", "ПоверненняТоварівПостачальнику", "ВведенняЗалишків", "КорегуванняБоргу", ];
         
-        public const string Контрагент = "col_a6";
-        public const string Валюта = "col_a7";
-        public const string Сума = "col_a8";
+        public const string Контрагент = "col_a6"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Валюта = "col_a7"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Сума = "col_a8"; /* Тип даних: numeric -> decimal */
     }
 	
     public class РозрахункиЗПостачальниками_RecordsSet : RegisterAccumulationRecordsSet
@@ -53875,10 +53404,10 @@ WHERE
         
         public const string TABLE = "tab_b43";
         
-        public const string Період = "col_a1";
-        public const string Контрагент = "col_a2";
-        public const string Валюта = "col_a3";
-        public const string Сума = "col_a4";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Контрагент = "col_a2"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Валюта = "col_a3"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Сума = "col_a4"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -53961,12 +53490,12 @@ WHERE
         
         public const string TABLE = "tab_b45";
         
-        public const string Період = "col_a1";
-        public const string Контрагент = "col_a2";
-        public const string Валюта = "col_a3";
-        public const string СумаПрихід = "col_a4";
-        public const string СумаРозхід = "col_a5";
-        public const string СумаЗалишок = "col_a6";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Контрагент = "col_a2"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Валюта = "col_a3"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СумаПрихід = "col_a4"; /* Тип даних: numeric -> decimal */
+        public const string СумаРозхід = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string СумаЗалишок = "col_a6"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -54050,18 +53579,18 @@ WHERE
     #endregion
   
     #region REGISTER "РухКоштів"
-    public static class РухКоштів_Const
+    public class РухКоштів_Const
     {
+        public const string TABLE = "tab_a78";
         public const string TYPENAME = "РегістриНакопичення.РухКоштів";
         public const string FULLNAME = "Рух коштів";
-        public const string TABLE = "tab_a78";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a44", "tab_a48", "tab_a83", ];
 		    public static readonly string[] AllowDocumentSpendType = ["ПрихіднийКасовийОрдер", "РозхіднийКасовийОрдер", "ВведенняЗалишків", ];
         
-        public const string Організація = "col_a1";
-        public const string Каса = "col_a2";
-        public const string Валюта = "col_a3";
-        public const string Сума = "col_a4";
+        public const string Організація = "col_a1"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Каса = "col_a2"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Валюта = "col_a3"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Сума = "col_a4"; /* Тип даних: numeric -> decimal */
     }
 	
     public class РухКоштів_RecordsSet : RegisterAccumulationRecordsSet
@@ -54179,11 +53708,11 @@ WHERE
         
         public const string TABLE = "tab_b46";
         
-        public const string Період = "col_a1";
-        public const string Організація = "col_a2";
-        public const string Каса = "col_a3";
-        public const string Валюта = "col_a4";
-        public const string Сума = "col_a5";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Організація = "col_a2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Каса = "col_a3"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Валюта = "col_a4"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Сума = "col_a5"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -54269,13 +53798,13 @@ WHERE
         
         public const string TABLE = "tab_b48";
         
-        public const string Період = "col_a1";
-        public const string Організація = "col_a2";
-        public const string Каса = "col_a3";
-        public const string Валюта = "col_a4";
-        public const string СумаПрихід = "col_a5";
-        public const string СумаРозхід = "col_a6";
-        public const string СумаЗалишок = "col_a7";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Організація = "col_a2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Каса = "col_a3"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Валюта = "col_a4"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СумаПрихід = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string СумаРозхід = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string СумаЗалишок = "col_a7"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -54367,10 +53896,10 @@ WHERE
         
         public const string TABLE = "tab_a99";
         
-        public const string Організація = "col_a1";
-        public const string Каса = "col_a2";
-        public const string Валюта = "col_a3";
-        public const string Сума = "col_a4";
+        public const string Організація = "col_a1"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Каса = "col_a2"; /* Тип даних: pointer -> Довідники.Каси_Pointer */
+        public const string Валюта = "col_a3"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Сума = "col_a4"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -54448,24 +53977,24 @@ WHERE
     #endregion
   
     #region REGISTER "ПартіїТоварів"
-    public static class ПартіїТоварів_Const
+    public class ПартіїТоварів_Const
     {
+        public const string TABLE = "tab_a79";
         public const string TYPENAME = "РегістриНакопичення.ПартіїТоварів";
         public const string FULLNAME = "Партії товарів";
-        public const string TABLE = "tab_a79";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a32", "tab_a36", "tab_a31", "tab_a51", "tab_a53", "tab_a83", "tab_a94", "tab_b07", "tab_b76", ];
 		    public static readonly string[] AllowDocumentSpendType = ["ПоступленняТоварівТаПослуг", "РеалізаціяТоварівТаПослуг", "ПереміщенняТоварів", "ПоверненняТоварівПостачальнику", "ПоверненняТоварівВідКлієнта", "ВведенняЗалишків", "ПсуванняТоварів", "ВнутрішнєСпоживанняТоварів", "ВиготовленняПродукції", ];
         
-        public const string Організація = "col_a1";
-        public const string ПартіяТоварівКомпозит = "col_a9";
-        public const string Номенклатура = "col_a5";
-        public const string ХарактеристикаНоменклатури = "col_a7";
-        public const string Серія = "col_a8";
-        public const string Склад = "col_a2";
-        public const string Рядок = "col_a6";
-        public const string Кількість = "col_a3";
-        public const string Собівартість = "col_a4";
-        public const string СписанаСобівартість = "col_b5";
+        public const string Організація = "col_a1"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string ПартіяТоварівКомпозит = "col_a9"; /* Тип даних: pointer -> Довідники.ПартіяТоварівКомпозит_Pointer */
+        public const string Номенклатура = "col_a5"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a7"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a8"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Склад = "col_a2"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Рядок = "col_a6"; /* Тип даних: integer -> int */
+        public const string Кількість = "col_a3"; /* Тип даних: numeric -> decimal */
+        public const string Собівартість = "col_a4"; /* Тип даних: numeric -> decimal */
+        public const string СписанаСобівартість = "col_b5"; /* Тип даних: numeric -> decimal */
     }
 	
     public class ПартіїТоварів_RecordsSet : RegisterAccumulationRecordsSet
@@ -54613,16 +54142,16 @@ WHERE
         
         public const string TABLE = "tab_b49";
         
-        public const string Період = "col_a1";
-        public const string Організація = "col_a2";
-        public const string ПартіяТоварівКомпозит = "col_a3";
-        public const string Номенклатура = "col_a4";
-        public const string ХарактеристикаНоменклатури = "col_a5";
-        public const string Серія = "col_a6";
-        public const string Склад = "col_a7";
-        public const string Рядок = "col_b1";
-        public const string Кількість = "col_a8";
-        public const string Собівартість = "col_a9";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Організація = "col_a2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string ПартіяТоварівКомпозит = "col_a3"; /* Тип даних: pointer -> Довідники.ПартіяТоварівКомпозит_Pointer */
+        public const string Номенклатура = "col_a4"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a5"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a6"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Склад = "col_a7"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Рядок = "col_b1"; /* Тип даних: integer -> int */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Собівартість = "col_a9"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -54723,20 +54252,20 @@ WHERE
         
         public const string TABLE = "tab_b25";
         
-        public const string Період = "col_a1";
-        public const string Організація = "col_a2";
-        public const string ПартіяТоварівКомпозит = "col_a3";
-        public const string Номенклатура = "col_a4";
-        public const string ХарактеристикаНоменклатури = "col_a5";
-        public const string Серія = "col_a6";
-        public const string Склад = "col_a7";
-        public const string Рядок = "col_b5";
-        public const string КількістьПрихід = "col_a8";
-        public const string КількістьРозхід = "col_a9";
-        public const string КількістьЗалишок = "col_b1";
-        public const string СобівартістьПрихід = "col_b2";
-        public const string СобівартістьРозхід = "col_b3";
-        public const string СобівартістьЗалишок = "col_b4";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Організація = "col_a2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string ПартіяТоварівКомпозит = "col_a3"; /* Тип даних: pointer -> Довідники.ПартіяТоварівКомпозит_Pointer */
+        public const string Номенклатура = "col_a4"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a5"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a6"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Склад = "col_a7"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Рядок = "col_b5"; /* Тип даних: integer -> int */
+        public const string КількістьПрихід = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string КількістьРозхід = "col_a9"; /* Тип даних: numeric -> decimal */
+        public const string КількістьЗалишок = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string СобівартістьПрихід = "col_b2"; /* Тип даних: numeric -> decimal */
+        public const string СобівартістьРозхід = "col_b3"; /* Тип даних: numeric -> decimal */
+        public const string СобівартістьЗалишок = "col_b4"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -54849,13 +54378,13 @@ WHERE
         
         public const string TABLE = "tab_a62";
         
-        public const string Організація = "col_a1";
-        public const string ПартіяТоварівКомпозит = "col_a2";
-        public const string Номенклатура = "col_a3";
-        public const string ХарактеристикаНоменклатури = "col_a4";
-        public const string Серія = "col_a5";
-        public const string Склад = "col_a6";
-        public const string Кількість = "col_a8";
+        public const string Організація = "col_a1"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string ПартіяТоварівКомпозит = "col_a2"; /* Тип даних: pointer -> Довідники.ПартіяТоварівКомпозит_Pointer */
+        public const string Номенклатура = "col_a3"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a4"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Серія = "col_a5"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string Склад = "col_a6"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -54942,24 +54471,24 @@ WHERE
     #endregion
   
     #region REGISTER "Продажі"
-    public static class Продажі_Const
+    public class Продажі_Const
     {
+        public const string TABLE = "tab_a66";
         public const string TYPENAME = "РегістриНакопичення.Продажі";
         public const string FULLNAME = "Продажі";
-        public const string TABLE = "tab_a66";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a36", "tab_a53", "tab_a81", ];
 		    public static readonly string[] AllowDocumentSpendType = ["РеалізаціяТоварівТаПослуг", "ПоверненняТоварівВідКлієнта", "АктВиконанихРобіт", ];
         
-        public const string Організація = "col_a5";
-        public const string Склад = "col_a6";
-        public const string Контрагент = "col_a7";
-        public const string Договір = "col_b3";
-        public const string Номенклатура = "col_a1";
-        public const string ХарактеристикаНоменклатури = "col_a2";
-        public const string Кількість = "col_a8";
-        public const string Сума = "col_b1";
-        public const string Дохід = "col_a4";
-        public const string Собівартість = "col_a3";
+        public const string Організація = "col_a5"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Склад = "col_a6"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Контрагент = "col_a7"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Договір = "col_b3"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Номенклатура = "col_a1"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a2"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string Дохід = "col_a4"; /* Тип даних: numeric -> decimal */
+        public const string Собівартість = "col_a3"; /* Тип даних: numeric -> decimal */
     }
 	
     public class Продажі_RecordsSet : RegisterAccumulationRecordsSet
@@ -55107,17 +54636,17 @@ WHERE
         
         public const string TABLE = "tab_a70";
         
-        public const string Період = "col_a1";
-        public const string Організація = "col_a2";
-        public const string Склад = "col_a3";
-        public const string Контрагент = "col_a4";
-        public const string Договір = "col_a5";
-        public const string Номенклатура = "col_a6";
-        public const string ХарактеристикаНоменклатури = "col_a7";
-        public const string Кількість = "col_a8";
-        public const string Сума = "col_a9";
-        public const string Дохід = "col_b1";
-        public const string Собівартість = "col_b2";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Організація = "col_a2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Склад = "col_a3"; /* Тип даних: pointer -> Довідники.Склади_Pointer */
+        public const string Контрагент = "col_a4"; /* Тип даних: pointer -> Довідники.Контрагенти_Pointer */
+        public const string Договір = "col_a5"; /* Тип даних: pointer -> Довідники.ДоговориКонтрагентів_Pointer */
+        public const string Номенклатура = "col_a6"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a7"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Кількість = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string Сума = "col_a9"; /* Тип даних: numeric -> decimal */
+        public const string Дохід = "col_b1"; /* Тип даних: numeric -> decimal */
+        public const string Собівартість = "col_b2"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -55216,20 +54745,20 @@ WHERE
     #endregion
   
     #region REGISTER "ТовариВКомірках"
-    public static class ТовариВКомірках_Const
+    public class ТовариВКомірках_Const
     {
+        public const string TABLE = "tab_b01";
         public const string TYPENAME = "РегістриНакопичення.ТовариВКомірках";
         public const string FULLNAME = "Товари в комірках";
-        public const string TABLE = "tab_b01";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_a64", "tab_b09", "tab_b27", ];
 		    public static readonly string[] AllowDocumentSpendType = ["РозміщенняТоварівНаСкладі", "ПереміщенняТоварівНаСкладі", "ЗбіркаТоварівНаСкладі", ];
         
-        public const string Номенклатура = "col_a1";
-        public const string ХарактеристикаНоменклатури = "col_a2";
-        public const string Пакування = "col_a3";
-        public const string Комірка = "col_a4";
-        public const string Серія = "col_a5";
-        public const string ВНаявності = "col_a6";
+        public const string Номенклатура = "col_a1"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a2"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_a3"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Комірка = "col_a4"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Pointer */
+        public const string Серія = "col_a5"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string ВНаявності = "col_a6"; /* Тип даних: numeric -> decimal */
     }
 	
     public class ТовариВКомірках_RecordsSet : RegisterAccumulationRecordsSet
@@ -55361,15 +54890,15 @@ WHERE
         
         public const string TABLE = "tab_b33";
         
-        public const string Період = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Пакування = "col_a4";
-        public const string Комірка = "col_a5";
-        public const string Серія = "col_a6";
-        public const string ВНаявностіПрихід = "col_a7";
-        public const string ВНаявностіРозхід = "col_a8";
-        public const string ВНаявностіЗалишок = "col_a9";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_a4"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Комірка = "col_a5"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Pointer */
+        public const string Серія = "col_a6"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string ВНаявностіПрихід = "col_a7"; /* Тип даних: numeric -> decimal */
+        public const string ВНаявностіРозхід = "col_a8"; /* Тип даних: numeric -> decimal */
+        public const string ВНаявностіЗалишок = "col_a9"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -55467,13 +54996,13 @@ WHERE
         
         public const string TABLE = "tab_b05";
         
-        public const string Період = "col_a1";
-        public const string Номенклатура = "col_a2";
-        public const string ХарактеристикаНоменклатури = "col_a3";
-        public const string Пакування = "col_a4";
-        public const string Комірка = "col_a5";
-        public const string Серія = "col_a6";
-        public const string ВНаявності = "col_a7";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Номенклатура = "col_a2"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a3"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_a4"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Комірка = "col_a5"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Pointer */
+        public const string Серія = "col_a6"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string ВНаявності = "col_a7"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -55565,12 +55094,12 @@ WHERE
         
         public const string TABLE = "tab_a98";
         
-        public const string Номенклатура = "col_a1";
-        public const string ХарактеристикаНоменклатури = "col_a2";
-        public const string Пакування = "col_a3";
-        public const string Комірка = "col_a4";
-        public const string Серія = "col_a5";
-        public const string ВНаявності = "col_a6";
+        public const string Номенклатура = "col_a1"; /* Тип даних: pointer -> Довідники.Номенклатура_Pointer */
+        public const string ХарактеристикаНоменклатури = "col_a2"; /* Тип даних: pointer -> Довідники.ХарактеристикиНоменклатури_Pointer */
+        public const string Пакування = "col_a3"; /* Тип даних: pointer -> Довідники.ПакуванняОдиниціВиміру_Pointer */
+        public const string Комірка = "col_a4"; /* Тип даних: pointer -> Довідники.СкладськіКомірки_Pointer */
+        public const string Серія = "col_a5"; /* Тип даних: pointer -> Довідники.СеріїНоменклатури_Pointer */
+        public const string ВНаявності = "col_a6"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -55654,18 +55183,18 @@ WHERE
     #endregion
   
     #region REGISTER "РухКоштівККМ"
-    public static class РухКоштівККМ_Const
+    public class РухКоштівККМ_Const
     {
+        public const string TABLE = "tab_b53";
         public const string TYPENAME = "РегістриНакопичення.РухКоштівККМ";
         public const string FULLNAME = "Рух коштів ККМ";
-        public const string TABLE = "tab_b53";
 		    public static readonly string[] AllowDocumentSpendTable = ["tab_b51", ];
 		    public static readonly string[] AllowDocumentSpendType = ["ЧекККМ", ];
         
-        public const string Організація = "col_a1";
-        public const string КасаККМ = "col_a2";
-        public const string Валюта = "col_a3";
-        public const string Сума = "col_a4";
+        public const string Організація = "col_a1"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string КасаККМ = "col_a2"; /* Тип даних: pointer -> Довідники.КасиККМ_Pointer */
+        public const string Валюта = "col_a3"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Сума = "col_a4"; /* Тип даних: numeric -> decimal */
     }
 	
     public class РухКоштівККМ_RecordsSet : RegisterAccumulationRecordsSet
@@ -55783,10 +55312,10 @@ WHERE
         
         public const string TABLE = "tab_b56";
         
-        public const string Організація = "col_a1";
-        public const string КасаККМ = "col_a2";
-        public const string Валюта = "col_a3";
-        public const string Сума = "col_a4";
+        public const string Організація = "col_a1"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string КасаККМ = "col_a2"; /* Тип даних: pointer -> Довідники.КасиККМ_Pointer */
+        public const string Валюта = "col_a3"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Сума = "col_a4"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -55869,13 +55398,13 @@ WHERE
         
         public const string TABLE = "tab_b55";
         
-        public const string Період = "col_a1";
-        public const string Організація = "col_a2";
-        public const string КасаККМ = "col_a3";
-        public const string Валюта = "col_a4";
-        public const string СумаПрихід = "col_a5";
-        public const string СумаРозхід = "col_a6";
-        public const string СумаЗалишок = "col_a7";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Організація = "col_a2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string КасаККМ = "col_a3"; /* Тип даних: pointer -> Довідники.КасиККМ_Pointer */
+        public const string Валюта = "col_a4"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string СумаПрихід = "col_a5"; /* Тип даних: numeric -> decimal */
+        public const string СумаРозхід = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string СумаЗалишок = "col_a7"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -55967,11 +55496,11 @@ WHERE
         
         public const string TABLE = "tab_b54";
         
-        public const string Період = "col_a1";
-        public const string Організація = "col_a2";
-        public const string КасаККМ = "col_a3";
-        public const string Валюта = "col_a4";
-        public const string Сума = "col_a5";
+        public const string Період = "col_a1"; /* Тип даних: date -> DateTime */
+        public const string Організація = "col_a2"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string КасаККМ = "col_a3"; /* Тип даних: pointer -> Довідники.КасиККМ_Pointer */
+        public const string Валюта = "col_a4"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Сума = "col_a5"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()
@@ -56052,36 +55581,36 @@ WHERE
     #endregion
   
     #region REGISTER "БухгалтерськіОперації"
-    public static class БухгалтерськіОперації_Const
+    public class БухгалтерськіОперації_Const
     {
+        public const string TABLE = "general_ledger_entries";
         public const string TYPENAME = "РегістриНакопичення.БухгалтерськіОперації";
         public const string FULLNAME = "Бухгалтерські операції";
-        public const string TABLE = "general_ledger_entries";
 		    public static readonly string[] AllowDocumentSpendTable = ["acc_operations", "tab_b72", "tab_b73", "tab_b74", "tab_b75", "tab_b76", "tab_b77", "tab_b79", "tab_b80", "tab_b81", "tab_b82", "tab_b83", "tab_b84", "tab_b85", "tab_b86", "tab_b87", "tab_b88", "tab_b89", "tab_b90", "tab_b91", "tab_b92", "tab_b93", "tab_b94", "tab_b95", "tab_b96", "tab_b97", "tab_b98", "tab_b99", "tab_c01", "tab_c02", "tab_c03", "tab_c04", "tab_c05", "tab_c06", "tab_c07", "tab_c08", "tab_c09", "tab_c10", "tab_c11", "tab_c12", "tab_c13", "tab_c14", "tab_c15", "tab_c16", "tab_c17", "tab_c18", "tab_c19", "tab_c20", "tab_c21", "tab_c22", "tab_c23", "tab_c24", ];
 		    public static readonly string[] AllowDocumentSpendType = ["БухгалтерськаОперація", "АвансовийЗвіт", "Амортизація", "ВизначенняФінансовогоРезультату", "ВиплатаЗаробітноїПлати", "ВиготовленняПродукції", "Додаток1ДоПодатковоїНакладної", "ЗаписКнигиПридбання", "ЗмінаПараметрівОсновнихЗасобів", "ЗвітКомісіонераПроПродажТоварів", "ЗвітКомітентуПроПродажТоварів", "КоригуванняНезавершеногоВиробництва", "КоригуванняПДВ", "КоригуванняІншихВитрат", "Модернізація", "Комплектація", "НакладнаВимога", "Наряд", "НарахуванняЗаробітньоїПлати", "ПередачаМатеріалівВЕксплуатацію", "ПереміщенняМатеріалівВЕксплуатації", "ПередачаНематеріальнихАктивів", "ПереміщенняНематеріальнихАктивів", "ПередачаОбладнанняВМонтаж", "ПередачаОсновнихЗасобів", "ПереміщенняОсновнихЗасобів", "ПередачаТоварів", "ПереоцінкаВалюти", "ПереоцінкаОсновнихЗасобів", "ПереоцінкаТоварів", "ПлатіжнеДорученняВхідне", "ПлатіжнеДорученняВихідне", "ПодатковаНакладна", "ПокупкаАбоПродажВалюти", "ПідготовкаДоПередачіОсновнихЗасобів", "ПослугиСторонньоїОрганізації", "ПрибуткуванняМатеріалівЗВиробництва", "ПрибуткуванняТоварівВПереробку", "ПрибуткуванняТоварівЗПереробки", "ПрибуткуванняНезавершеногоВиробництва", "ПрийняттяДоОбліку", "ПоверненняПереданихТоварів", "РемонтОсновнихЗасобів", "РозподілІншихВитрат", "РозрахунокСобівартостіВипуску", "СписанняМатеріалів", "СписанняНезавершеногоВиробництва", "СписанняНематеріальнихАктивів", "СписанняОсновнихЗасобів", "СписанняВитратМайбутніхПеріодів", "СписанняТоварів", "Сторнування", ];
         
-        public const string Рахунок = "account";
-        public const string Аналітика1 = "analysis_1";
-        public const string Аналітика2 = "analysis_2";
-        public const string Аналітика3 = "analysis_3";
-        public const string Валюта = "currency_debit";
-        public const string ВидПроводки = "col_a1";
-        public const string КореспондуючийРахунок = "corresponding_account";
-        public const string КорАналітика1 = "corresponding_analysis_1";
-        public const string КорАналітика2 = "corresponding_analysis_2";
-        public const string КорАналітика3 = "corresponding_analysis_3";
-        public const string Податок = "tax_information";
-        public const string Журнал = "journal";
-        public const string ТипБухОперації = "transaction_type";
-        public const string Сума = "debit";
-        public const string Кількість = "debit_quantity";
-        public const string СумаВВалюті = "currency_debit_amount";
-        public const string СумаПО = "debit_tax";
-        public const string СумаПодатку = "tax_amount";
-        public const string КурсВалюти = "currency_debit_exchange_rate";
-        public const string Коментар = "description";
-        public const string Автор = "author";
-        public const string Організація = "company";
+        public const string Рахунок = "account"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Аналітика1 = "analysis_1"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика2 = "analysis_2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Аналітика3 = "analysis_3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Валюта = "currency_debit"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string ВидПроводки = "col_a1"; /* Тип даних: enum -> Перелічення.ВидиПроводок */
+        public const string КореспондуючийРахунок = "corresponding_account"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string КорАналітика1 = "corresponding_analysis_1"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика2 = "corresponding_analysis_2"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string КорАналітика3 = "corresponding_analysis_3"; /* Тип даних: composite_pointer -> UuidAndText */
+        public const string Податок = "tax_information"; /* Тип даних: pointer -> Довідники.ВидиПодатків_Pointer */
+        public const string Журнал = "journal"; /* Тип даних: pointer -> Довідники.ВидиЖурналів_Pointer */
+        public const string ТипБухОперації = "transaction_type"; /* Тип даних: pointer -> Довідники.ТипиБухОперацій_Pointer */
+        public const string Сума = "debit"; /* Тип даних: numeric -> decimal */
+        public const string Кількість = "debit_quantity"; /* Тип даних: numeric -> decimal */
+        public const string СумаВВалюті = "currency_debit_amount"; /* Тип даних: numeric -> decimal */
+        public const string СумаПО = "debit_tax"; /* Тип даних: numeric -> decimal */
+        public const string СумаПодатку = "tax_amount"; /* Тип даних: numeric -> decimal */
+        public const string КурсВалюти = "currency_debit_exchange_rate"; /* Тип даних: numeric -> decimal */
+        public const string Коментар = "description"; /* Тип даних: string -> string */
+        public const string Автор = "author"; /* Тип даних: pointer -> Довідники.Користувачі_Pointer */
+        public const string Організація = "company"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
     }
 	
     public class БухгалтерськіОперації_RecordsSet : RegisterAccumulationRecordsSet
@@ -56297,12 +55826,12 @@ WHERE
         
         public const string TABLE = "tab_c42";
         
-        public const string Період = "col_a2";
-        public const string Організація = "col_a3";
-        public const string Рахунок = "col_a4";
-        public const string Валюта = "col_a5";
-        public const string Дебет = "col_a6";
-        public const string Кредит = "col_a7";
+        public const string Період = "col_a2"; /* Тип даних: date -> DateTime */
+        public const string Організація = "col_a3"; /* Тип даних: pointer -> Довідники.Організації_Pointer */
+        public const string Рахунок = "col_a4"; /* Тип даних: pointer -> Довідники.ПланРахунків_Pointer */
+        public const string Валюта = "col_a5"; /* Тип даних: pointer -> Довідники.Валюти_Pointer */
+        public const string Дебет = "col_a6"; /* Тип даних: numeric -> decimal */
+        public const string Кредит = "col_a7"; /* Тип даних: numeric -> decimal */
         public List<Record> Records { get; set; } = [];
     
         public async Task Read()

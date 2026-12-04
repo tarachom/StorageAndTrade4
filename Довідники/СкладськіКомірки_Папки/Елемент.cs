@@ -8,6 +8,8 @@ using Gtk;
 using InterfaceGtk4;
 
 using GeneratedCode.Довідники;
+using Функції = StorageAndTrade.СкладськіКомірки_Папки_Функції;
+using AccountingSoftware;
 
 namespace StorageAndTrade;
 
@@ -129,5 +131,10 @@ partial class СкладськіКомірки_Папки_Елемент : Direc
             ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
         }
         return isSaved;
+    }
+
+    protected override async Task InJournal(UniqueID uniqueID)
+    {
+        await Функції.OpenPageList(uniqueID);
     }
 }

@@ -308,6 +308,7 @@ partial class КорегуванняБоргу_ТабличнаЧастина_П
 
     Task ПісляДодаванняНового(ItemRow row)
     {
+        row.ВидПроводки = ВидиПроводок.Дебет;
         return Task.CompletedTask;
     }
 

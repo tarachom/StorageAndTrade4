@@ -307,6 +307,7 @@ partial class РеалізаціяТоварівТаПослуг_Табличн�
 
     Task ПісляДодаванняНового(ItemRow row)
     {
+        row.ВидПроводки = ВидиПроводок.Дебет;
         return Task.CompletedTask;
     }
 
