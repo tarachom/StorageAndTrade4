@@ -37,8 +37,16 @@ public partial class Контрагенти_Папки_PointerControl : PointerC
     }
 
     
+    /// <summary>
+    /// Відкрита папка. Використовується при загрузці дерева щоб приховати вітку
+    /// </summary>
+    public UniqueID? OpenFolder { get; set; } = null;
 
-    public ConfigurationDirectories.HierarchicalContentType? AllowedContentSelection { get; set; }
+    /// <summary>
+    /// Дозволений тип вмісту для ієрархічних довідників
+    /// </summary>
+    public ConfigurationDirectories.HierarchicalContentType? AllowedContentSelection { get; set; } = null;
+    
 
     protected override async void OpenSelect(Button button, EventArgs args)
     {
@@ -51,14 +59,14 @@ public partial class Контрагенти_Папки_PointerControl : PointerC
         Контрагенти_Папки_ШвидкийВибір page = Контрагенти_Папки_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DirectoryPointerItem = Pointer.UniqueID;
-        page.AllowedContentSelection = AllowedContentSelection;
-        page.OpenFolder = OpenFolder;
-        page.CallBack_OnSelectPointer = selectPointer =>
+        page.CallBack_OnSelectPointer = x =>
         {
-            Pointer = new Контрагенти_Папки_Pointer(selectPointer);
+            Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
-
+        
+        page.OpenFolder = OpenFolder;
+        page.AllowedContentSelection = AllowedContentSelection;
         
         popover.SetChild(page);
         popover.Show();
@@ -68,7 +76,7 @@ public partial class Контрагенти_Папки_PointerControl : PointerC
 
     protected override void OnClear(Button button, EventArgs args)
     {
-        Pointer = new Контрагенти_Папки_Pointer();
+        Pointer = new();
         AfterSelectFunc?.Invoke();
         AfterClearFunc?.Invoke();
     }

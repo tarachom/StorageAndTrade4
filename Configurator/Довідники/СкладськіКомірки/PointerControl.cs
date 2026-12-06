@@ -40,8 +40,6 @@ public partial class СкладськіКомірки_PointerControl : PointerCo
     public СкладськіПриміщення_Pointer Власник { get; set; } = new СкладськіПриміщення_Pointer();
     
 
-    public ConfigurationDirectories.HierarchicalContentType? AllowedContentSelection { get; set; }
-
     protected override async void OpenSelect(Button button, EventArgs args)
     {
         Popover popover = Popover.New();
@@ -53,14 +51,11 @@ public partial class СкладськіКомірки_PointerControl : PointerCo
         СкладськіКомірки_ШвидкийВибір page = СкладськіКомірки_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DirectoryPointerItem = Pointer.UniqueID;
-        page.AllowedContentSelection = AllowedContentSelection;
-        page.OpenFolder = OpenFolder;
-        page.CallBack_OnSelectPointer = selectPointer =>
+        page.CallBack_OnSelectPointer = x =>
         {
-            Pointer = new СкладськіКомірки_Pointer(selectPointer);
+            Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
-
         
         page.Власник.Pointer = Власник;
         
@@ -72,7 +67,7 @@ public partial class СкладськіКомірки_PointerControl : PointerCo
 
     protected override void OnClear(Button button, EventArgs args)
     {
-        Pointer = new СкладськіКомірки_Pointer();
+        Pointer = new();
         AfterSelectFunc?.Invoke();
         AfterClearFunc?.Invoke();
     }

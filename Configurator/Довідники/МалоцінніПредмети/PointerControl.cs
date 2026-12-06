@@ -38,8 +38,6 @@ public partial class МалоцінніПредмети_PointerControl : Pointer
 
     
 
-    public ConfigurationDirectories.HierarchicalContentType? AllowedContentSelection { get; set; }
-
     protected override async void OpenSelect(Button button, EventArgs args)
     {
         Popover popover = Popover.New();
@@ -51,14 +49,11 @@ public partial class МалоцінніПредмети_PointerControl : Pointer
         МалоцінніПредмети_ШвидкийВибір page = МалоцінніПредмети_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DirectoryPointerItem = Pointer.UniqueID;
-        page.AllowedContentSelection = AllowedContentSelection;
-        page.OpenFolder = OpenFolder;
-        page.CallBack_OnSelectPointer = selectPointer =>
+        page.CallBack_OnSelectPointer = x =>
         {
-            Pointer = new МалоцінніПредмети_Pointer(selectPointer);
+            Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
-
         
         popover.SetChild(page);
         popover.Show();
@@ -68,7 +63,7 @@ public partial class МалоцінніПредмети_PointerControl : Pointer
 
     protected override void OnClear(Button button, EventArgs args)
     {
-        Pointer = new МалоцінніПредмети_Pointer();
+        Pointer = new();
         AfterSelectFunc?.Invoke();
         AfterClearFunc?.Invoke();
     }

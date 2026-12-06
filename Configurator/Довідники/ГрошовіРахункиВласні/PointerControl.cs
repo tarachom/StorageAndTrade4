@@ -38,8 +38,6 @@ public partial class ГрошовіРахункиВласні_PointerControl : P
 
     
 
-    public ConfigurationDirectories.HierarchicalContentType? AllowedContentSelection { get; set; }
-
     protected override async void OpenSelect(Button button, EventArgs args)
     {
         Popover popover = Popover.New();
@@ -51,14 +49,11 @@ public partial class ГрошовіРахункиВласні_PointerControl : P
         ГрошовіРахункиВласні_ШвидкийВибір page = ГрошовіРахункиВласні_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DirectoryPointerItem = Pointer.UniqueID;
-        page.AllowedContentSelection = AllowedContentSelection;
-        page.OpenFolder = OpenFolder;
-        page.CallBack_OnSelectPointer = selectPointer =>
+        page.CallBack_OnSelectPointer = x =>
         {
-            Pointer = new ГрошовіРахункиВласні_Pointer(selectPointer);
+            Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
-
         
         popover.SetChild(page);
         popover.Show();
@@ -68,7 +63,7 @@ public partial class ГрошовіРахункиВласні_PointerControl : P
 
     protected override void OnClear(Button button, EventArgs args)
     {
-        Pointer = new ГрошовіРахункиВласні_Pointer();
+        Pointer = new();
         AfterSelectFunc?.Invoke();
         AfterClearFunc?.Invoke();
     }

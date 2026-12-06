@@ -40,8 +40,6 @@ public partial class ЗбереженіЗвіти_PointerControl : PointerContro
     public Користувачі_Pointer Власник { get; set; } = new Користувачі_Pointer();
     
 
-    public ConfigurationDirectories.HierarchicalContentType? AllowedContentSelection { get; set; }
-
     protected override async void OpenSelect(Button button, EventArgs args)
     {
         Popover popover = Popover.New();
@@ -53,14 +51,11 @@ public partial class ЗбереженіЗвіти_PointerControl : PointerContro
         ЗбереженіЗвіти_ШвидкийВибір page = ЗбереженіЗвіти_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DirectoryPointerItem = Pointer.UniqueID;
-        page.AllowedContentSelection = AllowedContentSelection;
-        page.OpenFolder = OpenFolder;
-        page.CallBack_OnSelectPointer = selectPointer =>
+        page.CallBack_OnSelectPointer = x =>
         {
-            Pointer = new ЗбереженіЗвіти_Pointer(selectPointer);
+            Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
-
         
         page.Власник.Pointer = Власник;
         
@@ -72,7 +67,7 @@ public partial class ЗбереженіЗвіти_PointerControl : PointerContro
 
     protected override void OnClear(Button button, EventArgs args)
     {
-        Pointer = new ЗбереженіЗвіти_Pointer();
+        Pointer = new();
         AfterSelectFunc?.Invoke();
         AfterClearFunc?.Invoke();
     }

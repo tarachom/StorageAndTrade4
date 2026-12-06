@@ -11,33 +11,12 @@ using GeneratedCode.Довідники;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<PointerControl>("PlanRakhunkiv_PointerControl")]
-public partial class ПланРахунків_PointerControl : PointerControl
+[GObject.Subclass<A_ПланРахунків_PointerControl>("PlanRakhunkiv_PointerControl")]
+public partial class ПланРахунків_PointerControl : A_ПланРахунків_PointerControl
 {
     public static ПланРахунків_PointerControl New() => NewWithProperties([]);
 
-    event EventHandler<ПланРахунків_Pointer>? PointerChanged;
-
-    partial void Initialize()
-    {
-        WidthPresentation = 300;
-        Caption = $"{ПланРахунків_Const.FULLNAME}:";
-        PointerChanged += async (_, pointer) => Presentation = !pointer.IsEmpty() ? await pointer.GetPresentation() : "";
-    }
-
-    ПланРахунків_Pointer pointer = new();
-    public ПланРахунків_Pointer Pointer
-    {
-        get => pointer;
-        set
-        {
-            pointer = value;
-            PointerChanged?.Invoke(null, pointer);
-        }
-    }
-
     public List<Where>? WhereList { get; set; }
-    public ConfigurationDirectories.HierarchicalContentType? AllowedContentSelection { get; set; }
 
     protected override async void OpenSelect(Button button, EventArgs args)
     {
@@ -51,25 +30,18 @@ public partial class ПланРахунків_PointerControl : PointerControl
         page.WhereList = WhereList;
         page.PopoverParent = popover;
         page.DirectoryPointerItem = Pointer.UniqueID;
-        page.AllowedContentSelection = AllowedContentSelection;
-        page.OpenFolder = OpenFolder;
-        page.CallBack_OnSelectPointer = selectPointer =>
+        page.CallBack_OnSelectPointer = x =>
         {
-            Pointer = new ПланРахунків_Pointer(selectPointer);
+            Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
-
-
+        
+        page.OpenFolder = OpenFolder;
+        page.AllowedContentSelection = AllowedContentSelection;
+        
         popover.SetChild(page);
         popover.Show();
 
         await page.SetValue();
-    }
-
-    protected override void OnClear(Button button, EventArgs args)
-    {
-        Pointer = new ПланРахунків_Pointer();
-        AfterSelectFunc?.Invoke();
-        AfterClearFunc?.Invoke();
     }
 }

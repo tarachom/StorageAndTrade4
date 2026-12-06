@@ -40,8 +40,6 @@ public partial class ДоговориКонтрагентів_PointerControl : P
     public Контрагенти_Pointer Власник { get; set; } = new Контрагенти_Pointer();
     
 
-    public ConfigurationDirectories.HierarchicalContentType? AllowedContentSelection { get; set; }
-
     protected override async void OpenSelect(Button button, EventArgs args)
     {
         Popover popover = Popover.New();
@@ -53,14 +51,11 @@ public partial class ДоговориКонтрагентів_PointerControl : P
         ДоговориКонтрагентів_ШвидкийВибір page = ДоговориКонтрагентів_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DirectoryPointerItem = Pointer.UniqueID;
-        page.AllowedContentSelection = AllowedContentSelection;
-        page.OpenFolder = OpenFolder;
-        page.CallBack_OnSelectPointer = selectPointer =>
+        page.CallBack_OnSelectPointer = x =>
         {
-            Pointer = new ДоговориКонтрагентів_Pointer(selectPointer);
+            Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
-
         
         page.Власник.Pointer = Власник;
         
@@ -72,7 +67,7 @@ public partial class ДоговориКонтрагентів_PointerControl : P
 
     protected override void OnClear(Button button, EventArgs args)
     {
-        Pointer = new ДоговориКонтрагентів_Pointer();
+        Pointer = new();
         AfterSelectFunc?.Invoke();
         AfterClearFunc?.Invoke();
     }

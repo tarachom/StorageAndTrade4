@@ -12,30 +12,10 @@ using GeneratedCode.РегістриНакопичення;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<PointerTablePartCell>("PartiiaTovarivKompozyt_PointerTablePartCell")]
-public partial class ПартіяТоварівКомпозит_PointerTablePartCell : PointerTablePartCell
+[GObject.Subclass<A_ПартіяТоварівКомпозит_PointerTablePartCell>("PartiiaTovarivKompozyt_PointerTablePartCell")]
+public partial class ПартіяТоварівКомпозит_PointerTablePartCell : A_ПартіяТоварівКомпозит_PointerTablePartCell
 {
     public static ПартіяТоварівКомпозит_PointerTablePartCell New() => NewWithProperties([]);
-
-    ПартіяТоварівКомпозит_Pointer pointer = new();
-    public ПартіяТоварівКомпозит_Pointer Pointer
-    {
-        get => pointer;
-        set
-        {
-            pointer = value;
-            Presentation = pointer.Name;
-        }
-    }
-
-    public async Task GetPresentation() => Presentation = !pointer.IsEmpty() ? await pointer.GetPresentation() : "";
-
-    async Task PointerChange(UniqueID? p)
-    {
-        Pointer = new ПартіяТоварівКомпозит_Pointer(p ?? new UniqueID());
-        await GetPresentation();
-        OnSelect?.Invoke();
-    }
 
     public Номенклатура_Pointer? НоменклатураВідбір { get; set; } = null;
     public ХарактеристикиНоменклатури_Pointer? ХарактеристикиНоменклатуриВідбір { get; set; } = null;
@@ -51,7 +31,7 @@ public partial class ПартіяТоварівКомпозит_PointerTablePart
         ПартіяТоварівКомпозит_ШвидкийВибір page = ПартіяТоварівКомпозит_ШвидкийВибір.New();
         page.PopoverParent = popover;
 
-        page.DirectoryPointerItem = pointer.UniqueID;
+        page.DirectoryPointerItem = Pointer.UniqueID;
         page.CallBack_OnSelectPointer = async p =>
         {
             await PointerChange(p);
@@ -94,12 +74,5 @@ WHERE
         popover.Show();
 
         await page.SetValue();
-    }
-
-    protected override async void Clear()
-    {
-        await PointerChange(null);
-        AfterSelectFunc?.Invoke();
-        AfterClearFunc?.Invoke();
     }
 }

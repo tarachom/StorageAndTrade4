@@ -46,13 +46,13 @@ class Program
         //Підключення бібліотек (тільки для Windows)
         FunctionForNativeMethods.SetMsysDirectory();
 
-        BasicApp.OnActivate += (app, _) =>
+        BasicApp.OnActivate += (_, _) =>
         {
             var window = FormConfigurationSelection.New();
             window.Show();
         };
 
-        BasicApp.OnShutdown += (app, args) => { };
+        BasicApp.OnShutdown += (_, _) => { };
 
         //Підключення стилів та тем
         FunctionForStyle.LoadDefault();
