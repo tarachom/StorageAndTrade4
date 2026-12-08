@@ -43,7 +43,7 @@ static class ПланРахунків_Triggers
                 ПланРахунків_Select select = new();
                 select.QuerySelect.Where.AddRange([
                     new(ПланРахунків_Const.Родич, Comparison.EQ, ДовідникОбєкт.UniqueID.UGuid),
-                    new(ПланРахунків_Const.DELETION_LABEL, Comparison.NOT, true)
+                    new(DirectoryConst.DELETION_LABEL, Comparison.NOT, true)
                 ]);
                 await select.Select();
                 while (select.MoveNext())

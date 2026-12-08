@@ -1,61 +1,24 @@
 
-/*
-        ПартіяТоварівКомпозит_Елемент.cs
-        Елемент
-*/
-
 using Gtk;
 using InterfaceGtk4;
+using AccountingSoftware;
 
 using GeneratedCode.Довідники;
+using GeneratedCode.Документи;
 using GeneratedCode.Перелічення;
 using Функції = StorageAndTrade.ПартіяТоварівКомпозит_Функції;
-using AccountingSoftware;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DirectoryFormElement>("Element_tD9zKdrSUESFtGALCHPudw")]
-partial class ПартіяТоварівКомпозит_Елемент : DirectoryFormElement
+[GObject.Subclass<A_ПартіяТоварівКомпозит_Елемент>("PartiiaTovarivKompozyt_Element")]
+public partial class ПартіяТоварівКомпозит_Елемент : A_ПартіяТоварівКомпозит_Елемент
 {
-    public ПартіяТоварівКомпозит_Object Елемент { get; init; } = new();
-
-    #region Fields
-    Entry Назва = Entry.New();
-    DateTimeControl Дата = DateTimeControl.New();
-    DropDownControl ТипДокументу = DropDownControl.New();
-    ПоступленняТоварівТаПослуг_PointerControl ПоступленняТоварівТаПослуг = ПоступленняТоварівТаПослуг_PointerControl.New();
-    ВведенняЗалишків_PointerControl ВведенняЗалишків = ВведенняЗалишків_PointerControl.New();
-
-    #endregion
-
-    #region TabularParts
-
-    #endregion
-
-    partial void Initialize()
-    {
-        Element = Елемент;
-
-        // Назва:
-        Назва.WidthRequest = 300;
-
-        // ТипДокументу:
-        ТипДокументу.Fill(ПсевдонімиПерелічення.ТипДокументуПартіяТоварівКомпозит_Dict());
-
-        // ПоступленняТоварівТаПослуг:
-        ПоступленняТоварівТаПослуг.Caption = "Поступлення товарів та послуг";
-        ПоступленняТоварівТаПослуг.WidthPresentation = 300;
-
-        // ВведенняЗалишків:
-        ВведенняЗалишків.Caption = "Введення залишків";
-        ВведенняЗалишків.WidthPresentation = 300;
-    }
+    partial void Initialize() { }
 
     public static ПартіяТоварівКомпозит_Елемент New()
     {
         ПартіяТоварівКомпозит_Елемент element = NewWithProperties([]);
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return element;
     }
 
@@ -67,6 +30,7 @@ partial class ПартіяТоварівКомпозит_Елемент : Direct
     {
         Append(Interface.MainBox);
         CreateStart(Interface.TopStartBox);
+
     }
 
     void CreateStart(Box vBox)
@@ -85,51 +49,12 @@ partial class ПартіяТоварівКомпозит_Елемент : Direct
 
         // ВведенняЗалишків
         CreateField(vBox, null, ВведенняЗалишків);
+
+        // ВиготовленняПродукції
+        CreateField(vBox, null, ВиготовленняПродукції);
     }
 
     #endregion
 
-    #region Присвоєння / зчитування значень
-
-    public override async Task AssignValue()
-    {
-        Назва.SetText(Елемент.Назва);
-        Дата.Value = Елемент.Дата;
-        ТипДокументу.Value = Елемент.ТипДокументу.ToString();
-        ПоступленняТоварівТаПослуг.Pointer = Елемент.ПоступленняТоварівТаПослуг;
-        ВведенняЗалишків.Pointer = Елемент.ВведенняЗалишків;
-    }
-
-    protected override void GetValue()
-    {
-        Елемент.Назва = Назва.GetText();
-        Елемент.Дата = Дата.Value;
-        Елемент.ТипДокументу = ПсевдонімиПерелічення.ТипДокументуПартіяТоварівКомпозит_FindByName(ТипДокументу.Value);
-        Елемент.ПоступленняТоварівТаПослуг = ПоступленняТоварівТаПослуг.Pointer;
-        Елемент.ВведенняЗалишків = ВведенняЗалишків.Pointer;
-    }
-
-    #endregion
-
-    protected override async Task<bool> Save()
-    {
-        bool isSaved = false;
-        try
-        {
-            if (await Елемент.Save())
-            {
-                isSaved = true;
-            }
-        }
-        catch (Exception ex)
-        {
-            ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
-        }
-        return isSaved;
-    }
-
-    protected override async Task InJournal(UniqueID uniqueID)
-    {
-        await Функції.OpenPageList(uniqueID);
-    }
+    protected override async Task<bool> Save() => true; //Заборона зберігання
 }

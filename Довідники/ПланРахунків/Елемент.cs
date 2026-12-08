@@ -1,62 +1,26 @@
-
-/*
-        ПланРахунків_Елемент.cs
-        Елемент
-*/
-
 using Gtk;
 using InterfaceGtk4;
 using AccountingSoftware;
 
 using GeneratedCode.Довідники;
+using GeneratedCode.Документи;
+using GeneratedCode.Перелічення;
 using Функції = StorageAndTrade.ПланРахунків_Функції;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DirectoryFormElement>("Element_iEP5X7rPMEuR2U0CC77uwQ")]
-partial class ПланРахунків_Елемент : DirectoryFormElement
+[GObject.Subclass<A_ПланРахунків_Елемент>("PlanRakhunkiv_Element")]
+public partial class ПланРахунків_Елемент : A_ПланРахунків_Елемент
 {
-    public ПланРахунків_Object Елемент { get; init; } = new();
-
-    public ПланРахунків_Pointer РодичДляНового { get; set; } = new();
-
-    #region Fields
-    Entry Код = Entry.New();
-    Entry Назва = Entry.New();
-    ПланРахунків_PointerControl Родич = ПланРахунків_PointerControl.New();
-    Label ЦеГрупаНазва = Label.New("");
-    Switch ЦеГрупа = Switch.New();
-    CheckButton Сумовий = CheckButton.NewWithLabel("Сумовий");
-    CheckButton Кількісний = CheckButton.NewWithLabel("Кількісний");
-    CheckButton Валютний = CheckButton.NewWithLabel("Валютний");
-    CheckButton Забалансовий = CheckButton.NewWithLabel("Забалансовий");
-    Entry Субконто1 = Entry.New();
-    Entry Субконто2 = Entry.New();
-    Entry Субконто3 = Entry.New();
-    IntegerControl Клас = IntegerControl.New();
-
-    #endregion
-
-    #region TabularParts
-
-    #endregion
+    Label ЦеГрупа_Назва = Label.New("");
+    new Switch ЦеГрупа = Switch.New(); //Переписується вже існючий реквізит новим - CheckButton ЦеГрупа = CheckButton.NewWithLabel("ЦеГрупа");
 
     partial void Initialize()
     {
-        Element = Елемент;
-
         // ЦеГрупа
-        CreateField(CreateField(HBoxTop, null, ЦеГрупаНазва), null, ЦеГрупа, Align.Start, true);
+        CreateField(CreateField(HBoxTop, null, ЦеГрупа_Назва), null, ЦеГрупа, Align.Start, true);
 
-        // Код:
-        Код.WidthRequest = 100;
-
-        // Назва:
-        Назва.WidthRequest = 500;
-
-        // Родич:
-        Родич.Caption = "Група";
-        Родич.WidthPresentation = 300;
+        //Вибирати тільки папки
         Родич.AllowedContentSelection = ConfigurationDirectories.HierarchicalContentType.Folders;
 
         // ЦеГрупа
@@ -66,22 +30,12 @@ partial class ПланРахунків_Елемент : DirectoryFormElement
             ВстановитиДоступністьПолів();
             return false;
         };
-
-        //Субконто1
-        Субконто1.WidthRequest = 500;
-
-        //Субконто2
-        Субконто2.WidthRequest = 500;
-
-        //Субконто3
-        Субконто3.WidthRequest = 500;
     }
 
     public static ПланРахунків_Елемент New()
     {
         ПланРахунків_Елемент element = NewWithProperties([]);
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return element;
     }
 
@@ -145,12 +99,10 @@ partial class ПланРахунків_Елемент : DirectoryFormElement
 
     #endregion
 
-    #region Присвоєння / зчитування значень
-
     void ВстановитиДоступністьПолів()
     {
         bool visible = ЦеГрупа.Active;
-        ЦеГрупаНазва.SetText("Це " + (visible ? "група" : "елемент"));
+        ЦеГрупа_Назва.SetText("Це " + (visible ? "група" : "елемент"));
 
         Сумовий.Sensitive = !visible;
         Кількісний.Sensitive = !visible;
@@ -161,70 +113,15 @@ partial class ПланРахунків_Елемент : DirectoryFormElement
         Субконто3.Sensitive = !visible;
     }
 
-    public override async Task AssignValue()
+    public override async Task AssignValueEnd()
     {
-        if (IsNew)
-        {
-            Елемент.Родич = РодичДляНового;
-            ЦеГрупа.Sensitive = true;
-        }
-        else
-            Родич.OpenFolder = Елемент.UniqueID;
-
-        Код.SetText(Елемент.Код);
-        Назва.SetText(Елемент.Назва);
-        Родич.Pointer = Елемент.Родич;
+        ЦеГрупа.Sensitive = IsNew;
         ЦеГрупа.Active = Елемент.ЦеГрупа;
-        Сумовий.Active = Елемент.Сумовий;
-        Кількісний.Active = Елемент.Кількісний;
-        Валютний.Active = Елемент.Валютний;
-        Забалансовий.Active = Елемент.Забалансовий;
-        Субконто1.SetText(Елемент.Субконто1);
-        Субконто2.SetText(Елемент.Субконто2);
-        Субконто3.SetText(Елемент.Субконто3);
-        Клас.Value = Елемент.Клас;
-
         ВстановитиДоступністьПолів();
     }
 
-    protected override void GetValue()
+    public override async void GetValueEnd()
     {
-        Елемент.Код = Код.GetText();
-        Елемент.Назва = Назва.GetText();
-        Елемент.Родич = Родич.Pointer;
         Елемент.ЦеГрупа = ЦеГрупа.Active;
-        Елемент.Сумовий = Сумовий.Active;
-        Елемент.Кількісний = Кількісний.Active;
-        Елемент.Валютний = Валютний.Active;
-        Елемент.Забалансовий = Забалансовий.Active;
-        Елемент.Субконто1 = Субконто1.GetText();
-        Елемент.Субконто2 = Субконто2.GetText();
-        Елемент.Субконто3 = Субконто3.GetText();
-        Елемент.Клас = Клас.Value;
-    }
-
-    #endregion
-
-    protected override async Task<bool> Save()
-    {
-        bool isSaved = false;
-        try
-        {
-            if (await Елемент.Save())
-            {
-
-                isSaved = true;
-            }
-        }
-        catch (Exception ex)
-        {
-            ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
-        }
-        return isSaved;
-    }
-
-    protected override async Task InJournal(UniqueID uniqueID)
-    {
-        await Функції.OpenPageList(uniqueID);
     }
 }

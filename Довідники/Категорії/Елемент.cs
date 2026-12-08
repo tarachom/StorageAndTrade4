@@ -1,8 +1,104 @@
+using Gtk;
+using InterfaceGtk4;
+using AccountingSoftware;
 
+using GeneratedCode.Довідники;
+using GeneratedCode.Документи;
+using GeneratedCode.Перелічення;
+using Функції = StorageAndTrade.Категорії_Функції;
+
+namespace StorageAndTrade;
+
+[GObject.Subclass<A_Категорії_Елемент>("Katehorii_Element")]
+public partial class Категорії_Елемент : A_Категорії_Елемент
+{
+    partial void Initialize()
+    {
+        // РахунокОбліку:
+        РахунокОбліку.AllowedContentSelection = ConfigurationDirectories.HierarchicalContentType.Elements;
+        РахунокОбліку.WhereList = [
+            new(ПланРахунків_Const.Код, Comparison.EQ, "20"),
+            new(Comparison.OR, ПланРахунків_Const.Код, Comparison.EQ, "26"),
+            new(Comparison.OR, ПланРахунків_Const.Код, Comparison.EQ, "28")
+        ];
+
+        // РахунокДоходів:
+        РахунокДоходів.AllowedContentSelection = ConfigurationDirectories.HierarchicalContentType.Elements;
+        РахунокДоходів.WhereList = [
+            new(ПланРахунків_Const.Код, Comparison.EQ, "701"),
+            new(Comparison.OR, ПланРахунків_Const.Код, Comparison.EQ, "702"),
+            new(Comparison.OR, ПланРахунків_Const.Код, Comparison.EQ, "703")
+        ];
+
+        // СтаттяДоходів:
+        СтаттяДоходів.AllowedContentSelection = ConfigurationDirectories.HierarchicalContentType.Elements;
+
+        // РахунокВитрат:
+        РахунокВитрат.AllowedContentSelection = ConfigurationDirectories.HierarchicalContentType.Elements;
+        РахунокВитрат.WhereList = [
+            new(ПланРахунків_Const.Код, Comparison.EQ, "901"),
+            new(Comparison.OR, ПланРахунків_Const.Код, Comparison.EQ, "902"),
+            new(Comparison.OR, ПланРахунків_Const.Код, Comparison.EQ, "903")
+        ];
+
+        // СтаттяВитрат:
+        СтаттяВитрат.AllowedContentSelection = ConfigurationDirectories.HierarchicalContentType.Elements;
+    }
+
+    public static Категорії_Елемент New()
+    {
+        Категорії_Елемент element = NewWithProperties([]);
+        element.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return element;
+    }
+
+    #region Interface
+
+    FunctionForInterfaces.DirectoryElementSmall Interface = FunctionForInterfaces.ForDirectorySmall();
+
+    protected override void BuildInterface()
+    {
+        Append(Interface.MainBox);
+        CreateStart(Interface.TopStartBox);
+    }
+
+    void CreateStart(Box vBox)
+    {
+        // Код
+        CreateField(vBox, "Код:", Код);
+
+        // Назва
+        CreateField(vBox, "Назва:", Назва);
+
+        // Родич
+        CreateField(vBox, null, Родич);
+
+        // МетодСписання
+        CreateField(vBox, "Метод списання:", МетодСписання);
+
+        // РахунокОбліку
+        CreateField(vBox, null, РахунокОбліку);
+
+        // РахунокДоходів
+        CreateField(vBox, null, РахунокДоходів);
+
+        // СтаттяДоходів
+        CreateField(vBox, null, СтаттяДоходів);
+
+        // РахунокВитрат
+        CreateField(vBox, null, РахунокВитрат);
+
+        // СтаттяВитрат
+        CreateField(vBox, null, СтаттяВитрат);
+    }
+
+    #endregion
+
+}
 /*
         Категорії_Елемент.cs
         Елемент
-*/
+
 
 using Gtk;
 using InterfaceGtk4;
@@ -204,3 +300,4 @@ partial class Категорії_Елемент : DirectoryFormElement
         await Функції.OpenPageList(uniqueID);
     }
 }
+*/

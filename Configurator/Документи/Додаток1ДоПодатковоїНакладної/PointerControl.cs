@@ -10,19 +10,20 @@ using GeneratedCode.Документи;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<PointerControl>("PointerControl_5gh4EmIo0ucy9EH7ZFsA")]
-public partial class Додаток1ДоПодатковоїНакладної_PointerControl : PointerControl
+[GObject.Subclass<PointerControl>("Dodatok1DoPodatkovoiNakladnoi_PointerControl")]
+public  partial class Додаток1ДоПодатковоїНакладної_PointerControl : PointerControl
 {
+    
+    public static Додаток1ДоПодатковоїНакладної_PointerControl New() => NewWithProperties([]);
+    
     event EventHandler<Додаток1ДоПодатковоїНакладної_Pointer>? PointerChanged;
 
     partial void Initialize()
     {
         WidthPresentation = 300;
         Caption = $"{Додаток1ДоПодатковоїНакладної_Const.FULLNAME}:";
-        PointerChanged += async (_, pointer) => Presentation = pointer != null ? await pointer.GetPresentation() : "";
+        PointerChanged += async (_, pointer) => Presentation = !pointer.IsEmpty() ? await pointer.GetPresentation() : "";
     }
-
-    public static Додаток1ДоПодатковоїНакладної_PointerControl New() => NewWithProperties([]);
 
     Додаток1ДоПодатковоїНакладної_Pointer pointer = new();
     public Додаток1ДоПодатковоїНакладної_Pointer Pointer
@@ -46,9 +47,9 @@ public partial class Додаток1ДоПодатковоїНакладної_P
         Додаток1ДоПодатковоїНакладної_ШвидкийВибір page = Додаток1ДоПодатковоїНакладної_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DocumentPointerItem = Pointer.UniqueID;
-        page.CallBack_OnSelectPointer = selectPointer =>
+        page.CallBack_OnSelectPointer = x =>
         {
-            Pointer = new Додаток1ДоПодатковоїНакладної_Pointer(selectPointer);
+            Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
 
@@ -60,7 +61,7 @@ public partial class Додаток1ДоПодатковоїНакладної_P
 
     protected override void OnClear(Button button, EventArgs args)
     {
-        Pointer = new Додаток1ДоПодатковоїНакладної_Pointer();
+        Pointer = new();
         AfterSelectFunc?.Invoke();
         AfterClearFunc?.Invoke();
     }

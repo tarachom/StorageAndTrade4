@@ -15,7 +15,7 @@ using GeneratedCode.Перелічення;
 namespace StorageAndTrade;
 
 [GObject.Subclass<DirectoryFormTablePart>("FizychniOsoby_TablePart_Kontakty")]
-partial class ФізичніОсоби_ТабличнаЧастина_Контакти : DirectoryFormTablePart
+public partial class ФізичніОсоби_ТабличнаЧастина_Контакти : DirectoryFormTablePart
 {
     #region Модель даних
     

@@ -16,6 +16,7 @@ public partial class ПланРахунків_PointerControl : A_ПланРах�
 {
     public static ПланРахунків_PointerControl New() => NewWithProperties([]);
 
+    //Відбір
     public List<Where>? WhereList { get; set; }
 
     protected override async void OpenSelect(Button button, EventArgs args)
@@ -27,7 +28,7 @@ public partial class ПланРахунків_PointerControl : A_ПланРах�
         BeforeClickOpenFunc?.Invoke();
 
         ПланРахунків_ШвидкийВибір page = ПланРахунків_ШвидкийВибір.New();
-        page.WhereList = WhereList;
+        page.WhereList = WhereList; //Відбір
         page.PopoverParent = popover;
         page.DirectoryPointerItem = Pointer.UniqueID;
         page.CallBack_OnSelectPointer = x =>
@@ -35,10 +36,10 @@ public partial class ПланРахунків_PointerControl : A_ПланРах�
             Pointer = new(x);
             AfterSelectFunc?.Invoke();
         };
-        
+
         page.OpenFolder = OpenFolder;
         page.AllowedContentSelection = AllowedContentSelection;
-        
+
         popover.SetChild(page);
         popover.Show();
 

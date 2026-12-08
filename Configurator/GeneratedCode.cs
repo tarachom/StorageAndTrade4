@@ -3,7 +3,7 @@
  *
  * Конфігурації ""Зберігання та Торгівля" для України"
  * Автор Тарахомин Юрій Іванович, accounting.org.ua
- * Дата конфігурації: 06.12.2026 21:18:12
+ * Дата конфігурації: 08.12.2026 17:46:17
  *
  *
  * Згенеровано в Конфігураторі 4. Шаблон GeneratedCode.xslt
@@ -10934,10 +10934,12 @@ namespace GeneratedCode.Довідники
     public class ЗбереженіЗвіти_ЗвітСторінка_TablePart : DirectoryTablePart
     {
         public ЗбереженіЗвіти_ЗвітСторінка_TablePart(ЗбереженіЗвіти_Object owner) : base(Config.Kernel, "tab_b15",
-             ["col_a2", "col_a5", "col_a6", "col_a7", "col_a8", "col_a9", "col_b1", "col_b2", "col_b3", "col_b4", "col_b5", "col_b6", "col_b7", "col_b8", "col_b9", "col_c1", "col_c2", "col_c3", "col_c4", "col_c5", "col_c6", "col_c7", "col_c8", "col_c9", "col_d1", "col_d2", "col_d3", "col_d4", "col_d5", "col_d6", "col_d7", "col_d8", "col_d9", ], true)
+             ["col_a2", "col_a5", "col_a6", "col_a7", "col_a8", "col_a9", "col_b1", "col_b2", "col_b3", "col_b4", "col_b5", "col_b6", "col_b7", "col_b8", "col_b9", "col_c1", "col_c2", "col_c3", "col_c4", "col_c5", "col_c6", "col_c7", "col_c8", "col_c9", "col_d1", "col_d2", "col_d3", "col_d4", "col_d5", "col_d6", "col_d7", "col_d8", "col_d9", "col_a1", ], true)
         {
             if (owner == null) throw new Exception("owner null");
             Owner = owner;
+            
+            QuerySelect.Order.Add(НомерРядка, SelectOrder.ASC);
             
         }
 
@@ -10976,6 +10978,7 @@ namespace GeneratedCode.Довідники
         public const string Ь = "col_d7"; /* Тип даних: string -> string */
         public const string Ю = "col_d8"; /* Тип даних: string -> string */
         public const string Я = "col_d9"; /* Тип даних: string -> string */
+        public const string НомерРядка = "col_a1"; /* Тип даних: integer -> int */
 
         public ЗбереженіЗвіти_Object Owner { get; private set; }
         
@@ -10991,6 +10994,12 @@ namespace GeneratedCode.Довідники
             {
               foreach(string field in orderFields)
                 QuerySelect.Order.Add(field, SelectOrder.ASC);
+            }
+            
+            else
+            { 
+              QuerySelect.Order.Add(НомерРядка, SelectOrder.ASC);
+              
             }
             
         }
@@ -11038,6 +11047,7 @@ namespace GeneratedCode.Довідники
                     Ь = fieldValue["col_d7"].ToString() ?? "",
                     Ю = fieldValue["col_d8"].ToString() ?? "",
                     Я = fieldValue["col_d9"].ToString() ?? "",
+                    НомерРядка = (fieldValue["col_a1"] != DBNull.Value) ? (int)fieldValue["col_a1"] : 0,
                     
                 };
                 Records.Add(record);
@@ -11063,8 +11073,12 @@ namespace GeneratedCode.Довідники
                 await base.BaseDelete(Owner.UniqueID);
             
             
+            int sequenceNumber_НомерРядка = 0;
+            
             foreach (Record record in Records)
             {
+                
+                record.НомерРядка = ++sequenceNumber_НомерРядка;
                 
                 Dictionary<string, object> fieldValue = new()
                 {
@@ -11101,6 +11115,7 @@ namespace GeneratedCode.Довідники
                     {"col_d7", record.Ь},
                     {"col_d8", record.Ю},
                     {"col_d9", record.Я},
+                    {"col_a1", record.НомерРядка},
                     
                 };
                 record.UID = await base.BaseSave(record.UID, Owner.UniqueID, fieldValue);
@@ -11158,6 +11173,7 @@ namespace GeneratedCode.Довідники
                     Ь = original.Ь,
                     Ю = original.Ю,
                     Я = original.Я,
+                    НомерРядка = original.НомерРядка,
                     
                 });
             }
@@ -11200,6 +11216,7 @@ namespace GeneratedCode.Довідники
             public string Ь { get; set; } = "";
             public string Ю { get; set; } = "";
             public string Я { get; set; } = "";
+            public int НомерРядка { get; set; } = 0;
             
         }
     }

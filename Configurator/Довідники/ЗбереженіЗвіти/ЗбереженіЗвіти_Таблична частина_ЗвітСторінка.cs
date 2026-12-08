@@ -15,7 +15,7 @@ using GeneratedCode.Перелічення;
 namespace StorageAndTrade;
 
 [GObject.Subclass<DirectoryFormTablePart>("ZberezheniZvity_TablePart_ZvitStorinka")]
-partial class ЗбереженіЗвіти_ТабличнаЧастина_ЗвітСторінка : DirectoryFormTablePart
+public partial class ЗбереженіЗвіти_ТабличнаЧастина_ЗвітСторінка : DirectoryFormTablePart
 {
     #region Модель даних
     
@@ -39,6 +39,23 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
         }
         UniqueID UnigueID_ = new();
         public Action? Сhanged_UnigueID { get; set; } = null;
+
+    
+        /* НомерРядка */
+        public int НомерРядка
+        {
+            get => НомерРядка_;
+            set
+            {
+                if (!НомерРядка_.Equals(value))
+                {
+                    НомерРядка_ = value;
+                    Сhanged_НомерРядка?.Invoke();
+                }
+            }
+        }
+        int НомерРядка_ = 0;
+        public Action? Сhanged_НомерРядка { get; set; } = null;
 
     
         /* А */
@@ -610,6 +627,7 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
         public GObject.Object Copy()
         {
             var row = New();
+            row.НомерРядка = НомерРядка;
             row.А = А;
             row.Б = Б;
             row.В = В;
@@ -654,6 +672,72 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
 
     static Task ПісляДодаванняНового(ItemRow row) => Task.CompletedTask;
     
+    static Task ПісляЗміни_А(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Б(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_В(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Г(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Ґ(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Д(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Е(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Є(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Ж(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_З(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_И(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_І(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Ї(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Й(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_К(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Л(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_М(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Н(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_О(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_П(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Р(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_С(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Т(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_У(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Ф(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Х(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Ц(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Ч(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Ш(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Щ(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Ь(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Ю(ItemRow row) => Task.CompletedTask;
+    
+    static Task ПісляЗміни_Я(ItemRow row) => Task.CompletedTask;
+    
 
     #endregion
 
@@ -682,7 +766,7 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
     protected override void Columns()
     {
         
-        //А
+        //НомерРядка
         {
             SignalListItemFactory factory = SignalListItemFactory.New();
             factory.OnSetup += (_, args) =>
@@ -690,6 +774,8 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
                 if (args.Object is not ListItem listItem) return;
                 var cell = LabelTablePartCell.New();
                 
+                cell.Halign = Align.End;
+                    
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
@@ -698,7 +784,7 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
                 if (listItem.Child is not LabelTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_А = () => cell.SetText(row.А)).Invoke(); //<- Із моделі в комірку 
+                (row.Сhanged_НомерРядка = () => cell.SetText(row.НомерРядка)).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
@@ -707,10 +793,52 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
                 if (listItem.Child is not LabelTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                     
+                row.Сhanged_НомерРядка = null;
+            };
+            ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+            column.Resizable = true;
+            
+            Grid.AppendColumn(column);
+        }
+        
+        //А
+        {
+            SignalListItemFactory factory = SignalListItemFactory.New();
+            factory.OnSetup += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                var cell = TextTablePartCell.New();
+                
+                listItem.Child = cell;
+            };
+            factory.OnBind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
+                
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.А = cell.Value;
+                    await ПісляЗміни_А(row);
+                };
+                (row.Сhanged_А = () => cell.Value = row.А).Invoke(); //<- Із моделі в комірку 
+                    
+            };
+            factory.OnUnbind += (_, args) =>
+            {
+                if (args.Object is not ListItem listItem) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
+                if (listItem.Item is not ItemRow row) return;
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_А = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("А", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -721,29 +849,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Б = () => cell.SetText(row.Б)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Б = cell.Value;
+                    await ПісляЗміни_Б(row);
+                };
+                (row.Сhanged_Б = () => cell.Value = row.Б).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Б = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Б", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -754,29 +891,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_В = () => cell.SetText(row.В)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.В = cell.Value;
+                    await ПісляЗміни_В(row);
+                };
+                (row.Сhanged_В = () => cell.Value = row.В).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_В = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("В", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -787,29 +933,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Г = () => cell.SetText(row.Г)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Г = cell.Value;
+                    await ПісляЗміни_Г(row);
+                };
+                (row.Сhanged_Г = () => cell.Value = row.Г).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Г = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Г", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -820,29 +975,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Ґ = () => cell.SetText(row.Ґ)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Ґ = cell.Value;
+                    await ПісляЗміни_Ґ(row);
+                };
+                (row.Сhanged_Ґ = () => cell.Value = row.Ґ).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Ґ = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Ґ", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -853,29 +1017,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Д = () => cell.SetText(row.Д)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Д = cell.Value;
+                    await ПісляЗміни_Д(row);
+                };
+                (row.Сhanged_Д = () => cell.Value = row.Д).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Д = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Д", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -886,29 +1059,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Е = () => cell.SetText(row.Е)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Е = cell.Value;
+                    await ПісляЗміни_Е(row);
+                };
+                (row.Сhanged_Е = () => cell.Value = row.Е).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Е = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Е", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -919,29 +1101,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Є = () => cell.SetText(row.Є)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Є = cell.Value;
+                    await ПісляЗміни_Є(row);
+                };
+                (row.Сhanged_Є = () => cell.Value = row.Є).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Є = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Є", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -952,29 +1143,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Ж = () => cell.SetText(row.Ж)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Ж = cell.Value;
+                    await ПісляЗміни_Ж(row);
+                };
+                (row.Сhanged_Ж = () => cell.Value = row.Ж).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Ж = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Ж", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -985,29 +1185,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_З = () => cell.SetText(row.З)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.З = cell.Value;
+                    await ПісляЗміни_З(row);
+                };
+                (row.Сhanged_З = () => cell.Value = row.З).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_З = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("З", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1018,29 +1227,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_И = () => cell.SetText(row.И)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.И = cell.Value;
+                    await ПісляЗміни_И(row);
+                };
+                (row.Сhanged_И = () => cell.Value = row.И).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_И = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("И", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1051,29 +1269,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_І = () => cell.SetText(row.І)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.І = cell.Value;
+                    await ПісляЗміни_І(row);
+                };
+                (row.Сhanged_І = () => cell.Value = row.І).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_І = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("І", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1084,29 +1311,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Ї = () => cell.SetText(row.Ї)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Ї = cell.Value;
+                    await ПісляЗміни_Ї(row);
+                };
+                (row.Сhanged_Ї = () => cell.Value = row.Ї).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Ї = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Ї", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1117,29 +1353,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Й = () => cell.SetText(row.Й)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Й = cell.Value;
+                    await ПісляЗміни_Й(row);
+                };
+                (row.Сhanged_Й = () => cell.Value = row.Й).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Й = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Й", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1150,29 +1395,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_К = () => cell.SetText(row.К)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.К = cell.Value;
+                    await ПісляЗміни_К(row);
+                };
+                (row.Сhanged_К = () => cell.Value = row.К).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_К = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("К", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1183,29 +1437,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Л = () => cell.SetText(row.Л)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Л = cell.Value;
+                    await ПісляЗміни_Л(row);
+                };
+                (row.Сhanged_Л = () => cell.Value = row.Л).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Л = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Л", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1216,29 +1479,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_М = () => cell.SetText(row.М)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.М = cell.Value;
+                    await ПісляЗміни_М(row);
+                };
+                (row.Сhanged_М = () => cell.Value = row.М).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_М = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("М", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1249,29 +1521,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Н = () => cell.SetText(row.Н)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Н = cell.Value;
+                    await ПісляЗміни_Н(row);
+                };
+                (row.Сhanged_Н = () => cell.Value = row.Н).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Н = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Н", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1282,29 +1563,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_О = () => cell.SetText(row.О)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.О = cell.Value;
+                    await ПісляЗміни_О(row);
+                };
+                (row.Сhanged_О = () => cell.Value = row.О).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_О = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("О", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1315,29 +1605,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_П = () => cell.SetText(row.П)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.П = cell.Value;
+                    await ПісляЗміни_П(row);
+                };
+                (row.Сhanged_П = () => cell.Value = row.П).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_П = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("П", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1348,29 +1647,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Р = () => cell.SetText(row.Р)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Р = cell.Value;
+                    await ПісляЗміни_Р(row);
+                };
+                (row.Сhanged_Р = () => cell.Value = row.Р).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Р = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Р", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1381,29 +1689,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_С = () => cell.SetText(row.С)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.С = cell.Value;
+                    await ПісляЗміни_С(row);
+                };
+                (row.Сhanged_С = () => cell.Value = row.С).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_С = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("С", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1414,29 +1731,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Т = () => cell.SetText(row.Т)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Т = cell.Value;
+                    await ПісляЗміни_Т(row);
+                };
+                (row.Сhanged_Т = () => cell.Value = row.Т).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Т = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Т", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1447,29 +1773,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_У = () => cell.SetText(row.У)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.У = cell.Value;
+                    await ПісляЗміни_У(row);
+                };
+                (row.Сhanged_У = () => cell.Value = row.У).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_У = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("У", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1480,29 +1815,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Ф = () => cell.SetText(row.Ф)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Ф = cell.Value;
+                    await ПісляЗміни_Ф(row);
+                };
+                (row.Сhanged_Ф = () => cell.Value = row.Ф).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Ф = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Ф", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1513,29 +1857,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Х = () => cell.SetText(row.Х)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Х = cell.Value;
+                    await ПісляЗміни_Х(row);
+                };
+                (row.Сhanged_Х = () => cell.Value = row.Х).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Х = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Х", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1546,29 +1899,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Ц = () => cell.SetText(row.Ц)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Ц = cell.Value;
+                    await ПісляЗміни_Ц(row);
+                };
+                (row.Сhanged_Ц = () => cell.Value = row.Ц).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Ц = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Ц", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1579,29 +1941,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Ч = () => cell.SetText(row.Ч)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Ч = cell.Value;
+                    await ПісляЗміни_Ч(row);
+                };
+                (row.Сhanged_Ч = () => cell.Value = row.Ч).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Ч = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Ч", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1612,29 +1983,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Ш = () => cell.SetText(row.Ш)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Ш = cell.Value;
+                    await ПісляЗміни_Ш(row);
+                };
+                (row.Сhanged_Ш = () => cell.Value = row.Ш).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Ш = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Ш", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1645,29 +2025,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Щ = () => cell.SetText(row.Щ)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Щ = cell.Value;
+                    await ПісляЗміни_Щ(row);
+                };
+                (row.Сhanged_Щ = () => cell.Value = row.Щ).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Щ = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Щ", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1678,29 +2067,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Ь = () => cell.SetText(row.Ь)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Ь = cell.Value;
+                    await ПісляЗміни_Ь(row);
+                };
+                (row.Сhanged_Ь = () => cell.Value = row.Ь).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Ь = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Ь", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1711,29 +2109,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Ю = () => cell.SetText(row.Ю)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Ю = cell.Value;
+                    await ПісляЗміни_Ю(row);
+                };
+                (row.Сhanged_Ю = () => cell.Value = row.Ю).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Ю = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Ю", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1744,29 +2151,38 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
             factory.OnSetup += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                var cell = LabelTablePartCell.New();
+                var cell = TextTablePartCell.New();
                 
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
                 
-                (row.Сhanged_Я = () => cell.SetText(row.Я)).Invoke(); //<- Із моделі в комірку 
+                cell.OnСhanged = async () => //Із комірки в модель ->
+                {
+                    row.Я = cell.Value;
+                    await ПісляЗміни_Я(row);
+                };
+                (row.Сhanged_Я = () => cell.Value = row.Я).Invoke(); //<- Із моделі в комірку 
                     
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
-                if (listItem.Child is not LabelTablePartCell cell) return;
+                if (listItem.Child is not TextTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-                    
+                
+                cell.OnСhanged = null;
+                        
                 row.Сhanged_Я = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Я", factory);
             column.Resizable = true;
+            
+            column.FixedWidth = 100;
             
             Grid.AppendColumn(column);
         }
@@ -1784,6 +2200,7 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
     {
         var row = ItemRow.New();
         row.UniqueID = new(x.UID);
+        row.НомерРядка = x.НомерРядка;
         row.А = x.А;
         row.Б = x.Б;
         row.В = x.В;
@@ -1830,6 +2247,7 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
                 rows.Add(new()
                 {
                     UID = row.UniqueID.UGuid,
+                    НомерРядка = row.НомерРядка,
                     А = row.А,
                     Б = row.Б,
                     В = row.В,
@@ -1874,7 +2292,7 @@ partial class ЗбереженіЗвіти_ТабличнаЧастина_Зві
         if (ЕлементВласник != null) 
         {
             
-            ЕлементВласник.ЗвітСторінка_TablePart.FillJoin([]);
+            ЕлементВласник.ЗвітСторінка_TablePart.FillJoin([ЗбереженіЗвіти_ЗвітСторінка_TablePart.НомерРядка,]);
             await ЕлементВласник.ЗвітСторінка_TablePart.Read();
             
             UpdateStore(ToItemRows(ЕлементВласник.ЗвітСторінка_TablePart.Records));

@@ -15,7 +15,7 @@ using GeneratedCode.Перелічення;
 namespace StorageAndTrade;
 
 [GObject.Subclass<DirectoryFormTablePart>("Kontrahenty_TablePart_Faily")]
-partial class Контрагенти_ТабличнаЧастина_Файли : DirectoryFormTablePart
+public partial class Контрагенти_ТабличнаЧастина_Файли : DirectoryFormTablePart
 {
     #region Модель даних
 

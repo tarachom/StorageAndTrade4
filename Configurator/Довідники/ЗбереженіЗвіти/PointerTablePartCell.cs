@@ -12,10 +12,10 @@ using AccountingSoftware;
 namespace StorageAndTrade;
 
 [GObject.Subclass<PointerTablePartCell>("ZberezheniZvity_PointerTablePartCell")]
-public partial class ЗбереженіЗвіти_PointerTablePartCell : PointerTablePartCell
+public  partial class ЗбереженіЗвіти_PointerTablePartCell : PointerTablePartCell
 {
+    
     public static ЗбереженіЗвіти_PointerTablePartCell New() => NewWithProperties([]);
-
     ЗбереженіЗвіти_Pointer pointer = new();
     public ЗбереженіЗвіти_Pointer Pointer
     {
@@ -29,7 +29,7 @@ public partial class ЗбереженіЗвіти_PointerTablePartCell : Pointer
 
     public async Task GetPresentation() => Presentation = !pointer.IsEmpty() ? await pointer.GetPresentation() : "";
 
-    async Task PointerChange(UniqueID? p)
+    protected async Task PointerChange(UniqueID? p)
     {
         Pointer = new ЗбереженіЗвіти_Pointer(p ?? new UniqueID());
         await GetPresentation();
@@ -52,9 +52,9 @@ public partial class ЗбереженіЗвіти_PointerTablePartCell : Pointer
         page.PopoverParent = popover;
             
         page.DirectoryPointerItem = pointer.UniqueID;
-        page.CallBack_OnSelectPointer = async p => 
+        page.CallBack_OnSelectPointer = async x => 
         {
-            await PointerChange(p);
+            await PointerChange(x);
             AfterSelectFunc?.Invoke();
         };
         

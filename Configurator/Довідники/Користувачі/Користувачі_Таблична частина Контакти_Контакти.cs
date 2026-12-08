@@ -15,7 +15,7 @@ using GeneratedCode.Перелічення;
 namespace StorageAndTrade;
 
 [GObject.Subclass<DirectoryFormTablePart>("Korystuvachi_TablePart_Kontakty")]
-partial class Користувачі_ТабличнаЧастина_Контакти : DirectoryFormTablePart
+public partial class Користувачі_ТабличнаЧастина_Контакти : DirectoryFormTablePart
 {
     #region Модель даних
     
@@ -457,7 +457,7 @@ partial class Користувачі_ТабличнаЧастина_Контак
                         
                 row.Сhanged_ЕлектроннаПошта = null;
             };
-            ColumnViewColumn column = ColumnViewColumn.New("ЕлектроннаПошта", factory);
+            ColumnViewColumn column = ColumnViewColumn.New("Email", factory);
             column.Resizable = true;
             
             Grid.AppendColumn(column);

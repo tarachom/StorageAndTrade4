@@ -1,55 +1,27 @@
 
-/*
-        Статті_Елемент.cs
-        Елемент
-*/
-
 using Gtk;
 using InterfaceGtk4;
 using AccountingSoftware;
 
 using GeneratedCode.Довідники;
+using GeneratedCode.Документи;
+using GeneratedCode.Перелічення;
 using Функції = StorageAndTrade.Статті_Функції;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DirectoryFormElement>("Element_QBZ4LTJGKUiICZgInCNuvg")]
-partial class Статті_Елемент : DirectoryFormElement
+[GObject.Subclass<A_Статті_Елемент>("Statti_Element")]
+public partial class Статті_Елемент : A_Статті_Елемент
 {
-    public Статті_Object Елемент { get; init; } = new();
-
-    public Статті_Pointer РодичДляНового { get; set; } = new();
-
-    #region Fields
-    Entry Код = Entry.New();
-    Entry Назва = Entry.New();
-    Статті_PointerControl Родич = Статті_PointerControl.New();
-    Label ЦеПапкаНазва = Label.New("");
-    Switch ЦеПапка = Switch.New();
-    Entry КодЗПодатковоїДекларації = Entry.New();
-
-    #endregion
-
-    #region TabularParts
-
-    #endregion
+    Label ЦеПапка_Назва = Label.New("");
+    new Switch ЦеПапка = Switch.New(); //Переписується вже існючий реквізит новим - CheckButton ЦеПапка = CheckButton.NewWithLabel("Це папка");
 
     partial void Initialize()
     {
-        Element = Елемент;
+        // ЦеПапка
+        CreateField(CreateField(HBoxTop, null, ЦеПапка_Назва), null, ЦеПапка, Align.Start, true);
 
-        // ЦеГрупа
-        CreateField(CreateField(HBoxTop, null, ЦеПапкаНазва), null, ЦеПапка, Align.Start, true);
-
-        // Код:
-        Код.WidthRequest = 100;
-
-        // Назва:
-        Назва.WidthRequest = 500;
-
-        // Родич:
-        Родич.Caption = "Група";
-        Родич.WidthPresentation = 300;
+        //Вибирати тільки папки
         Родич.AllowedContentSelection = ConfigurationDirectories.HierarchicalContentType.Folders;
 
         // ЦеГрупа
@@ -59,16 +31,12 @@ partial class Статті_Елемент : DirectoryFormElement
             ВстановитиДоступністьПолів();
             return false;
         };
-
-        // КодЗПодатковоїДекларації:
-        КодЗПодатковоїДекларації.WidthRequest = 300;
     }
 
     public static Статті_Елемент New()
     {
         Статті_Елемент element = NewWithProperties([]);
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return element;
     }
 
@@ -107,66 +75,23 @@ partial class Статті_Елемент : DirectoryFormElement
 
     #endregion
 
-    #region Присвоєння / зчитування значень
-
     void ВстановитиДоступністьПолів()
     {
         bool visible = ЦеПапка.Active;
-        ЦеПапкаНазва.SetText("Це " + (visible ? "група" : "елемент"));
+        ЦеПапка_Назва.SetText("Це " + (visible ? "група" : "елемент"));
 
         КодЗПодатковоїДекларації.Sensitive = !visible;
     }
 
-    public override async Task AssignValue()
+    public override async Task AssignValueEnd()
     {
-        if (IsNew)
-        {
-            Елемент.Родич = РодичДляНового;
-            ЦеПапка.Sensitive = true;
-        }
-        else
-            Родич.OpenFolder = Елемент.UniqueID;
-
-        Код.SetText(Елемент.Код);
-        Назва.SetText(Елемент.Назва);
-        Родич.Pointer = Елемент.Родич;
+        ЦеПапка.Sensitive = IsNew;
         ЦеПапка.Active = Елемент.ЦеПапка;
-        КодЗПодатковоїДекларації.SetText(Елемент.КодЗПодатковоїДекларації);
-
         ВстановитиДоступністьПолів();
     }
 
-    protected override void GetValue()
+    public override async void GetValueEnd()
     {
-        Елемент.Код = Код.GetText();
-        Елемент.Назва = Назва.GetText();
-        Елемент.Родич = Родич.Pointer;
         Елемент.ЦеПапка = ЦеПапка.Active;
-        Елемент.КодЗПодатковоїДекларації = КодЗПодатковоїДекларації.GetText();
-    }
-
-    #endregion
-
-    protected override async Task<bool> Save()
-    {
-        bool isSaved = false;
-        try
-        {
-            if (await Елемент.Save())
-            {
-
-                isSaved = true;
-            }
-        }
-        catch (Exception ex)
-        {
-            ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
-        }
-        return isSaved;
-    }
-
-    protected override async Task InJournal(UniqueID uniqueID)
-    {
-        await Функції.OpenPageList(uniqueID);
     }
 }

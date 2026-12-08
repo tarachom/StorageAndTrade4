@@ -11,11 +11,11 @@ using AccountingSoftware;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<PointerTablePartCell>("PointerTablePartCell_3kthFpPvZkODt7XUMn0mA")]
-public partial class ЗаписКнигиПридбання_PointerTablePartCell : PointerTablePartCell
+[GObject.Subclass<PointerTablePartCell>("ZapysKnyhyPrydbannia_PointerTablePartCell")]
+public  partial class ЗаписКнигиПридбання_PointerTablePartCell : PointerTablePartCell
 {
+    
     public static ЗаписКнигиПридбання_PointerTablePartCell New() => NewWithProperties([]);
-
     ЗаписКнигиПридбання_Pointer pointer = new();
     public ЗаписКнигиПридбання_Pointer Pointer
     {
@@ -27,9 +27,9 @@ public partial class ЗаписКнигиПридбання_PointerTablePartCell
         }
     }
 
-    public async Task GetPresentation() => Presentation = pointer != null ? await pointer.GetPresentation() : "";
+    public async Task GetPresentation() => Presentation = !pointer.IsEmpty() ? await pointer.GetPresentation() : "";
 
-    async Task PointerChange(UniqueID? p)
+    protected async Task PointerChange(UniqueID? p)
     {
         Pointer = new ЗаписКнигиПридбання_Pointer(p ?? new UniqueID());
         await GetPresentation();
@@ -47,9 +47,9 @@ public partial class ЗаписКнигиПридбання_PointerTablePartCell
         ЗаписКнигиПридбання_ШвидкийВибір page = ЗаписКнигиПридбання_ШвидкийВибір.New();
         page.PopoverParent = popover;
         page.DocumentPointerItem = pointer.UniqueID;
-        page.CallBack_OnSelectPointer = async p => 
+        page.CallBack_OnSelectPointer = async x => 
         {
-            await PointerChange(p);
+            await PointerChange(x);
             AfterSelectFunc?.Invoke();
         };
 

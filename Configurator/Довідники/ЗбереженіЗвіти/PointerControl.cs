@@ -12,10 +12,11 @@ using GeneratedCode.Довідники;
 namespace StorageAndTrade;
 
 [GObject.Subclass<PointerControl>("ZberezheniZvity_PointerControl")]
-public partial class ЗбереженіЗвіти_PointerControl : PointerControl
+public  partial class ЗбереженіЗвіти_PointerControl : PointerControl
 {
+    
     public static ЗбереженіЗвіти_PointerControl New() => NewWithProperties([]);
-
+    
     event EventHandler<ЗбереженіЗвіти_Pointer>? PointerChanged;
 
     partial void Initialize()
