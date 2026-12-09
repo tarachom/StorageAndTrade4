@@ -12,7 +12,7 @@ using GeneratedCode.Документи;
 namespace StorageAndTrade;
 
 [GObject.Subclass<DocumentFormTablePart>("AktVykonanykhRobit_TablePart_Posluhy")]
-partial class АктВиконанихРобіт_ТабличнаЧастина_Послуги : DocumentFormTablePart
+public partial class АктВиконанихРобіт_ТабличнаЧастина_Послуги : DocumentFormTablePart
 {
     #region Модель даних
 

@@ -237,7 +237,7 @@ ORDER BY
             };
 
             var recordResult = await Config.Kernel.DataBase.SelectRequest(query, paramQuery);
-            
+
             List<ItemRow> rows = new(recordResult.ListRow.Count);
             int counter = 0;
 
@@ -340,7 +340,7 @@ ORDER BY
 
                 rows.Add(row);
             }
-            
+
             UpdateStore([.. rows]);
         }
     }
@@ -369,80 +369,30 @@ ORDER BY
             HBoxToolbarTop.Append(separator);
         }
 
-        static string ШаблонКнопки(string caption) =>
-$"""
-<?xml version="1.0" encoding="UTF-8"?>
-<interface>
-    <object class="GtkButton" id="button">
-        <property name="tooltip-text">{caption}</property>
-        <property name="margin-end">5</property>
-        <child>
-            <object class="GtkBox">
-                <child>
-                    <object class="GtkImage">
-                        <property name="margin-end">5</property>
-                        <property name="icon-name">new</property>
-                    </object>
-                </child>
-                <child>
-                    <object class="GtkLabel">
-                        <property name="label">{caption}</property>
-                    </object>
-                </child>
-            </object>
-        </child>
-    </object>
-</interface>
-""";
-
         {
-
-            string xml = ШаблонКнопки("Заповнити з довідника");
-            Builder builder = Builder.NewFromString(xml, Encoding.UTF8.GetBytes(xml).Length);
-            Button? button = (Button?)builder.GetObject("button");
-            if (button != null)
+            Button button = ImageLabelButton.NewWithImageAndText("new", "Заповнити з довідника");
+            button.AddCssClass("toolbar");
+            button.MarginEnd = 5;
+            button.OnClicked += async (_, _) =>
             {
-                button.AddCssClass("toolbar");
-                button.OnClicked += async (_, _) =>
-                {
-                    button.Sensitive = false;
-                    await ЗаповнитиЗДовідника();
-                    button.Sensitive = true;
-                };
-                HBoxToolbarTop.Append(button);
-            }
-
-            /* Button button = Button.NewFromIconName("document-new");
-             button.AddCssClass("toolbar");
-             button.MarginEnd = 5;
-             button.TooltipText = "Заповнити з довідника";
-             button.OnClicked += async (_, _) => await ЗаповнитиЗДовідника();
-             HBoxToolbarTop.Append(button);*/
+                button.Sensitive = false;
+                await ЗаповнитиЗДовідника();
+                button.Sensitive = true;
+            };
+            HBoxToolbarTop.Append(button);
         }
 
         {
-            string xml = ШаблонКнопки("Заповнити з регістру");
-            Builder builder = Builder.NewFromString(xml, Encoding.UTF8.GetBytes(xml).Length);
-            Button? button = (Button?)builder.GetObject("button");
-            if (button != null)
-            {
-                button.AddCssClass("toolbar");
-                button.OnClicked += async (_, _) =>
-                {
-                    button.Sensitive = false;
-                    await ЗаповнитиЗРегістру();
-                    button.Sensitive = true;
-                };
-                HBoxToolbarTop.Append(button);
-            }
-
-            /*
-            Button button = Button.NewFromIconName("document-new");
+            Button button = ImageLabelButton.NewWithImageAndText("new", "Заповнити з регістру");
             button.AddCssClass("toolbar");
             button.MarginEnd = 5;
-            button.TooltipText = "Заповнити з регістру";
-            button.OnClicked += async (_, _) => await ЗаповнитиЗРегістру();
-            HBoxToolbarTop.Append(button);*/
+            button.OnClicked += async (_, _) =>
+            {
+                button.Sensitive = false;
+                await ЗаповнитиЗРегістру();
+                button.Sensitive = true;
+            };
+            HBoxToolbarTop.Append(button);
         }
     }
 

@@ -1,132 +1,50 @@
 
-/*
-        АктВиконанихРобіт_Елемент.cs
-        Елемент
-*/
-
 using Gtk;
 using InterfaceGtk4;
 using AccountingSoftware;
 
+using GeneratedCode;
+using GeneratedCode.Константи;
+using GeneratedCode.Довідники;
 using GeneratedCode.Документи;
 using GeneratedCode.Перелічення;
 using Функції = StorageAndTrade.АктВиконанихРобіт_Функції;
-using GeneratedCode.Константи;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormElement>("Element_LSmlvSiulEyUyxLlU6VTuA")]
-partial class АктВиконанихРобіт_Елемент : DocumentFormElement
+[GObject.Subclass<A_АктВиконанихРобіт_Елемент>("AktVykonanykhRobit_Element")]
+public partial class АктВиконанихРобіт_Елемент : A_АктВиконанихРобіт_Елемент
 {
-    public АктВиконанихРобіт_Object Елемент { get; init; } = new();
-
-    #region Fields
-    Entry НомерДок = Entry.New();
-    DateTimeControl ДатаДок = DateTimeControl.New();
-    Валюти_PointerControl Валюта = Валюти_PointerControl.New();
-    Каси_PointerControl Каса = Каси_PointerControl.New();
-    Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
-    Організації_PointerControl Організація = Організації_PointerControl.New();
-    СтруктураПідприємства_PointerControl Підрозділ = СтруктураПідприємства_PointerControl.New();
-    DropDownControl ФормаОплати = DropDownControl.New();
-    ДоговориКонтрагентів_PointerControl Договір = ДоговориКонтрагентів_PointerControl.New();
-    DropDownControl ГосподарськаОперація = DropDownControl.New();
-    Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
-    Користувачі_PointerControl Менеджер = Користувачі_PointerControl.New();
-    Entry Коментар = Entry.New();
-    CompositePointerControl Підстава = CompositePointerControl.New();
-    CheckButton ВідобразитиВБухгалтерськомуОбліку = CheckButton.NewWithLabel("Відобразити в бух обліку");
-
-    #endregion
-
-    #region TabularParts
-
-    // Таблична частина "Послуги" 
-    АктВиконанихРобіт_ТабличнаЧастина_Послуги Послуги = АктВиконанихРобіт_ТабличнаЧастина_Послуги.New();
-
-    // Таблична частина "Проводки" 
-    АктВиконанихРобіт_ТабличнаЧастина_Проводки Проводки = АктВиконанихРобіт_ТабличнаЧастина_Проводки.New();
-
-    #endregion
-
     partial void Initialize()
     {
-        Element = Елемент;
-
-        CreateDocName(АктВиконанихРобіт_Const.FULLNAME, НомерДок, ДатаДок);
         CreateField(HBoxTop, null, ВідобразитиВБухгалтерськомуОбліку);
         CreateField(Interface.CommentBox, "Коментар:", Коментар);
 
         // Таблична частина "Послуги"
+        Послуги.ЕлементВласник = Елемент;
         Послуги.HeightRequest = 300;
         Interface.Notebook.InsertPage(Послуги, Label.New("Послуги"), 0);
 
         // Таблична частина "Проводки"
+        Проводки.ЕлементВласник = Елемент;
         Проводки.HeightRequest = 300;
         Interface.Notebook.InsertPage(Проводки, Label.New("Проводки"), 1);
 
         Interface.Notebook.SetCurrentPage(0);
 
-        //НомерДок:
-        НомерДок.WidthRequest = 100;
-
-        //Валюта:
-        Валюта.Caption = "Валюта";
-        Валюта.WidthPresentation = 300;
-
-        //Каса:
-        Каса.Caption = "Каса";
-        Каса.WidthPresentation = 300;
-
-        //Контрагент:
-        Контрагент.Caption = "Контрагент";
-        Контрагент.WidthPresentation = 300;
-
-        //Організація:
-        Організація.Caption = "Організація";
-        Організація.WidthPresentation = 300;
-
-        //Підрозділ:
-        Підрозділ.Caption = "Підрозділ";
-        Підрозділ.WidthPresentation = 300;
-
-        //ФормаОплати:
-        ФормаОплати.Fill(ПсевдонімиПерелічення.ФормаОплати_Dict());
-
-        //Договір:
-        Договір.Caption = "Договір";
-        Договір.WidthPresentation = 300;
-
-        //ГосподарськаОперація:
+        //ГосподарськаОперація (перезаповнення)
         {
             ГосподарськаОперація.AllowEmpty = false;
-
-            //Заповнення списку
-            foreach (var field in ПсевдонімиПерелічення.ГосподарськіОперації_List()
-                .Where(x => x.Value == ГосподарськіОперації.РеалізаціяКлієнту))
-                ГосподарськаОперація.Append(field.Value.ToString(), field.Name);
+            ГосподарськаОперація.Fill(ПсевдонімиПерелічення.ГосподарськіОперації_List()
+                .Where(x => x.Value == ГосподарськіОперації.РеалізаціяКлієнту)
+                .ToDictionary(x => x.Value.ToString(), x => x.Name));
         }
-
-        //Автор:
-        Автор.Caption = "Автор";
-        Автор.WidthPresentation = 300;
-
-        //Менеджер:
-        Менеджер.Caption = "Менеджер";
-        Менеджер.WidthPresentation = 300;
-
-        //Коментар:
-        Коментар.WidthRequest = 920;
-
-        //Підстава:
-        Підстава.BoundConfType = "Документи.АктВиконанихРобіт.Підстава";
     }
 
     public static АктВиконанихРобіт_Елемент New()
     {
         АктВиконанихРобіт_Елемент element = NewWithProperties([]);
         element.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return element;
     }
 
@@ -193,9 +111,7 @@ partial class АктВиконанихРобіт_Елемент : DocumentFormEl
 
     #endregion
 
-    #region Присвоєння / зчитування значень
-
-    public override async Task AssignValue()
+    public override async Task AssignValueStart()
     {
         if (IsNew)
         {
@@ -205,31 +121,10 @@ partial class АктВиконанихРобіт_Елемент : DocumentFormEl
             Елемент.Контрагент = await ЗначенняТипові.ОсновнийПостачальник();
             Елемент.Підрозділ = await ЗначенняТипові.ОсновнийПідрозділ();
         }
+    }
 
-        НомерДок.SetText(Елемент.НомерДок);
-        ДатаДок.Value = Елемент.ДатаДок;
-        Валюта.Pointer = Елемент.Валюта;
-        Каса.Pointer = Елемент.Каса;
-        Контрагент.Pointer = Елемент.Контрагент;
-        Організація.Pointer = Елемент.Організація;
-        Підрозділ.Pointer = Елемент.Підрозділ;
-        ФормаОплати.Value = Елемент.ФормаОплати.ToString();
-        Договір.Pointer = Елемент.Договір;
-        ГосподарськаОперація.Value = Елемент.ГосподарськаОперація.ToString();
-        Автор.Pointer = Елемент.Автор;
-        Менеджер.Pointer = Елемент.Менеджер;
-        Коментар.SetText(Елемент.Коментар);
-        Підстава.Pointer = Елемент.Підстава;
-        ВідобразитиВБухгалтерськомуОбліку.Active = Елемент.ВідобразитиВБухгалтерськомуОбліку;
-
-        // Таблична частина "Послуги" 
-        Послуги.ЕлементВласник = Елемент;
-        await Послуги.LoadRecords();
-
-        // Таблична частина "Проводки" 
-        Проводки.ЕлементВласник = Елемент;
-        await Проводки.LoadRecords();
-
+    public override async Task AssignValueEnd()
+    {
         if (IsNew)
         {
             //Основний договір
@@ -237,71 +132,8 @@ partial class АктВиконанихРобіт_Елемент : DocumentFormEl
         }
     }
 
-    protected override void GetValue()
+    public override void GetValueEnd()
     {
-        Елемент.НомерДок = НомерДок.GetText();
-        Елемент.ДатаДок = ДатаДок.Value;
-        Елемент.Валюта = Валюта.Pointer;
-        Елемент.Каса = Каса.Pointer;
-        Елемент.Контрагент = Контрагент.Pointer;
-        Елемент.Організація = Організація.Pointer;
-        Елемент.Підрозділ = Підрозділ.Pointer;
-        Елемент.ФормаОплати = ПсевдонімиПерелічення.ФормаОплати_FindByName(ФормаОплати.Value);
-        Елемент.Договір = Договір.Pointer;
-        Елемент.ГосподарськаОперація = ПсевдонімиПерелічення.ГосподарськіОперації_FindByName(ГосподарськаОперація.Value);
-        Елемент.Автор = Автор.Pointer;
-        Елемент.Менеджер = Менеджер.Pointer;
-        Елемент.Коментар = Коментар.GetText();
-        Елемент.Підстава = Підстава.Pointer;
-        Елемент.ВідобразитиВБухгалтерськомуОбліку = ВідобразитиВБухгалтерськомуОбліку.Active;
-
         Елемент.СумаДокументу = Послуги.СумаДокументу();
-    }
-
-    #endregion
-
-    protected override async Task<bool> Save()
-    {
-        bool isSaved = false;
-        try
-        {
-            if (await Елемент.Save())
-            {
-                await Послуги.SaveRecords(); // Таблична частина "Послуги"
-                await Проводки.SaveRecords(); // Таблична частина "Проводки"
-
-                isSaved = true;
-            }
-        }
-        catch (Exception ex)
-        {
-            ФункціїДляПовідомлень.ДодатиПовідомлення(Елемент.GetBasis(), Caption, ex);
-        }
-        return isSaved;
-    }
-
-    protected override async Task<bool> SpendTheDocument(bool spendDoc)
-    {
-        if (spendDoc)
-        {
-            bool isSpend = await Елемент.SpendTheDocument(Елемент.ДатаДок);
-            if (!isSpend) ФункціїДляПовідомлень.ПоказатиПовідомлення(Елемент.UniqueID);
-            return isSpend;
-        }
-        else
-        {
-            await Елемент.ClearSpendTheDocument();
-            return true;
-        }
-    }
-
-    protected override void ReportSpendTheDocument(UniqueID uniqueID)
-    {
-        CommonForms_DocumentMovementThroughRegisters.Create(new АктВиконанихРобіт_Pointer(uniqueID));
-    }
-
-    protected override async Task InJournal(UniqueID uniqueID)
-    {
-        await Функції.OpenPageList(uniqueID);
     }
 }

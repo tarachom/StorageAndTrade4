@@ -1,37 +1,55 @@
 
 
 /*     
-        АвансовийЗвіт.cs
+        ПоступленняТоварівТаПослуг.cs
         Список
+
+        
+//Приклад
+
+using InterfaceGtk4;
+using AccountingSoftware;
+using GeneratedCode.Документи;
+
+using ТабличнийСписок = GeneratedCode.Документи.ТабличніСписки.ПоступленняТоварівТаПослуг_Записи;
+using Функції = StorageAndTrade.ПоступленняТоварівТаПослуг_Функції;
+
+namespace StorageAndTrade;
+
+[GObject.Subclass<A_ПоступленняТоварівТаПослуг_Список>("PostuplenniaTovarivTaPosluh_List")]
+public partial class ПоступленняТоварівТаПослуг_Список : A_ПоступленняТоварівТаПослуг_Список
+{
+    partial void Initialize() { }
+
+    public static ПоступленняТоварівТаПослуг_Список New()
+    {
+        ПоступленняТоварівТаПослуг_Список list = NewWithProperties([]);
+        list.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return list;
+    }
+}
+        
 */
 
 using InterfaceGtk4;
 using AccountingSoftware;
 using GeneratedCode.Документи;
 
-using ТабличнийСписок = GeneratedCode.Документи.ТабличніСписки.АвансовийЗвіт_Записи;
-using Функції = StorageAndTrade.АвансовийЗвіт_Функції;
+using ТабличнийСписок = GeneratedCode.Документи.ТабличніСписки.ПоступленняТоварівТаПослуг_Записи;
+using Функції = StorageAndTrade.ПоступленняТоварівТаПослуг_Функції;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormJournalFull>("List_o4HjQTvsVkWqgkvLAMFwvg")]
-public partial class АвансовийЗвіт_Список : DocumentFormJournalFull
+[GObject.Subclass<DocumentFormJournalFull>("A_PostuplenniaTovarivTaPosluh_List")]
+public abstract partial class A_ПоступленняТоварівТаПослуг_Список : DocumentFormJournalFull
 {
     partial void Initialize()
     {
-        TypeName = АвансовийЗвіт_Const.POINTER;
+        TypeName = ПоступленняТоварівТаПослуг_Const.POINTER;
         ТабличнийСписок.AddColumn(this);
         SetPagesSettings(50, Pages.StartingPosition.End);
     }
-
-    public static АвансовийЗвіт_Список New()
-    {
-        АвансовийЗвіт_Список list = NewWithProperties([]);
-        list.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
-        return list;
-    }
-
+    
     #region Override
 
     public override async Task LoadRecords()
@@ -88,7 +106,7 @@ public partial class АвансовийЗвіт_Список : DocumentFormJourn
     protected override void ReportSpendTheDocument(UniqueID[] uniqueID)
     {
         foreach (var uid in uniqueID)
-            CommonForms_DocumentMovementThroughRegisters.Create(new АвансовийЗвіт_Pointer(uid));
+            CommonForms_DocumentMovementThroughRegisters.Create(new ПоступленняТоварівТаПослуг_Pointer(uid));
     }
 
     protected override async Task VersionsHistory(UniqueID[] uniqueID)

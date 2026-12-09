@@ -1,101 +1,63 @@
 
-
-/*     
-        ПоступленняТоварівТаПослуг.cs
-        Список
-*/
-
+using Gtk;
 using InterfaceGtk4;
 using AccountingSoftware;
 using GeneratedCode.Документи;
+
+using NPOI.SS.UserModel;
+using NPOI.XSSF.UserModel;
 
 using ТабличнийСписок = GeneratedCode.Документи.ТабличніСписки.ПоступленняТоварівТаПослуг_Записи;
 using Функції = StorageAndTrade.ПоступленняТоварівТаПослуг_Функції;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormJournalFull>("List_3UztEXcATUaMv8Ah5UQw2g")]
-public partial class ПоступленняТоварівТаПослуг_Список : DocumentFormJournalFull
+[GObject.Subclass<A_ПоступленняТоварівТаПослуг_Список>("PostuplenniaTovarivTaPosluh_List")]
+public partial class ПоступленняТоварівТаПослуг_Список : A_ПоступленняТоварівТаПослуг_Список
 {
-    partial void Initialize()
-    {
-        TypeName = ПоступленняТоварівТаПослуг_Const.POINTER;
-        ТабличнийСписок.AddColumn(this);
-        SetPagesSettings(50, Pages.StartingPosition.End);
-    }
+    partial void Initialize() { }
 
     public static ПоступленняТоварівТаПослуг_Список New()
     {
         ПоступленняТоварівТаПослуг_Список list = NewWithProperties([]);
         list.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return list;
     }
 
-    #region Override
+    protected override NameValue<Action<UniqueID[]>>[]? SetPrintMenu() => [
+        new("Прибуткова накладна", async (x)=> await ПрибутковаНакладна(x))
+    ];
 
-    public override async Task LoadRecords()
+    async Task ПрибутковаНакладна(UniqueID[] uniqueIDs)
     {
-        await ТабличнийСписок.LoadRecords(this);
+        foreach (UniqueID uniqueID in uniqueIDs)
+        {
+            ПоступленняТоварівТаПослуг_Object Док = new();
+            if (await Док.Read(uniqueID, true))
+            {
+                
+            }
+
+            GLib.Bytes bytes = AssemblyResource.Load("ПоступленняТоварівТаПослуг.xlsx");
+            using MemoryStream ms = new(bytes.GetRegionSpan<byte>(0, bytes.GetSize()).ToArray());
+            IWorkbook workbook = new XSSFWorkbook(ms);
+
+            ISheet sheet = workbook.GetSheetAt(0);
+
+            // Індекс рядка табличної частини
+            int tablePartRowIndex = 3;
+
+            //Якщо є рядки після табличної частини їх потрібно зсунути вниз
+            if (sheet.LastRowNum > tablePartRowIndex)
+            {
+                sheet.ShiftRows(
+                    startRow: tablePartRowIndex + 1,
+                    endRow: sheet.LastRowNum,
+                    n: 5 - 1,
+                    copyRowHeight: true,
+                    resetOriginalRowHeight: false
+                );
+            }
+        }
     }
-
-    public override async Task UpdateRecords()
-    {
-        await ТабличнийСписок.UpdateRecords(this);
-    }
-
-    protected override async void SetSearch(string searchText)
-    {
-        WhereList = Функції.Відбори(searchText);
-    }
-
-    protected override void FillFilter(FilterControl filterControl)
-    {
-        ТабличнийСписок.CreateFilter(this);
-    }
-
-    protected override async Task OpenPageElement(bool IsNew, UniqueID? uniqueID = null)
-    {
-        await Функції.OpenPageElement(IsNew, uniqueID, CallBack_LoadRecords, CallBack_OnSelectPointer);
-    }
-
-    protected override async Task SetDeletionLabel(UniqueID uniqueID)
-    {
-        await Функції.SetDeletionLabel(uniqueID);
-    }
-
-    protected override async Task<UniqueID?> Copy(UniqueID uniqueID)
-    {
-        return await Функції.Copy(uniqueID);
-    }
-
-    protected override async Task BeforeSetValue()
-    {
-        await ФункціїНалаштуванняКористувача.ОтриматиПеріодДляЖурналу(FormKey, Period);
-    }
-
-    protected override async void PeriodChanged()
-    {
-        ФункціїНалаштуванняКористувача.ЗаписатиПеріодДляЖурналу(FormKey, Period.Period.ToString(), Period.DateStart, Period.DateStop);
-    }
-
-    protected override async Task SpendTheDocument(UniqueID[] uniqueID, bool spendDoc)
-    {
-        foreach (var uid in uniqueID)
-            await Функції.SpendTheDocument(uid, spendDoc);
-    }
-
-    protected override void ReportSpendTheDocument(UniqueID[] uniqueID)
-    {
-        foreach (var uid in uniqueID)
-            CommonForms_DocumentMovementThroughRegisters.Create(new ПоступленняТоварівТаПослуг_Pointer(uid));
-    }
-
-    protected override async Task VersionsHistory(UniqueID[] uniqueID)
-    {
-
-    }
-
-    #endregion
 }
-    

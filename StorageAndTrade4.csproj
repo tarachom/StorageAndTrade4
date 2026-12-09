@@ -30,6 +30,14 @@
     <ProjectReference Include="..\Configurator4\Configurator4.csproj" />
   </ItemGroup>
 
+  <!-- Друковані форми -->
+  <ItemGroup>
+    <None Remove="**\*.xlsx" />
+    <EmbeddedResource Include="**\*.xlsx">
+      <LogicalName>%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
   <!--
   <ItemGroup>
     <None Remove="**\*.ui" />

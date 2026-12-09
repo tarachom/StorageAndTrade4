@@ -12,7 +12,7 @@ using GeneratedCode;
 namespace StorageAndTrade;
 
 [GObject.Subclass<InterfaceGtk4.CompositePointerControl>(nameof(CompositePointerControl))]
-partial class CompositePointerControl : InterfaceGtk4.CompositePointerControl
+public partial class CompositePointerControl : InterfaceGtk4.CompositePointerControl
 {
     public static CompositePointerControl New() => NewWithProperties([]);
 

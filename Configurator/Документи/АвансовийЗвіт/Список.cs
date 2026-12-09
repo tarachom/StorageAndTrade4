@@ -3,6 +3,8 @@
 /*     
         АвансовийЗвіт.cs
         Список
+
+        
 */
 
 using InterfaceGtk4;
@@ -14,25 +16,23 @@ using Функції = StorageAndTrade.АвансовийЗвіт_Функції
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormJournalSmall>("SmallList_basv6mUmp0ydqDZJagvS1A")]
-public partial class АвансовийЗвіт_ШвидкийВибір : DocumentFormJournalSmall
+[GObject.Subclass<DocumentFormJournalFull>("AvansovyiZvit_List")]
+public  partial class АвансовийЗвіт_Список : DocumentFormJournalFull
 {
     partial void Initialize()
     {
         TypeName = АвансовийЗвіт_Const.POINTER;
-        KeyForSetting = ".Small";
         ТабличнийСписок.AddColumn(this);
-        SetPagesSettings(50);
+        SetPagesSettings(50, Pages.StartingPosition.End);
     }
-
-    public static АвансовийЗвіт_ШвидкийВибір New()
+    
+    public static АвансовийЗвіт_Список New()
     {
-        АвансовийЗвіт_ШвидкийВибір list = NewWithProperties([]);
+        АвансовийЗвіт_Список list = NewWithProperties([]);
         list.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return list;
     }
-
+    
     #region Override
 
     public override async Task LoadRecords()
@@ -53,11 +53,6 @@ public partial class АвансовийЗвіт_ШвидкийВибір : Docum
     protected override void FillFilter(FilterControl filterControl)
     {
         ТабличнийСписок.CreateFilter(this);
-    }
-
-    protected override async Task OpenPageList(UniqueID? uniqueID = null)
-    {
-        await Функції.OpenPageList(uniqueID, CallBack_OnSelectPointer);
     }
 
     protected override async Task OpenPageElement(bool IsNew, UniqueID? uniqueID = null)
@@ -95,6 +90,11 @@ public partial class АвансовийЗвіт_ШвидкийВибір : Docum
     {
         foreach (var uid in uniqueID)
             CommonForms_DocumentMovementThroughRegisters.Create(new АвансовийЗвіт_Pointer(uid));
+    }
+
+    protected override async Task VersionsHistory(UniqueID[] uniqueID)
+    {
+
     }
 
     #endregion

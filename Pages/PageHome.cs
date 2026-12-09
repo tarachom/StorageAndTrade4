@@ -99,7 +99,7 @@ partial class PageHome : Form
         IWorkbook workbook = new XSSFWorkbook(Path.Combine(AppContext.BaseDirectory, "1.xlsx"));
         ISheet sheet = workbook.GetSheetAt(0);
 
-        // 2. Індекс шаблонного рядка табличної частини (5-й рядок в Excel = індекс 4)
+        // 2. Індекс шаблонного рядка табличної частини 
         int templateRowIndex = 3;
 
         if (sheet.LastRowNum > templateRowIndex)

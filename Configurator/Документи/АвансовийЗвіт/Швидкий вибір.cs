@@ -1,38 +1,39 @@
 
 
 /*     
-        ПоступленняТоварівТаПослуг.cs
+        АвансовийЗвіт.cs
         Список
+
+        
 */
 
 using InterfaceGtk4;
 using AccountingSoftware;
 using GeneratedCode.Документи;
 
-using ТабличнийСписок = GeneratedCode.Документи.ТабличніСписки.ПоступленняТоварівТаПослуг_ЗаписиМіні;
-using Функції = StorageAndTrade.ПоступленняТоварівТаПослуг_Функції;
+using ТабличнийСписок = GeneratedCode.Документи.ТабличніСписки.АвансовийЗвіт_Записи;
+using Функції = StorageAndTrade.АвансовийЗвіт_Функції;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormJournalSmall>("SmallList_JEv9E0dupUaBqshal8p2Sw")]
-public partial class ПоступленняТоварівТаПослуг_ШвидкийВибір : DocumentFormJournalSmall
+[GObject.Subclass<DocumentFormJournalSmall>("AvansovyiZvit_SmallSelect")]
+public  partial class АвансовийЗвіт_ШвидкийВибір : DocumentFormJournalSmall
 {
     partial void Initialize()
     {
-        TypeName = ПоступленняТоварівТаПослуг_Const.POINTER;
+        TypeName = АвансовийЗвіт_Const.POINTER;
         KeyForSetting = ".Small";
         ТабличнийСписок.AddColumn(this);
         SetPagesSettings(50);
     }
-
-    public static ПоступленняТоварівТаПослуг_ШвидкийВибір New()
+    
+    public static АвансовийЗвіт_ШвидкийВибір New()
     {
-        ПоступленняТоварівТаПослуг_ШвидкийВибір list = NewWithProperties([]);
+        АвансовийЗвіт_ШвидкийВибір list = NewWithProperties([]);
         list.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
         return list;
     }
-
+    
     #region Override
 
     public override async Task LoadRecords()
@@ -94,7 +95,7 @@ public partial class ПоступленняТоварівТаПослуг_Шви
     protected override void ReportSpendTheDocument(UniqueID[] uniqueID)
     {
         foreach (var uid in uniqueID)
-            CommonForms_DocumentMovementThroughRegisters.Create(new ПоступленняТоварівТаПослуг_Pointer(uid));
+            CommonForms_DocumentMovementThroughRegisters.Create(new АвансовийЗвіт_Pointer(uid));
     }
 
     #endregion

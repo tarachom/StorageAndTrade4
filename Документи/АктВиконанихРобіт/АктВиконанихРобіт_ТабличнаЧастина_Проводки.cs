@@ -13,7 +13,7 @@ using GeneratedCode.Перелічення;
 namespace StorageAndTrade;
 
 [GObject.Subclass<DocumentFormTablePart>("AktVykonanykhRobit_TablePart_Provodky")]
-partial class АктВиконанихРобіт_ТабличнаЧастина_Проводки : DocumentFormTablePart
+public partial class АктВиконанихРобіт_ТабличнаЧастина_Проводки : DocumentFormTablePart
 {
     #region Модель даних
 
