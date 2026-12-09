@@ -48,6 +48,7 @@ bin/Debug/net10.0/zh-Hans
 bin/Debug/net10.0/zh-Hant
 
 bin/*.xlsx
+bin/tmp/*.xlsx
 
 old
 obj/
