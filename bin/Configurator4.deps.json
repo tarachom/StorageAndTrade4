@@ -242,15 +242,15 @@
           }
         }
       },
-      "Google.GenAI/2.4.0": {
+      "Google.GenAI/2.5.0": {
         "dependencies": {
           "Google.Apis.Auth": "1.69.0",
           "Microsoft.Extensions.AI.Abstractions": "11.1.0"
         },
         "runtime": {
           "lib/net8.0/Google.GenAI.dll": {
-            "assemblyVersion": "2.4.0.0",
-            "fileVersion": "2.4.0.0",
+            "assemblyVersion": "2.5.0.0",
+            "fileVersion": "2.5.0.0",
             "localPath": "Google.GenAI.dll"
           }
         }
@@ -350,7 +350,7 @@
         "dependencies": {
           "AccountingSoftware": "4.0.0",
           "GirCore.Gtk-4.0": "0.9.0-preview.2",
-          "Google.GenAI": "2.4.0",
+          "Google.GenAI": "2.5.0",
           "InterfaceGtkLib": "4.0.0",
           "Microsoft.Extensions.AI": "11.1.0"
         },
@@ -503,12 +503,12 @@
       "path": "google.apis.core/1.69.0",
       "hashPath": "google.apis.core.1.69.0.nupkg.sha512"
     },
-    "Google.GenAI/2.4.0": {
+    "Google.GenAI/2.5.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-PUqoVMi6NU6kgcUMV82wb4+Zueah5Ys0CcC6qZ457p1HFSUodSzKYoV9CpZlNz6VSqiOG5CEp/HbMvcqiZA/Fw==",
-      "path": "google.genai/2.4.0",
-      "hashPath": "google.genai.2.4.0.nupkg.sha512"
+      "sha512": "sha512-vKO5TCEZaiM/qZI4PIaZNlJCv6IBGpLc+wRqGdFKROvoaltaKmxxQi2JzU9pTvUBM4O6UNycBq07AidO6Jlljw==",
+      "path": "google.genai/2.5.0",
+      "hashPath": "google.genai.2.5.0.nupkg.sha512"
     },
     "Microsoft.Extensions.AI/11.1.0": {
       "type": "package",

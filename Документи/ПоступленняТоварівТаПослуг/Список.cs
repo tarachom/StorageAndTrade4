@@ -5,7 +5,6 @@ using AccountingSoftware;
 using GeneratedCode.Документи;
 
 using NPOI.SS.UserModel;
-using NPOI.XSSF.UserModel;
 
 using ТабличнийСписок = GeneratedCode.Документи.ТабличніСписки.ПоступленняТоварівТаПослуг_Записи;
 using Функції = StorageAndTrade.ПоступленняТоварівТаПослуг_Функції;
@@ -29,23 +28,7 @@ public partial class ПоступленняТоварівТаПослуг_Спи
         new("Прибуткова накладна", async (x) => await ПрибутковаНакладна(x))
     ];
 
-    private static void SetCellValue(IRow row, int colIndex, string value)
-    {
-        ICell cell = row.GetCell(colIndex) ?? row.CreateCell(colIndex);
-        cell.SetCellValue(value ?? string.Empty);
-    }
 
-    private static void SetCellValue(IRow row, int colIndex, decimal value)
-    {
-        ICell cell = row.GetCell(colIndex) ?? row.CreateCell(colIndex);
-        cell.SetCellValue((double)value);
-    }
-
-    private static void SetCellValue(IRow row, int colIndex, DateTime value)
-    {
-        ICell cell = row.GetCell(colIndex) ?? row.CreateCell(colIndex);
-        cell.SetCellValue(value);
-    }
 
     async Task ПрибутковаНакладна(UniqueID[] uniqueIDs)
     {
@@ -61,40 +44,32 @@ public partial class ПоступленняТоварівТаПослуг_Спи
                 //Кількість позицій
                 int КількістьПозицій = Док.Товари_TablePart.Records.Count;
 
-                GLib.Bytes bytes = AssemblyResource.Load("ПоступленняТоварівТаПослуг.xlsx");
-                using MemoryStream ms = new(bytes.GetRegionSpan<byte>(0, bytes.GetSize()).ToArray());
-                IWorkbook workbook = new XSSFWorkbook(ms);
-
+                IWorkbook workbook = ФункціїДляЕксель.GetFromResource("ПоступленняТоварівТаПослуг.xlsx");
                 ISheet sheet = workbook.GetSheetAt(0);
 
-                // Індекс рядка табличної частини
-                int tablePartRowIndex = 3;
-                int index = tablePartRowIndex;
+                //Індекс рядка табличної частини
+                int index = 9;
 
                 //Якщо є рядки після табличної частини їх потрібно зсунути вниз
-                if (КількістьПозицій > 1 && sheet.LastRowNum > tablePartRowIndex)
-                    sheet.ShiftRows(
-                        startRow: tablePartRowIndex + 1,
-                        endRow: sheet.LastRowNum,
-                        n: КількістьПозицій - 1,
-                        copyRowHeight: true,
-                        resetOriginalRowHeight: false
-                    );
+                if (КількістьПозицій > 1 && sheet.LastRowNum > index)
+                    sheet.ShiftRows(index + 1, sheet.LastRowNum, КількістьПозицій - 1);
 
                 //Дублюємо порожній рядок
                 for (int i = 1; i < КількістьПозицій; i++)
-                    sheet.CopyRow(tablePartRowIndex, tablePartRowIndex + i);
+                    sheet.CopyRow(index, index + i);
 
                 foreach (var Рядок in Док.Товари_TablePart.Records)
                 {
                     IRow row = sheet.GetRow(index++);
 
-                    SetCellValue(row, 0, Рядок.НомерРядка);
-                    SetCellValue(row, 1, Рядок.Номенклатура.Назва);
-                    SetCellValue(row, 2, Рядок.Пакування.Назва);
-                    SetCellValue(row, 3, Рядок.Кількість);
-                    SetCellValue(row, 4, Рядок.Ціна);
-                    SetCellValue(row, 5, Рядок.Сума);
+                    ФункціїДляЕксель.SetCellValue(row, 0, Рядок.НомерРядка);
+                    ФункціїДляЕксель.SetCellValue(row, 1, Рядок.Номенклатура.Назва);
+                    ФункціїДляЕксель.SetCellValue(row, 2, Рядок.Пакування.Назва);
+                    ФункціїДляЕксель.SetCellValue(row, 3, Рядок.Кількість);
+                    ФункціїДляЕксель.SetCellValue(row, 4, Рядок.Ціна);
+                    ФункціїДляЕксель.SetCellValue(row, 5, Рядок.Сума);
+
+                    row.Height = -1;
                 }
 
                 string tmpDir = Path.Combine(AppContext.BaseDirectory, "tmp");

@@ -18,7 +18,7 @@ namespace StorageAndTrade;
 public partial class Контрагенти_ТабличнаЧастина_Файли : DirectoryFormTablePart
 {
     #region Модель даних
-
+    
     [GObject.Subclass<GObject.Object>("Kontrahenty_TablePart_Faily_ItemRow")]
     public partial class ItemRow : IRowSubclassTablePart
     {
@@ -40,7 +40,7 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
         UniqueID UnigueID_ = new();
         public Action? Сhanged_UnigueID { get; set; } = null;
 
-
+    
         /* НомерРядка */
         public int НомерРядка
         {
@@ -57,7 +57,7 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
         int НомерРядка_ = 0;
         public Action? Сhanged_НомерРядка { get; set; } = null;
 
-
+    
         /* Файл */
         public Файли_Pointer Файл
         {
@@ -74,18 +74,18 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
         Файли_Pointer Файл_ = new();
         public Action? Сhanged_Файл { get; set; } = null;
 
-
+    
 
         /*
         Функції
         */
-
+        
         public GObject.Object Copy()
         {
             var row = New();
             row.НомерРядка = НомерРядка;
             row.Файл = Файл.Copy();
-
+            
             return row;
         }
     }
@@ -95,16 +95,16 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
     #region Функції
 
     static Task ПісляДодаванняНового(ItemRow row) => Task.CompletedTask;
-
+    
     static Task ПісляЗміни_Файл(ItemRow row) => Task.CompletedTask;
-
+    
 
     #endregion
 
-
+    
     public Контрагенти_Object? ЕлементВласник { get; set; }
-
-
+        
+    
     protected override Gio.ListStore Store { get; } = Gio.ListStore.New(ItemRow.GetGType());
 
     partial void Initialize()
@@ -125,7 +125,7 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
 
     protected override void Columns()
     {
-
+        
         //НомерРядка
         {
             SignalListItemFactory factory = SignalListItemFactory.New();
@@ -133,9 +133,9 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
             {
                 if (args.Object is not ListItem listItem) return;
                 var cell = LabelTablePartCell.New();
-
+                
                 cell.Halign = Align.End;
-
+                    
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
@@ -143,24 +143,24 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
                 if (args.Object is not ListItem listItem) return;
                 if (listItem.Child is not LabelTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-
+                
                 (row.Сhanged_НомерРядка = () => cell.SetText(row.НомерРядка)).Invoke(); //<- Із моделі в комірку 
-
+                    
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
                 if (listItem.Child is not LabelTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-
+                    
                 row.Сhanged_НомерРядка = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("№", factory);
             column.Resizable = true;
-
+            
             Grid.AppendColumn(column);
         }
-
+        
         //Файл
         {
             SignalListItemFactory factory = SignalListItemFactory.New();
@@ -168,7 +168,7 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
             {
                 if (args.Object is not ListItem listItem) return;
                 var cell = Файли_PointerTablePartCell.New();
-
+                
                 listItem.Child = cell;
             };
             factory.OnBind += (_, args) =>
@@ -176,32 +176,33 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
                 if (args.Object is not ListItem listItem) return;
                 if (listItem.Child is not Файли_PointerTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-
+                
                 cell.OnSelect = async () => //Із комірки в модель ->
                 {
                     row.Файл = cell.Pointer;
                     await ПісляЗміни_Файл(row);
                 };
                 (row.Сhanged_Файл = () => cell.Pointer = row.Файл).Invoke(); //<- Із моделі в комірку 
-
+                    
             };
             factory.OnUnbind += (_, args) =>
             {
                 if (args.Object is not ListItem listItem) return;
                 if (listItem.Child is not Файли_PointerTablePartCell cell) return;
                 if (listItem.Item is not ItemRow row) return;
-
-                cell.OnSelect = null;
+                
+                cell.OnSelect = null;   
+                        
                 row.Сhanged_Файл = null;
             };
             ColumnViewColumn column = ColumnViewColumn.New("Файл", factory);
             column.Resizable = true;
-
+            
             column.FixedWidth = 300;
-
+            
             Grid.AppendColumn(column);
         }
-
+        
         { /* Пуста колонка для заповнення вільного простору */
             ColumnViewColumn column = ColumnViewColumn.New(null, null);
             column.Resizable = true;
@@ -217,46 +218,47 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
         row.UniqueID = new(x.UID);
         row.НомерРядка = x.НомерРядка;
         row.Файл = x.Файл;
-
+        
         return row;
     })];
 
     //З моделі в таб частину
     List<Контрагенти_Файли_TablePart.Record> ToRecords()
     {
-        List<Контрагенти_Файли_TablePart.Record> rows = [];
-        for (uint i = 0; i <= Store.GetNItems(); i++)
+        uint nitems = Store.GetNItems();
+        List<Контрагенти_Файли_TablePart.Record> rows = [with((int)nitems)];
+        for (uint i = 0; i < nitems; i++)
             if (Store.GetObject(i) is ItemRow row)
                 rows.Add(new()
                 {
                     UID = row.UniqueID.UGuid,
                     НомерРядка = row.НомерРядка,
                     Файл = row.Файл,
-
+                    
                 });
         return rows;
     }
 
     public override async Task LoadRecords()
     {
-
-        if (ЕлементВласник != null)
+        
+        if (ЕлементВласник != null) 
         {
-
+            
             ЕлементВласник.Файли_TablePart.FillJoin([Контрагенти_Файли_TablePart.НомерРядка,]);
             await ЕлементВласник.Файли_TablePart.Read();
-
+            
             UpdateStore(ToItemRows(ЕлементВласник.Файли_TablePart.Records));
-
+        
         }
     }
 
     public override async Task SaveRecords()
     {
-
+        
         if (ЕлементВласник != null)
         {
-            ЕлементВласник.Файли_TablePart.Records.Clear();
+        ЕлементВласник.Файли_TablePart.Records.Clear();
             ЕлементВласник.Файли_TablePart.Records.AddRange(ToRecords());
             await ЕлементВласник.Файли_TablePart.Save(true);
             UpdateStore(ToItemRows(ЕлементВласник.Файли_TablePart.Records));
@@ -268,8 +270,9 @@ public partial class Контрагенти_ТабличнаЧастина_Фа�
     {
         ItemRow row = ItemRow.New();
         await ПісляДодаванняНового(row);
-
+        
         Store.Append(row);
         return true;
     }
 }
+    
