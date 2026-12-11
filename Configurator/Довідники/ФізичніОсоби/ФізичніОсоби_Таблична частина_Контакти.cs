@@ -652,8 +652,9 @@ public partial class ФізичніОсоби_ТабличнаЧастина_К�
     //З моделі в таб частину
     List<ФізичніОсоби_Контакти_TablePart.Record> ToRecords()
     {
-        List<ФізичніОсоби_Контакти_TablePart.Record> rows = [];
-        for (uint i = 0; i <= Store.GetNItems(); i++)
+        uint nitems = Store.GetNItems();
+        List<ФізичніОсоби_Контакти_TablePart.Record> rows = [with((int)nitems)];
+        for (uint i = 0; i < nitems; i++)
             if (Store.GetObject(i) is ItemRow row)
                 rows.Add(new()
                 {

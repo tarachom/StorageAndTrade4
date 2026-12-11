@@ -288,8 +288,9 @@ public partial class Номенклатура_ТабличнаЧастина_Ф�
     //З моделі в таб частину
     List<Номенклатура_Файли_TablePart.Record> ToRecords()
     {
-        List<Номенклатура_Файли_TablePart.Record> rows = [];
-        for (uint i = 0; i <= Store.GetNItems(); i++)
+        uint nitems = Store.GetNItems();
+        List<Номенклатура_Файли_TablePart.Record> rows = [with((int)nitems)];
+        for (uint i = 0; i < nitems; i++)
             if (Store.GetObject(i) is ItemRow row)
                 rows.Add(new()
                 {

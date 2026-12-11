@@ -652,8 +652,9 @@ public partial class Організації_ТабличнаЧастина_Ко�
     //З моделі в таб частину
     List<Організації_Контакти_TablePart.Record> ToRecords()
     {
-        List<Організації_Контакти_TablePart.Record> rows = [];
-        for (uint i = 0; i <= Store.GetNItems(); i++)
+        uint nitems = Store.GetNItems();
+        List<Організації_Контакти_TablePart.Record> rows = [with((int)nitems)];
+        for (uint i = 0; i < nitems; i++)
             if (Store.GetObject(i) is ItemRow row)
                 rows.Add(new()
                 {

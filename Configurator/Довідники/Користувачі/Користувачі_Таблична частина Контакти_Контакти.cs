@@ -652,8 +652,9 @@ public partial class Користувачі_ТабличнаЧастина_Ко�
     //З моделі в таб частину
     List<Користувачі_Контакти_TablePart.Record> ToRecords()
     {
-        List<Користувачі_Контакти_TablePart.Record> rows = [];
-        for (uint i = 0; i <= Store.GetNItems(); i++)
+        uint nitems = Store.GetNItems();
+        List<Користувачі_Контакти_TablePart.Record> rows = [with((int)nitems)];
+        for (uint i = 0; i < nitems; i++)
             if (Store.GetObject(i) is ItemRow row)
                 rows.Add(new()
                 {
