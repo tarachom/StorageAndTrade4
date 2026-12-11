@@ -8,7 +8,6 @@ using NPOI.SS.UserModel;
 
 using ТабличнийСписок = GeneratedCode.Документи.ТабличніСписки.ПоступленняТоварівТаПослуг_Записи;
 using Функції = StorageAndTrade.ПоступленняТоварівТаПослуг_Функції;
-using System.Diagnostics;
 
 namespace StorageAndTrade;
 
@@ -28,8 +27,10 @@ public partial class ПоступленняТоварівТаПослуг_Спи
         new("Прибуткова накладна", async (x) => await ПрибутковаНакладна(x))
     ];
 
-
-
+    /// <summary>
+    /// Друк виділених в списку накладних
+    /// </summary>
+    /// <param name="uniqueIDs">Масив ідентифікаторів</param>
     async Task ПрибутковаНакладна(UniqueID[] uniqueIDs)
     {
         foreach (UniqueID uniqueID in uniqueIDs)
@@ -37,52 +38,74 @@ public partial class ПоступленняТоварівТаПослуг_Спи
             ПоступленняТоварівТаПослуг_Object Док = new();
             if (await Док.Read(uniqueID, false))
             {
-                //Таблична частина товари читається окремо
+                //Таблична частина товари читається окремо зразу із назвами вказівників
                 Док.Товари_TablePart.FillJoin();
                 await Док.Товари_TablePart.Read();
 
-                //Кількість позицій
-                int КількістьПозицій = Док.Товари_TablePart.Records.Count;
-
                 IWorkbook workbook = ФункціїДляЕксель.GetFromResource("ПоступленняТоварівТаПослуг.xlsx");
-                ISheet sheet = workbook.GetSheetAt(0);
+                ISheet sheet = workbook.GetSheetAt(0); //Перший лист
 
-                //Індекс рядка табличної частини
-                int index = 9;
+                int positon = 2;
 
-                //Якщо є рядки після табличної частини їх потрібно зсунути вниз
-                if (КількістьПозицій > 1 && sheet.LastRowNum > index)
-                    sheet.ShiftRows(index + 1, sheet.LastRowNum, КількістьПозицій - 1);
-
-                //Дублюємо порожній рядок
-                for (int i = 1; i < КількістьПозицій; i++)
-                    sheet.CopyRow(index, index + i);
-
-                foreach (var Рядок in Док.Товари_TablePart.Records)
+                //Назва
                 {
-                    IRow row = sheet.GetRow(index++);
-
-                    ФункціїДляЕксель.SetCellValue(row, 0, Рядок.НомерРядка);
-                    ФункціїДляЕксель.SetCellValue(row, 1, Рядок.Номенклатура.Назва);
-                    ФункціїДляЕксель.SetCellValue(row, 2, Рядок.Пакування.Назва);
-                    ФункціїДляЕксель.SetCellValue(row, 3, Рядок.Кількість);
-                    ФункціїДляЕксель.SetCellValue(row, 4, Рядок.Ціна);
-                    ФункціїДляЕксель.SetCellValue(row, 5, Рядок.Сума);
-
-                    row.Height = -1;
+                    ICell cell = sheet.GetCell($"C{positon}");
+                    cell.SetCellValue($"{Док.Назва}");
                 }
 
-                string tmpDir = Path.Combine(AppContext.BaseDirectory, "tmp");
-                if (!Directory.Exists(tmpDir)) Directory.CreateDirectory(tmpDir);
+                //Організація
+                {
+                    ICell cell = sheet.GetCell($"C{++positon}");
+                    cell.SetCellValue($"{cell.StringCellValue}: {await Док.Організація.GetPresentation()}");
+                }
 
-                string filePath = Path.Combine(tmpDir, $"{uniqueID}.xlsx");
+                //Контрагент
+                {
+                    ICell cell = sheet.GetCell($"C{++positon}");
+                    cell.SetCellValue($"{cell.StringCellValue}: {await Док.Контрагент.GetPresentation()}");
+                }
 
-                // Окремий блок using, щоб файл гарантовано закрився перед відкриттям
-                using (var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write))
-                    workbook.Write(fileStream);
+                //Склад
+                {
+                    ICell cell = sheet.GetCell($"C{++positon}");
+                    cell.SetCellValue($"{cell.StringCellValue}: {await Док.Склад.GetPresentation()}");
+                }
 
-                // Відкрити файл у програмі за замовчуванням (працює на Windows і Linux)
-                Process.Start(new ProcessStartInfo(filePath) { UseShellExecute = true });
+                int indexTable = 7; //Індекс першого рядка табличної частини
+                int recordsCount = Док.Товари_TablePart.Records.Count; //Кількість рядків в таб частині
+                int indexPidval = 9 + recordsCount; //Індекс підвалу із зміщенням
+
+                decimal ЗагальнаСума = 0;
+
+                //Створити пусту таб частину
+                sheet.CreateEmptyTablePart(indexTable, recordsCount);
+
+                //Заповнення таб частини
+                foreach (var Рядок in Док.Товари_TablePart.Records)
+                {
+                    ЗагальнаСума += Рядок.Сума;
+
+                    IRow row = sheet.GetRow(indexTable++);
+                    row.SetValues
+                    (
+                        1,
+                        Рядок.НомерРядка + ".",
+                        Рядок.Номенклатура,
+                        Рядок.Пакування,
+                        Рядок.Кількість,
+                        Рядок.Ціна,
+                        Рядок.Сума
+                    );
+                    row.Height = -1; //Авто висота
+                }
+
+                //Підвал
+                {
+                    ICell cell = sheet.GetCell($"G{indexPidval}");
+                    cell.SetCellValue((double)ЗагальнаСума);
+                }
+
+                ФункціїДляЕксель.SaveTmpAndOpen(workbook, $"{uniqueID}.xlsx");
             }
         }
     }
