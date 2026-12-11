@@ -228,7 +228,7 @@ ORDER BY
                 Title = "Рахунок",
                 Cell = () => {
                     var w = PointerReportCell.New();
-                    w.OnActivate = async x => await ПланРахунків_Функції.OpenPageElement(false, x.UniqueID);
+                    w.OnActivate = async (r, x) => await ПланРахунків_Функції.OpenPageElement(false, x.UniqueID);
                     return w;
                 },
                 Value = x => [x.Рахунок]
@@ -262,7 +262,7 @@ ORDER BY
                 Title = "Організація",
                 Cell = () => {
                     var w = PointerReportCell.New();
-                    w.OnActivate = async x => await Організації_Функції.OpenPageElement(false, x.UniqueID);
+                    w.OnActivate = async (_, x) => await Організації_Функції.OpenPageList(x.UniqueID);
                     return w;
                 },
                 Value = x => [x.Організація]
@@ -272,7 +272,7 @@ ORDER BY
                 Title = "Валюта",
                 Cell = () => {
                     var w = PointerReportCell.New();
-                    w.OnActivate = async x => await Валюти_Функції.OpenPageElement(false, x.UniqueID);
+                    w.OnActivate = async (_, x) => await Валюти_Функції.OpenPageList(x.UniqueID);
                     return w;
                 },
                 Value = x => [x.Валюта]

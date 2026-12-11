@@ -34,7 +34,7 @@ static class ФункціїДляЕксель
     /// </summary>
     /// <param name="workbook">IWorkbook</param>
     /// <param name="fileName">Назва файлу</param>
-    public static void SaveTmpAndOpen(IWorkbook workbook, string fileName)
+    public static void SaveTmpAndOpen(this IWorkbook workbook, string fileName)
     {
         string tmpDir = Path.Combine(AppContext.BaseDirectory, "tmp");
         if (!Directory.Exists(tmpDir)) Directory.CreateDirectory(tmpDir);
@@ -108,22 +108,25 @@ static class ФункціїДляЕксель
         return row.GetCell(cellRef.Col) ?? row.CreateCell(cellRef.Col);
     }
 
-    public static void SetCellValue(this IRow row, int colIndex, string? value)
+    public static ICell SetCellValue(this IRow row, int colIndex, string? value)
     {
         ICell cell = row.GetCell(colIndex) ?? row.CreateCell(colIndex);
         cell.SetCellValue(value ?? string.Empty);
+        return cell;
     }
 
-    public static void SetCellValue(this IRow row, int colIndex, decimal value)
+    public static ICell SetCellValue(this IRow row, int colIndex, decimal value)
     {
         ICell cell = row.GetCell(colIndex) ?? row.CreateCell(colIndex);
         cell.SetCellValue((double)value);
+        return cell;
     }
 
-    public static void SetCellValue(this IRow row, int colIndex, DateTime value)
+    public static ICell SetCellValue(this IRow row, int colIndex, DateTime value)
     {
         ICell cell = row.GetCell(colIndex) ?? row.CreateCell(colIndex);
         cell.SetCellValue(value);
+        return cell;
     }
 
     /// <summary>

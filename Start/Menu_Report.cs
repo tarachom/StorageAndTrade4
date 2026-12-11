@@ -25,6 +25,15 @@ partial class Menu_Report : Form
         hBoxList.Append(vLeft);
 
         {
+            CreateLink(vLeft, "Товари на складах", async () =>
+            {
+                Звіт_ТовариНаСкладах page = Звіт_ТовариНаСкладах.New();
+                NotebookFunc?.CreatePage("Товари на складах", page);
+                //await page.SetValue();
+
+                Popover?.Hide();
+            });
+
             CreateLink(vLeft, "Номенклатура тест", async () =>
             {
                 ReportTest page = ReportTest.New();
