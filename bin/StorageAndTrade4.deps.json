@@ -13,7 +13,7 @@
           "GirCore.Gtk-4.0": "0.9.0-preview.2",
           "InterfaceGtk4": "4.0.0",
           "NPOI": "2.8.1",
-          "SkiaSharp": "4.159.0",
+          "SkiaSharp": "3.119.4",
           "System.Security.Cryptography.Xml": "10.0.13"
         },
         "runtime": {
@@ -351,7 +351,7 @@
           "MathNet.Numerics.Signed": "5.0.0",
           "Microsoft.IO.RecyclableMemoryStream": "3.0.1",
           "SharpZipLib": "1.4.2",
-          "SkiaSharp": "4.159.0",
+          "SkiaSharp": "3.119.4",
           "SkiaSharp.NativeAssets.Linux.NoDependencies": "3.119.4",
           "System.Security.Cryptography.Xml": "10.0.13",
           "ZString": "2.6.0"
@@ -388,15 +388,15 @@
           }
         }
       },
-      "SkiaSharp/4.159.0": {
+      "SkiaSharp/3.119.4": {
         "dependencies": {
-          "SkiaSharp.NativeAssets.Win32": "4.159.0",
-          "SkiaSharp.NativeAssets.macOS": "4.159.0"
+          "SkiaSharp.NativeAssets.Win32": "3.119.4",
+          "SkiaSharp.NativeAssets.macOS": "3.119.4"
         },
         "runtime": {
           "lib/net10.0/SkiaSharp.dll": {
-            "assemblyVersion": "4.159.0.0",
-            "fileVersion": "4.159.0.0",
+            "assemblyVersion": "3.119.0.0",
+            "fileVersion": "3.119.4.0",
             "localPath": "SkiaSharp.dll"
           }
         }
@@ -483,7 +483,7 @@
           }
         }
       },
-      "SkiaSharp.NativeAssets.macOS/4.159.0": {
+      "SkiaSharp.NativeAssets.macOS/3.119.4": {
         "runtimeTargets": {
           "runtimes/osx/native/libSkiaSharp.dylib": {
             "rid": "osx",
@@ -493,7 +493,7 @@
           }
         }
       },
-      "SkiaSharp.NativeAssets.Win32/4.159.0": {
+      "SkiaSharp.NativeAssets.Win32/3.119.4": {
         "runtimeTargets": {
           "runtimes/win-arm64/native/libSkiaSharp.dll": {
             "rid": "win-arm64",
@@ -878,12 +878,12 @@
       "path": "sharpziplib/1.4.2",
       "hashPath": "sharpziplib.1.4.2.nupkg.sha512"
     },
-    "SkiaSharp/4.159.0": {
+    "SkiaSharp/3.119.4": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-8vtRQYuOVdK9PzZ4R9bdyc9JCDclakO1JmMMSR90ODDaLnPRd1+7R3nAjCNWMIBJfsmPZ9hJNK356o3TETE6RQ==",
-      "path": "skiasharp/4.159.0",
-      "hashPath": "skiasharp.4.159.0.nupkg.sha512"
+      "sha512": "sha512-53NOSUZ1Us+91Sm0uCkIivh/k7jOowRErZT2sIWwPFN9mLUvdxnE6rS4sWo4255+Rd2MWUSF+j0NMZHD6Cke+Q==",
+      "path": "skiasharp/3.119.4",
+      "hashPath": "skiasharp.3.119.4.nupkg.sha512"
     },
     "SkiaSharp.NativeAssets.Linux.NoDependencies/3.119.4": {
       "type": "package",
@@ -892,19 +892,19 @@
       "path": "skiasharp.nativeassets.linux.nodependencies/3.119.4",
       "hashPath": "skiasharp.nativeassets.linux.nodependencies.3.119.4.nupkg.sha512"
     },
-    "SkiaSharp.NativeAssets.macOS/4.159.0": {
+    "SkiaSharp.NativeAssets.macOS/3.119.4": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-s3n/xJPxbEFISW9bd+MJFtzpMxuKkF5LLEeFPQndhaC3m2FmAAJ9mvmpPBecCdzQc/r9GOv1eYgwSkd41vimVw==",
-      "path": "skiasharp.nativeassets.macos/4.159.0",
-      "hashPath": "skiasharp.nativeassets.macos.4.159.0.nupkg.sha512"
+      "sha512": "sha512-fgBOWEqbY012x7gMfJU4ezgz6dfhJb30Z6YdW35h85Zoe39+a8YNbAAwL29ihPfWoppg5AjvyKNzD1oCvlqWwA==",
+      "path": "skiasharp.nativeassets.macos/3.119.4",
+      "hashPath": "skiasharp.nativeassets.macos.3.119.4.nupkg.sha512"
     },
-    "SkiaSharp.NativeAssets.Win32/4.159.0": {
+    "SkiaSharp.NativeAssets.Win32/3.119.4": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-CaXGpYyLv7z3NDnZXmT2p+NeDJXFhjmcunNH9Q0rYS98iRYF2cNNK44YoF63oVYarFSNJzIPE+IyobGHG3TzsA==",
-      "path": "skiasharp.nativeassets.win32/4.159.0",
-      "hashPath": "skiasharp.nativeassets.win32.4.159.0.nupkg.sha512"
+      "sha512": "sha512-XOpbx/4CReO2wYsq2s6rbvdauc6dntG4Zv499sHGTJ87bwZaFXszFkwql3+FIZMc8kUPeaj3Mx2ezIJmo8a1Kg==",
+      "path": "skiasharp.nativeassets.win32/3.119.4",
+      "hashPath": "skiasharp.nativeassets.win32.3.119.4.nupkg.sha512"
     },
     "System.CodeDom/7.0.0": {
       "type": "package",

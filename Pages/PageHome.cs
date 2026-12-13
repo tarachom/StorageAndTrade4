@@ -6,14 +6,8 @@
 
 using Gtk;
 using InterfaceGtk4;
-
 using GeneratedCode;
-using GeneratedCode.Документи;
-using GeneratedCode.Довідники;
 using AccountingSoftware;
-using GeneratedCode.Перелічення;
-using NPOI.SS.UserModel;
-using NPOI.XSSF.UserModel;
 
 namespace StorageAndTrade;
 
@@ -90,72 +84,6 @@ partial class PageHome : Form
 
     public async Task SetValue()
     {
-        //E();
-        //F();
-    }
-
-    void E()
-    {
-        IWorkbook workbook = new XSSFWorkbook(Path.Combine(AppContext.BaseDirectory, "1.xlsx"));
-        ISheet sheet = workbook.GetSheetAt(0);
-
-        // 2. Індекс шаблонного рядка табличної частини 
-        int templateRowIndex = 3;
-
-        if (sheet.LastRowNum > templateRowIndex)
-        {
-            sheet.ShiftRows(
-                startRow: templateRowIndex + 1,
-                endRow: sheet.LastRowNum,
-                n: 5 - 1,
-                copyRowHeight: true,
-                resetOriginalRowHeight: false
-            );
-        }
-
-        // 3. Дублюємо порожній відформатований рядок потрібну кількість разів
-        for (int i = 1; i < 5; i++)
-        {
-            sheet.CopyRow(templateRowIndex, templateRowIndex + i);
-        }
-
-        // 4. Заповнюємо рядки даними
-        for (int i = 0; i < 5; i++)
-        {
-            IRow row = sheet.GetRow(templateRowIndex + i);
-
-            SetCellValue(row, 0, i + 1);
-            SetCellValue(row, 1, "dfsdfsd");
-            SetCellValue(row, 2, "od");
-            SetCellValue(row, 3, i + 1);
-            SetCellValue(row, 4, i + 1);
-        }
-
-        // Якщо в шаблоні (наприклад, у підвалі) є формули типу =SUM(D5:D5),
-        // вмикаємо примусовий перерахунок формул при відкритті в Excel
-        sheet.ForceFormulaRecalculation = true;
-
-        // 5. Зберігаємо готовий файл на диск
-        using var fileStream = new FileStream(Path.Combine(AppContext.BaseDirectory, "2.xlsx"), FileMode.Create, FileAccess.Write);
-        workbook.Write(fileStream);
-    }
-
-    // Допоміжні методи для зручного запису значень без втрати стилів клітинки
-    private static void SetCellValue(IRow row, int colIndex, string value)
-    {
-        ICell cell = row.GetCell(colIndex) ?? row.CreateCell(colIndex);
-        cell.SetCellValue(value ?? string.Empty);
-    }
-
-    private static void SetCellValue(IRow row, int colIndex, double value)
-    {
-        ICell cell = row.GetCell(colIndex) ?? row.CreateCell(colIndex);
-        cell.SetCellValue(value);
-    }
-
-    private static void SetCellValue(IRow row, int colIndex, DateTime value)
-    {
-        ICell cell = row.GetCell(colIndex) ?? row.CreateCell(colIndex);
-        cell.SetCellValue(value);
+        
     }
 }

@@ -6,10 +6,12 @@ using InterfaceGtk4.Report;
 using AccountingSoftware;
 using GeneratedCode;
 using GeneratedCode.Довідники;
-using GeneratedCode.Перелічення;
-using GeneratedCode.РегістриНакопичення;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
+
+//Таблиці агрегованих даних
+using Залишки = GeneratedCode.РегістриНакопичення.ТовариНаСкладах_Залишки_TablePart;
+using ЗалишкиТаОбороти = GeneratedCode.РегістриНакопичення.ТовариНаСкладах_ЗалишкиТаОбороти_TablePart;
 
 namespace StorageAndTrade;
 
@@ -32,22 +34,11 @@ public partial class Звіт_ТовариНаСкладах : FormReport
 
     #endregion
 
-    #region Filter
-
-    Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
-    Номенклатура_Папки_PointerControl Номенклатура_Папка = Номенклатура_Папки_PointerControl.New();
-    ХарактеристикиНоменклатури_PointerControl ХарактеристикиНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
-    Склади_PointerControl Склад = Склади_PointerControl.New();
-    Склади_Папки_PointerControl Склад_Папка = Склади_Папки_PointerControl.New();
-    СеріїНоменклатури_PointerControl Серія = СеріїНоменклатури_PointerControl.New();
-
-    #endregion
-
     partial void Initialize()
     {
         Button bOstatok = Button.NewWithLabel("Залишки");
         bOstatok.MarginEnd = 10;
-        bOstatok.OnClicked += async (_, _) => await Залишки();
+        bOstatok.OnClicked += async (_, _) => await Сформувати_Залишки();
         HBoxTop.Append(bOstatok);
 
         Button bOborot = Button.NewWithLabel("Залишки та обороти");
@@ -72,6 +63,13 @@ public partial class Звіт_ТовариНаСкладах : FormReport
     }
 
     #region Interface
+
+    Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
+    Номенклатура_Папки_PointerControl Номенклатура_Папка = Номенклатура_Папки_PointerControl.New();
+    ХарактеристикиНоменклатури_PointerControl ХарактеристикиНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
+    Склади_PointerControl Склад = Склади_PointerControl.New();
+    Склади_Папки_PointerControl Склад_Папка = Склади_Папки_PointerControl.New();
+    СеріїНоменклатури_PointerControl Серія = СеріїНоменклатури_PointerControl.New();
 
     protected override void BuildInterface(Box hBoxBody)
     {
@@ -109,7 +107,7 @@ public partial class Звіт_ТовариНаСкладах : FormReport
 
     #endregion
 
-    async Task Залишки()
+    async Task Сформувати_Залишки()
     {
         #region SELECT
 
@@ -117,27 +115,27 @@ public partial class Звіт_ТовариНаСкладах : FormReport
 
         string query = $@"
 SELECT 
-    ТовариНаСкладах.{ТовариНаСкладах_Залишки_TablePart.Номенклатура} AS Номенклатура, 
+    ТовариНаСкладах.{Залишки.Номенклатура} AS Номенклатура, 
     Довідник_Номенклатура.{Номенклатура_Const.Назва} AS Номенклатура_Назва, 
-    ТовариНаСкладах.{ТовариНаСкладах_Залишки_TablePart.ХарактеристикаНоменклатури} AS Характеристика,
+    ТовариНаСкладах.{Залишки.ХарактеристикаНоменклатури} AS Характеристика,
     Довідник_ХарактеристикиНоменклатури.{ХарактеристикиНоменклатури_Const.Назва} AS Характеристика_Назва,
-    ТовариНаСкладах.{ТовариНаСкладах_Залишки_TablePart.Склад} AS Склад,
+    ТовариНаСкладах.{Залишки.Склад} AS Склад,
     Довідник_Склади.{Склади_Const.Назва} AS Склад_Назва,
-    ТовариНаСкладах.{ТовариНаСкладах_Залишки_TablePart.Серія} AS Серія,
+    ТовариНаСкладах.{Залишки.Серія} AS Серія,
     Довідник_СеріїНоменклатури.{СеріїНоменклатури_Const.Номер} AS Серія_Номер,
     Довідник_ПакуванняОдиниціВиміру.uid AS ОдиницяВиміру,
     Довідник_ПакуванняОдиниціВиміру.{ПакуванняОдиниціВиміру_Const.Назва} AS ОдиницяВиміру_Назва,
-    ROUND(SUM(ТовариНаСкладах.{ТовариНаСкладах_Залишки_TablePart.ВНаявності}), 2) AS ВНаявності    
+    ROUND(SUM(ТовариНаСкладах.{Залишки.ВНаявності}), 2) AS ВНаявності    
 FROM 
-    {ТовариНаСкладах_Залишки_TablePart.TABLE} AS ТовариНаСкладах
+    {Залишки.TABLE} AS ТовариНаСкладах
     LEFT JOIN {Номенклатура_Const.TABLE} AS Довідник_Номенклатура ON Довідник_Номенклатура.uid = 
-        ТовариНаСкладах.{ТовариНаСкладах_Залишки_TablePart.Номенклатура}
+        ТовариНаСкладах.{Залишки.Номенклатура}
     LEFT JOIN {ХарактеристикиНоменклатури_Const.TABLE} AS Довідник_ХарактеристикиНоменклатури ON Довідник_ХарактеристикиНоменклатури.uid = 
-        ТовариНаСкладах.{ТовариНаСкладах_Залишки_TablePart.ХарактеристикаНоменклатури}
+        ТовариНаСкладах.{Залишки.ХарактеристикаНоменклатури}
     LEFT JOIN {Склади_Const.TABLE} AS Довідник_Склади ON Довідник_Склади.uid = 
-        ТовариНаСкладах.{ТовариНаСкладах_Залишки_TablePart.Склад}
+        ТовариНаСкладах.{Залишки.Склад}
     LEFT JOIN {СеріїНоменклатури_Const.TABLE} AS Довідник_СеріїНоменклатури ON Довідник_СеріїНоменклатури.uid = 
-        ТовариНаСкладах.{ТовариНаСкладах_Залишки_TablePart.Серія}
+        ТовариНаСкладах.{Залишки.Серія}
     LEFT JOIN {ПакуванняОдиниціВиміру_Const.TABLE} AS Довідник_ПакуванняОдиниціВиміру ON Довідник_ПакуванняОдиниціВиміру.uid = 
         Довідник_Номенклатура.{Номенклатура_Const.ОдиницяВиміру}
 ";
@@ -246,14 +244,14 @@ GROUP BY
         ОдиницяВиміру, ОдиницяВиміру_Назва
     ), ())
 HAVING
-    SUM(ТовариНаСкладах.{ТовариНаСкладах_Залишки_TablePart.ВНаявності}) != 0  
+    SUM(ТовариНаСкладах.{Залишки.ВНаявності}) != 0  
 ORDER BY 
     Номенклатура_Назва
 ";
         #endregion
 
         SelectRequest_Record res = await Config.Kernel.DataBase.SelectRequest(query);
-        var data = res.ListRow.Select(item =>
+        IEnumerable<ItemRow> data = res.ListRow.Select(item =>
         {
             ItemRow row = ItemRow.New();
             row.Номенклатура = new(item["Номенклатура"], item["Номенклатура_Назва"]);

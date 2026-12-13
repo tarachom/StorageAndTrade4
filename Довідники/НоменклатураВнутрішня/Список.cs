@@ -41,10 +41,7 @@ public partial class НоменклатураВнутрішня_Список : A
         Папки.CallBack_Activate = async uniqueID =>
         {
             //Відбір по полю Папка
-            ParentWhereList = uniqueID.IsEmpty() ?
-                [new(НоменклатураВнутрішня_Const.Папка, Comparison.ISNULL, null, true) { Group = "topLevel" },
-                new(Comparison.OR, НоменклатураВнутрішня_Const.Папка, Comparison.EQ, Guid.Empty) { Group = "topLevel" }]
-                : [new(НоменклатураВнутрішня_Const.Папка, Comparison.EQ, uniqueID.UGuid)];
+            ParentWhereList = [new(НоменклатураВнутрішня_Const.Папка, Comparison.Empty, uniqueID.ToSqlWhere(), true)];
 
             if (!UseHierarchy.Active && TypeWhereState == TypeWhere.Standart)
             {

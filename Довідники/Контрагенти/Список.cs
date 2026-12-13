@@ -42,10 +42,7 @@ public partial class Контрагенти_Список : A_Контраген�
         Папки.CallBack_Activate = async uniqueID =>
         {
             //Відбір по полю Папка
-            ParentWhereList = uniqueID.IsEmpty() ?
-                [new(Контрагенти_Const.Папка, Comparison.ISNULL, null, true) { Group = "topLevel" },
-                new(Comparison.OR, Контрагенти_Const.Папка, Comparison.EQ, Guid.Empty) { Group = "topLevel" }]
-                : [new(Контрагенти_Const.Папка, Comparison.EQ, uniqueID.UGuid)];
+            ParentWhereList = [new(Контрагенти_Const.Папка, Comparison.Empty, uniqueID.ToSqlWhere(), true)];
 
             if (!UseHierarchy.Active && TypeWhereState == TypeWhere.Standart)
             {

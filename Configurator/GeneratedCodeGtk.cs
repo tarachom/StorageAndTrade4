@@ -3,7 +3,7 @@
  *
  * Конфігурації ""Зберігання та Торгівля" для України"
  * Автор Тарахомин Юрій Іванович, accounting.org.ua
- * Дата конфігурації: 11.12.2026 12:14:28
+ * Дата конфігурації: 13.12.2026 16:41:40
  *
  *
  * Цей код згенерований в Конфігураторі 3. Шаблон Gtk4.xslt
@@ -484,47 +484,46 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* ОдиницяВиміру, pointer */
+                
                 Switch sw = Switch.New();
                 ПакуванняОдиниціВиміру_PointerControl ОдиницяВиміру = ПакуванняОдиниціВиміру_PointerControl.New();
                         ОдиницяВиміру.Caption = "";
                         ОдиницяВиміру.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ОдиницяВиміру.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ОдиницяВиміру.Pointer.UniqueID.UGuid;
+                        Where get() => new(Номенклатура_Const.ОдиницяВиміру, Comparison.Empty, ОдиницяВиміру.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Номенклатура_Const.ОдиницяВиміру, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Пакування:", ОдиницяВиміру, sw);
             }
             
             { /* ТипНоменклатури, enum */
+                
                 Switch sw = Switch.New();
                 
                         DropDownControl ТипНоменклатури = DropDownControl.NewWithValues(ПсевдонімиПерелічення.ТипиНоменклатури_Dict());
                         ТипНоменклатури.MarginStart = 5;
-                        object get() => (int)ПсевдонімиПерелічення.ТипиНоменклатури_FindByName(ТипНоменклатури.Value);
+                        ТипНоменклатури.OnСhanged = () => sw.Active = true;
+                        Where get() => new(Номенклатура_Const.ТипНоменклатури, Comparison.EQ, (int)ПсевдонімиПерелічення.ТипиНоменклатури_FindByName(ТипНоменклатури.Value));
                     
-                filterList.Add(new(Номенклатура_Const.ТипНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Тип:", ТипНоменклатури, sw);
             }
             
             { /* Категорія, pointer */
+                
                 Switch sw = Switch.New();
                 Категорії_PointerControl Категорія = Категорії_PointerControl.New();
                         Категорія.Caption = "";
                         Категорія.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Категорія.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Категорія.Pointer.UniqueID.UGuid;
+                        Where get() => new(Номенклатура_Const.Категорія, Comparison.Empty, Категорія.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Номенклатура_Const.Категорія, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Категорія:", Категорія, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -917,36 +916,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* ОдиницяВиміру, pointer */
+                
                 Switch sw = Switch.New();
                 ПакуванняОдиниціВиміру_PointerControl ОдиницяВиміру = ПакуванняОдиниціВиміру_PointerControl.New();
                         ОдиницяВиміру.Caption = "";
                         ОдиницяВиміру.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ОдиницяВиміру.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ОдиницяВиміру.Pointer.UniqueID.UGuid;
+                        Where get() => new(Номенклатура_Const.ОдиницяВиміру, Comparison.Empty, ОдиницяВиміру.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Номенклатура_Const.ОдиницяВиміру, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Пакування:", ОдиницяВиміру, sw);
             }
             
             { /* ТипНоменклатури, enum */
+                
                 Switch sw = Switch.New();
                 
                         DropDownControl ТипНоменклатури = DropDownControl.NewWithValues(ПсевдонімиПерелічення.ТипиНоменклатури_Dict());
                         ТипНоменклатури.MarginStart = 5;
-                        object get() => (int)ПсевдонімиПерелічення.ТипиНоменклатури_FindByName(ТипНоменклатури.Value);
+                        ТипНоменклатури.OnСhanged = () => sw.Active = true;
+                        Where get() => new(Номенклатура_Const.ТипНоменклатури, Comparison.EQ, (int)ПсевдонімиПерелічення.ТипиНоменклатури_FindByName(ТипНоменклатури.Value));
                     
-                filterList.Add(new(Номенклатура_Const.ТипНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Тип:", ТипНоменклатури, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -2018,36 +2015,33 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Код_R030, string */
+                
                 Switch sw = Switch.New();
                 
                         Entry Код_R030 = Entry.New();
                         Код_R030.WidthRequest = 300;
-                        object get() => Код_R030.GetText();
+                        Where get() => new(Валюти_Const.Код_R030, Comparison.EQ, Код_R030.GetText());
                     
-                filterList.Add(new(Валюти_Const.Код_R030, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("R030:", Код_R030, sw);
             }
             
             { /* ВиводитиКурсНаСтартову, boolean */
+                
                 Switch sw = Switch.New();
                 
                         CheckButton ВиводитиКурсНаСтартову = CheckButton.New();
                         ВиводитиКурсНаСтартову.OnActivate += (_, _) => sw.Active = ВиводитиКурсНаСтартову.Active;
-                        object get() => ВиводитиКурсНаСтартову.Active;
+                        Where get() => new(Валюти_Const.ВиводитиКурсНаСтартову, Comparison.EQ, ВиводитиКурсНаСтартову.Active);
                     
-                filterList.Add(new(Валюти_Const.ВиводитиКурсНаСтартову, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Показувати на стартовій:", ВиводитиКурсНаСтартову, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -2579,36 +2573,33 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Постачальник, boolean */
+                
                 Switch sw = Switch.New();
                 
                         CheckButton Постачальник = CheckButton.New();
                         Постачальник.OnActivate += (_, _) => sw.Active = Постачальник.Active;
-                        object get() => Постачальник.Active;
+                        Where get() => new(Контрагенти_Const.Постачальник, Comparison.EQ, Постачальник.Active);
                     
-                filterList.Add(new(Контрагенти_Const.Постачальник, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Постачальник:", Постачальник, sw);
             }
             
             { /* Покупець, boolean */
+                
                 Switch sw = Switch.New();
                 
                         CheckButton Покупець = CheckButton.New();
                         Покупець.OnActivate += (_, _) => sw.Active = Покупець.Active;
-                        object get() => Покупець.Active;
+                        Where get() => new(Контрагенти_Const.Покупець, Comparison.EQ, Покупець.Active);
                     
-                filterList.Add(new(Контрагенти_Const.Покупець, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Покупець:", Покупець, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -3090,36 +3081,35 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* ТипСкладу, enum */
+                
                 Switch sw = Switch.New();
                 
                         DropDownControl ТипСкладу = DropDownControl.NewWithValues(ПсевдонімиПерелічення.ТипиСкладів_Dict());
                         ТипСкладу.MarginStart = 5;
-                        object get() => (int)ПсевдонімиПерелічення.ТипиСкладів_FindByName(ТипСкладу.Value);
+                        ТипСкладу.OnСhanged = () => sw.Active = true;
+                        Where get() => new(Склади_Const.ТипСкладу, Comparison.EQ, (int)ПсевдонімиПерелічення.ТипиСкладів_FindByName(ТипСкладу.Value));
                     
-                filterList.Add(new(Склади_Const.ТипСкладу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Тип cкладу:", ТипСкладу, sw);
             }
             
             { /* НалаштуванняАдресногоЗберігання, enum */
+                
                 Switch sw = Switch.New();
                 
                         DropDownControl НалаштуванняАдресногоЗберігання = DropDownControl.NewWithValues(ПсевдонімиПерелічення.НалаштуванняАдресногоЗберігання_Dict());
                         НалаштуванняАдресногоЗберігання.MarginStart = 5;
-                        object get() => (int)ПсевдонімиПерелічення.НалаштуванняАдресногоЗберігання_FindByName(НалаштуванняАдресногоЗберігання.Value);
+                        НалаштуванняАдресногоЗберігання.OnСhanged = () => sw.Active = true;
+                        Where get() => new(Склади_Const.НалаштуванняАдресногоЗберігання, Comparison.EQ, (int)ПсевдонімиПерелічення.НалаштуванняАдресногоЗберігання_FindByName(НалаштуванняАдресногоЗберігання.Value));
                     
-                filterList.Add(new(Склади_Const.НалаштуванняАдресногоЗберігання, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Адресне зберігання:", НалаштуванняАдресногоЗберігання, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -3565,25 +3555,21 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВидиЦін_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВидиЦін_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -4687,36 +4673,33 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(СтруктураПідприємства_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(СтруктураПідприємства_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Категорія, pointer */
+                
                 Switch sw = Switch.New();
                 Категорії_PointerControl Категорія = Категорії_PointerControl.New();
                         Категорія.Caption = "";
                         Категорія.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Категорія.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Категорія.Pointer.UniqueID.UGuid;
+                        Where get() => new(СтруктураПідприємства_Const.Категорія, Comparison.Empty, Категорія.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(СтруктураПідприємства_Const.Категорія, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Категорія:", Категорія, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -7370,25 +7353,21 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(Каси_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Каси_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -7880,25 +7859,21 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(БанківськіРахункиОрганізацій_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(БанківськіРахункиОрганізацій_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -8171,36 +8146,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ДоговориКонтрагентів_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ДоговориКонтрагентів_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* ТипДоговору, enum */
+                
                 Switch sw = Switch.New();
                 
                         DropDownControl ТипДоговору = DropDownControl.NewWithValues(ПсевдонімиПерелічення.ТипДоговорів_Dict());
                         ТипДоговору.MarginStart = 5;
-                        object get() => (int)ПсевдонімиПерелічення.ТипДоговорів_FindByName(ТипДоговору.Value);
+                        ТипДоговору.OnСhanged = () => sw.Active = true;
+                        Where get() => new(ДоговориКонтрагентів_Const.ТипДоговору, Comparison.EQ, (int)ПсевдонімиПерелічення.ТипДоговорів_FindByName(ТипДоговору.Value));
                     
-                filterList.Add(new(ДоговориКонтрагентів_Const.ТипДоговору, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Тип:", ТипДоговору, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -8696,25 +8669,21 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(БанківськіРахункиКонтрагентів_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(БанківськіРахункиКонтрагентів_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -8987,25 +8956,22 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* ВидРухуКоштів, enum */
+                
                 Switch sw = Switch.New();
                 
                         DropDownControl ВидРухуКоштів = DropDownControl.NewWithValues(ПсевдонімиПерелічення.ВидиРухуКоштів_Dict());
                         ВидРухуКоштів.MarginStart = 5;
-                        object get() => (int)ПсевдонімиПерелічення.ВидиРухуКоштів_FindByName(ВидРухуКоштів.Value);
+                        ВидРухуКоштів.OnСhanged = () => sw.Active = true;
+                        Where get() => new(СтаттяРухуКоштів_Const.ВидРухуКоштів, Comparison.EQ, (int)ПсевдонімиПерелічення.ВидиРухуКоштів_FindByName(ВидРухуКоштів.Value));
                     
-                filterList.Add(new(СтаттяРухуКоштів_Const.ВидРухуКоштів, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("ВидРухуКоштів:", ВидРухуКоштів, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -9529,25 +9495,22 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* ТипДокументу, enum */
+                
                 Switch sw = Switch.New();
                 
                         DropDownControl ТипДокументу = DropDownControl.NewWithValues(ПсевдонімиПерелічення.ТипДокументуПартіяТоварівКомпозит_Dict());
                         ТипДокументу.MarginStart = 5;
-                        object get() => (int)ПсевдонімиПерелічення.ТипДокументуПартіяТоварівКомпозит_FindByName(ТипДокументу.Value);
+                        ТипДокументу.OnСhanged = () => sw.Active = true;
+                        Where get() => new(ПартіяТоварівКомпозит_Const.ТипДокументу, Comparison.EQ, (int)ПсевдонімиПерелічення.ТипДокументуПартіяТоварівКомпозит_FindByName(ТипДокументу.Value));
                     
-                filterList.Add(new(ПартіяТоварівКомпозит_Const.ТипДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Тип документу:", ТипДокументу, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -11148,36 +11111,34 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(СкладськіПриміщення_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(СкладськіПриміщення_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* НалаштуванняАдресногоЗберігання, enum */
+                
                 Switch sw = Switch.New();
                 
                         DropDownControl НалаштуванняАдресногоЗберігання = DropDownControl.NewWithValues(ПсевдонімиПерелічення.НалаштуванняАдресногоЗберігання_Dict());
                         НалаштуванняАдресногоЗберігання.MarginStart = 5;
-                        object get() => (int)ПсевдонімиПерелічення.НалаштуванняАдресногоЗберігання_FindByName(НалаштуванняАдресногоЗберігання.Value);
+                        НалаштуванняАдресногоЗберігання.OnСhanged = () => sw.Active = true;
+                        Where get() => new(СкладськіПриміщення_Const.НалаштуванняАдресногоЗберігання, Comparison.EQ, (int)ПсевдонімиПерелічення.НалаштуванняАдресногоЗберігання_FindByName(НалаштуванняАдресногоЗберігання.Value));
                     
-                filterList.Add(new(СкладськіПриміщення_Const.НалаштуванняАдресногоЗберігання, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Налаштування:", НалаштуванняАдресногоЗберігання, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -11584,25 +11545,21 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Приміщення, pointer */
+                
                 Switch sw = Switch.New();
                 СкладськіПриміщення_PointerControl Приміщення = СкладськіПриміщення_PointerControl.New();
                         Приміщення.Caption = "";
                         Приміщення.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Приміщення.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Приміщення.Pointer.UniqueID.UGuid;
+                        Where get() => new(СкладськіКомірки_Const.Приміщення, Comparison.Empty, Приміщення.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(СкладськіКомірки_Const.Приміщення, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Приміщення:", Приміщення, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -13762,112 +13719,116 @@ namespace GeneratedCode.Довідники.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Код, string */
+                
                 Switch sw = Switch.New();
                 
                         Entry Код = Entry.New();
                         Код.WidthRequest = 300;
-                        object get() => Код.GetText();
+                        Where get() => new(ПланРахунків_Const.Код, Comparison.EQ, Код.GetText());
                     
-                filterList.Add(new(ПланРахунків_Const.Код, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Код:", Код, sw);
             }
             
             { /* Клас, integer */
+                
                 Switch sw = Switch.New();
                 
                         IntegerControl Клас = IntegerControl.New();
-                        object get() => Клас.Value;
+                        Where get() => new(ПланРахунків_Const.Клас, Comparison.EQ, Клас.Value);
                     
-                filterList.Add(new(ПланРахунків_Const.Клас, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Клас:", Клас, sw);
             }
             
             { /* Кількісний, boolean */
+                
                 Switch sw = Switch.New();
                 
                         CheckButton Кількісний = CheckButton.New();
                         Кількісний.OnActivate += (_, _) => sw.Active = Кількісний.Active;
-                        object get() => Кількісний.Active;
+                        Where get() => new(ПланРахунків_Const.Кількісний, Comparison.EQ, Кількісний.Active);
                     
-                filterList.Add(new(ПланРахунків_Const.Кількісний, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Кількісний:", Кількісний, sw);
             }
             
             { /* Сумовий, boolean */
+                
                 Switch sw = Switch.New();
                 
                         CheckButton Сумовий = CheckButton.New();
                         Сумовий.OnActivate += (_, _) => sw.Active = Сумовий.Active;
-                        object get() => Сумовий.Active;
+                        Where get() => new(ПланРахунків_Const.Сумовий, Comparison.EQ, Сумовий.Active);
                     
-                filterList.Add(new(ПланРахунків_Const.Сумовий, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сумовий:", Сумовий, sw);
             }
             
             { /* Валютний, boolean */
+                
                 Switch sw = Switch.New();
                 
                         CheckButton Валютний = CheckButton.New();
                         Валютний.OnActivate += (_, _) => sw.Active = Валютний.Active;
-                        object get() => Валютний.Active;
+                        Where get() => new(ПланРахунків_Const.Валютний, Comparison.EQ, Валютний.Active);
                     
-                filterList.Add(new(ПланРахунків_Const.Валютний, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валютний:", Валютний, sw);
             }
             
             { /* Забалансовий, boolean */
+                
                 Switch sw = Switch.New();
                 
                         CheckButton Забалансовий = CheckButton.New();
                         Забалансовий.OnActivate += (_, _) => sw.Active = Забалансовий.Active;
-                        object get() => Забалансовий.Active;
+                        Where get() => new(ПланРахунків_Const.Забалансовий, Comparison.EQ, Забалансовий.Active);
                     
-                filterList.Add(new(ПланРахунків_Const.Забалансовий, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Забалансовий:", Забалансовий, sw);
             }
             
             { /* Субконто1, string */
+                
                 Switch sw = Switch.New();
                 
                         Entry Субконто1 = Entry.New();
                         Субконто1.WidthRequest = 300;
-                        object get() => Субконто1.GetText();
+                        Where get() => new(ПланРахунків_Const.Субконто1, Comparison.EQ, Субконто1.GetText());
                     
-                filterList.Add(new(ПланРахунків_Const.Субконто1, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Субконто 1:", Субконто1, sw);
             }
             
             { /* Субконто2, string */
+                
                 Switch sw = Switch.New();
                 
                         Entry Субконто2 = Entry.New();
                         Субконто2.WidthRequest = 300;
-                        object get() => Субконто2.GetText();
+                        Where get() => new(ПланРахунків_Const.Субконто2, Comparison.EQ, Субконто2.GetText());
                     
-                filterList.Add(new(ПланРахунків_Const.Субконто2, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Субконто 2:", Субконто2, sw);
             }
             
             { /* Субконто3, string */
+                
                 Switch sw = Switch.New();
                 
                         Entry Субконто3 = Entry.New();
                         Субконто3.WidthRequest = 300;
-                        object get() => Субконто3.GetText();
+                        Where get() => new(ПланРахунків_Const.Субконто3, Comparison.EQ, Субконто3.GetText());
                     
-                filterList.Add(new(ПланРахунків_Const.Субконто3, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Субконто 3:", Субконто3, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -17758,79 +17719,80 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняПостачальнику_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняПостачальнику_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняПостачальнику_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняПостачальнику_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняПостачальнику_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняПостачальнику_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняПостачальнику_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняПостачальнику_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ЗамовленняПостачальнику_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ЗамовленняПостачальнику_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняПостачальнику_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняПостачальнику_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -18354,90 +18316,92 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -18941,90 +18905,92 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоступленняТоварівТаПослуг_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоступленняТоварівТаПослуг_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -19554,90 +19520,92 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняКлієнта_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняКлієнта_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняКлієнта_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняКлієнта_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняКлієнта_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняКлієнта_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняКлієнта_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняКлієнта_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняКлієнта_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняКлієнта_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ЗамовленняКлієнта_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ЗамовленняКлієнта_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняКлієнта_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняКлієнта_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -20171,90 +20139,92 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(РеалізаціяТоварівТаПослуг_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РеалізаціяТоварівТаПослуг_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(РеалізаціяТоварівТаПослуг_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РеалізаціяТоварівТаПослуг_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(РеалізаціяТоварівТаПослуг_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РеалізаціяТоварівТаПослуг_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(РеалізаціяТоварівТаПослуг_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РеалізаціяТоварівТаПослуг_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(РеалізаціяТоварівТаПослуг_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РеалізаціяТоварівТаПослуг_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(РеалізаціяТоварівТаПослуг_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(РеалізаціяТоварівТаПослуг_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(РеалізаціяТоварівТаПослуг_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РеалізаціяТоварівТаПослуг_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -20710,58 +20680,57 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВстановленняЦінНоменклатури_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВстановленняЦінНоменклатури_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВстановленняЦінНоменклатури_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВстановленняЦінНоменклатури_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* ВидЦіни, pointer */
+                
                 Switch sw = Switch.New();
                 ВидиЦін_PointerControl ВидЦіни = ВидиЦін_PointerControl.New();
                         ВидЦіни.Caption = "";
                         ВидЦіни.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ВидЦіни.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ВидЦіни.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВстановленняЦінНоменклатури_Const.ВидЦіни, Comparison.Empty, ВидЦіни.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВстановленняЦінНоменклатури_Const.ВидЦіни, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Вид ціни:", ВидЦіни, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВстановленняЦінНоменклатури_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВстановленняЦінНоменклатури_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -21271,79 +21240,80 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПрихіднийКасовийОрдер_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПрихіднийКасовийОрдер_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПрихіднийКасовийОрдер_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПрихіднийКасовийОрдер_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПрихіднийКасовийОрдер_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПрихіднийКасовийОрдер_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПрихіднийКасовийОрдер_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПрихіднийКасовийОрдер_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ПрихіднийКасовийОрдер_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ПрихіднийКасовийОрдер_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПрихіднийКасовийОрдер_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПрихіднийКасовийОрдер_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -21871,79 +21841,80 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозхіднийКасовийОрдер_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозхіднийКасовийОрдер_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозхіднийКасовийОрдер_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозхіднийКасовийОрдер_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозхіднийКасовийОрдер_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозхіднийКасовийОрдер_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозхіднийКасовийОрдер_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозхіднийКасовийОрдер_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(РозхіднийКасовийОрдер_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(РозхіднийКасовийОрдер_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозхіднийКасовийОрдер_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозхіднийКасовийОрдер_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -22393,58 +22364,57 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПереміщенняТоварів_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПереміщенняТоварів_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* СкладВідправник, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl СкладВідправник = Склади_PointerControl.New();
                         СкладВідправник.Caption = "";
                         СкладВідправник.AfterSelectFunc = () => sw.Active = true;
-                        object get() => СкладВідправник.Pointer.UniqueID.IsEmpty() ? DBNull.Value : СкладВідправник.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПереміщенняТоварів_Const.СкладВідправник, Comparison.Empty, СкладВідправник.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПереміщенняТоварів_Const.СкладВідправник, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад відправник:", СкладВідправник, sw);
             }
             
             { /* СкладОтримувач, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl СкладОтримувач = Склади_PointerControl.New();
                         СкладОтримувач.Caption = "";
                         СкладОтримувач.AfterSelectFunc = () => sw.Active = true;
-                        object get() => СкладОтримувач.Pointer.UniqueID.IsEmpty() ? DBNull.Value : СкладОтримувач.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПереміщенняТоварів_Const.СкладОтримувач, Comparison.Empty, СкладОтримувач.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПереміщенняТоварів_Const.СкладОтримувач, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад отримувач:", СкладОтримувач, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПереміщенняТоварів_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПереміщенняТоварів_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -22954,90 +22924,92 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівПостачальнику_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівПостачальнику_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівПостачальнику_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівПостачальнику_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівПостачальнику_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівПостачальнику_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівПостачальнику_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівПостачальнику_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівПостачальнику_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівПостачальнику_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ПоверненняТоварівПостачальнику_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ПоверненняТоварівПостачальнику_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівПостачальнику_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівПостачальнику_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -23571,90 +23543,92 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівВідКлієнта_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівВідКлієнта_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівВідКлієнта_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівВідКлієнта_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівВідКлієнта_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівВідКлієнта_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівВідКлієнта_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівВідКлієнта_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівВідКлієнта_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівВідКлієнта_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ПоверненняТоварівВідКлієнта_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ПоверненняТоварівВідКлієнта_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПоверненняТоварівВідКлієнта_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПоверненняТоварівВідКлієнта_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -24162,79 +24136,80 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(АктВиконанихРобіт_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(АктВиконанихРобіт_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(АктВиконанихРобіт_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(АктВиконанихРобіт_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(АктВиконанихРобіт_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(АктВиконанихРобіт_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(АктВиконанихРобіт_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(АктВиконанихРобіт_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(АктВиконанихРобіт_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(АктВиконанихРобіт_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(АктВиконанихРобіт_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(АктВиконанихРобіт_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -24706,69 +24681,69 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВведенняЗалишків_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВведенняЗалишків_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВведенняЗалишків_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВведенняЗалишків_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВведенняЗалишків_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВведенняЗалишків_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВведенняЗалишків_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВведенняЗалишків_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВведенняЗалишків_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВведенняЗалишків_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -25184,47 +25159,45 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(НадлишкиТоварів_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(НадлишкиТоварів_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(НадлишкиТоварів_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(НадлишкиТоварів_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(НадлишкиТоварів_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(НадлишкиТоварів_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -25620,47 +25593,45 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПересортицяТоварів_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПересортицяТоварів_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПересортицяТоварів_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПересортицяТоварів_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПересортицяТоварів_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПересортицяТоварів_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -26082,58 +26053,57 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПерерахунокТоварів_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПерерахунокТоварів_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПерерахунокТоварів_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПерерахунокТоварів_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Відповідальний, pointer */
+                
                 Switch sw = Switch.New();
                 ФізичніОсоби_PointerControl Відповідальний = ФізичніОсоби_PointerControl.New();
                         Відповідальний.Caption = "";
                         Відповідальний.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Відповідальний.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Відповідальний.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПерерахунокТоварів_Const.Відповідальний, Comparison.Empty, Відповідальний.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПерерахунокТоварів_Const.Відповідальний, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Відповідальний:", Відповідальний, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПерерахунокТоварів_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПерерахунокТоварів_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -26565,57 +26535,56 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПсуванняТоварів_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПсуванняТоварів_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПсуванняТоварів_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПсуванняТоварів_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ПсуванняТоварів_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ПсуванняТоварів_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПсуванняТоварів_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПсуванняТоварів_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -27067,68 +27036,68 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВнутрішнєСпоживанняТоварів_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВнутрішнєСпоживанняТоварів_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВнутрішнєСпоживанняТоварів_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВнутрішнєСпоживанняТоварів_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВнутрішнєСпоживанняТоварів_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВнутрішнєСпоживанняТоварів_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ВнутрішнєСпоживанняТоварів_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ВнутрішнєСпоживанняТоварів_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВнутрішнєСпоживанняТоварів_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВнутрішнєСпоживанняТоварів_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -27642,90 +27611,92 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(РахунокФактура_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РахунокФактура_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(РахунокФактура_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РахунокФактура_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(РахунокФактура_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РахунокФактура_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(РахунокФактура_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РахунокФактура_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(РахунокФактура_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РахунокФактура_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(РахунокФактура_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(РахунокФактура_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(РахунокФактура_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РахунокФактура_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -28155,47 +28126,45 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозміщенняТоварівНаСкладі_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозміщенняТоварівНаСкладі_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* ДокументПоступлення, pointer */
+                
                 Switch sw = Switch.New();
                 ПоступленняТоварівТаПослуг_PointerControl ДокументПоступлення = ПоступленняТоварівТаПослуг_PointerControl.New();
                         ДокументПоступлення.Caption = "";
                         ДокументПоступлення.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ДокументПоступлення.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ДокументПоступлення.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозміщенняТоварівНаСкладі_Const.ДокументПоступлення, Comparison.Empty, ДокументПоступлення.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозміщенняТоварівНаСкладі_Const.ДокументПоступлення, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Документ поступлення:", ДокументПоступлення, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозміщенняТоварівНаСкладі_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозміщенняТоварівНаСкладі_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -28591,47 +28560,45 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПереміщенняТоварівНаСкладі_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПереміщенняТоварівНаСкладі_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПереміщенняТоварівНаСкладі_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПереміщенняТоварівНаСкладі_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПереміщенняТоварівНаСкладі_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПереміщенняТоварівНаСкладі_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -29027,47 +28994,45 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗбіркаТоварівНаСкладі_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗбіркаТоварівНаСкладі_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* ДокументРеалізації, pointer */
+                
                 Switch sw = Switch.New();
                 РеалізаціяТоварівТаПослуг_PointerControl ДокументРеалізації = РеалізаціяТоварівТаПослуг_PointerControl.New();
                         ДокументРеалізації.Caption = "";
                         ДокументРеалізації.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ДокументРеалізації.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ДокументРеалізації.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗбіркаТоварівНаСкладі_Const.ДокументРеалізації, Comparison.Empty, ДокументРеалізації.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗбіркаТоварівНаСкладі_Const.ДокументРеалізації, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Документ реалізації:", ДокументРеалізації, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗбіркаТоварівНаСкладі_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗбіркаТоварівНаСкладі_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -29463,47 +29428,45 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозміщенняНоменклатуриПоКоміркам_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозміщенняНоменклатуриПоКоміркам_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозміщенняНоменклатуриПоКоміркам_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозміщенняНоменклатуриПоКоміркам_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозміщенняНоменклатуриПоКоміркам_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозміщенняНоменклатуриПоКоміркам_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -29873,36 +29836,33 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(КорегуванняБоргу_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(КорегуванняБоргу_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(КорегуванняБоргу_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(КорегуванняБоргу_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -30418,101 +30378,105 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняКлієнта_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняКлієнта_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняКлієнта_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняКлієнта_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняКлієнта_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняКлієнта_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняКлієнта_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняКлієнта_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняКлієнта_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняКлієнта_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ЗакриттяЗамовленняКлієнта_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ЗакриттяЗамовленняКлієнта_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* ПричинаЗакриттяЗамовлення, enum */
+                
                 Switch sw = Switch.New();
                 
                         DropDownControl ПричинаЗакриттяЗамовлення = DropDownControl.NewWithValues(ПсевдонімиПерелічення.ПричиниЗакриттяЗамовленняКлієнта_Dict());
                         ПричинаЗакриттяЗамовлення.MarginStart = 5;
-                        object get() => (int)ПсевдонімиПерелічення.ПричиниЗакриттяЗамовленняКлієнта_FindByName(ПричинаЗакриттяЗамовлення.Value);
+                        ПричинаЗакриттяЗамовлення.OnСhanged = () => sw.Active = true;
+                        Where get() => new(ЗакриттяЗамовленняКлієнта_Const.ПричинаЗакриттяЗамовлення, Comparison.EQ, (int)ПсевдонімиПерелічення.ПричиниЗакриттяЗамовленняКлієнта_FindByName(ПричинаЗакриттяЗамовлення.Value));
                     
-                filterList.Add(new(ЗакриттяЗамовленняКлієнта_Const.ПричинаЗакриттяЗамовлення, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Причина:", ПричинаЗакриттяЗамовлення, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняКлієнта_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняКлієнта_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -31050,90 +31014,92 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяРахункуФактури_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяРахункуФактури_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяРахункуФактури_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяРахункуФактури_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяРахункуФактури_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяРахункуФактури_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяРахункуФактури_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяРахункуФактури_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяРахункуФактури_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяРахункуФактури_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ЗакриттяРахункуФактури_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ЗакриттяРахункуФактури_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяРахункуФактури_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяРахункуФактури_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -31693,101 +31659,105 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняПостачальнику_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняПостачальнику_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняПостачальнику_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняПостачальнику_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняПостачальнику_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняПостачальнику_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняПостачальнику_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняПостачальнику_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняПостачальнику_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняПостачальнику_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* СумаДокументу, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl СумаДокументу = NumericControl.New();
-                        object get() => СумаДокументу.Value;
+                        Where get() => new(ЗакриттяЗамовленняПостачальнику_Const.СумаДокументу, Comparison.EQ, СумаДокументу.Value);
                     
-                filterList.Add(new(ЗакриттяЗамовленняПостачальнику_Const.СумаДокументу, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Сума:", СумаДокументу, sw);
             }
             
             { /* ПричинаЗакриттяЗамовлення, enum */
+                
                 Switch sw = Switch.New();
                 
                         DropDownControl ПричинаЗакриттяЗамовлення = DropDownControl.NewWithValues(ПсевдонімиПерелічення.ПричиниЗакриттяЗамовленняПостачальнику_Dict());
                         ПричинаЗакриттяЗамовлення.MarginStart = 5;
-                        object get() => (int)ПсевдонімиПерелічення.ПричиниЗакриттяЗамовленняПостачальнику_FindByName(ПричинаЗакриттяЗамовлення.Value);
+                        ПричинаЗакриттяЗамовлення.OnСhanged = () => sw.Active = true;
+                        Where get() => new(ЗакриттяЗамовленняПостачальнику_Const.ПричинаЗакриттяЗамовлення, Comparison.EQ, (int)ПсевдонімиПерелічення.ПричиниЗакриттяЗамовленняПостачальнику_FindByName(ПричинаЗакриттяЗамовлення.Value));
                     
-                filterList.Add(new(ЗакриттяЗамовленняПостачальнику_Const.ПричинаЗакриттяЗамовлення, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Причина:", ПричинаЗакриттяЗамовлення, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗакриттяЗамовленняПостачальнику_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗакриттяЗамовленняПостачальнику_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -33185,47 +33155,45 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(АвансовийЗвіт_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(АвансовийЗвіт_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* ФізичнаОсоба, pointer */
+                
                 Switch sw = Switch.New();
                 ФізичніОсоби_PointerControl ФізичнаОсоба = ФізичніОсоби_PointerControl.New();
                         ФізичнаОсоба.Caption = "";
                         ФізичнаОсоба.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ФізичнаОсоба.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ФізичнаОсоба.Pointer.UniqueID.UGuid;
+                        Where get() => new(АвансовийЗвіт_Const.ФізичнаОсоба, Comparison.Empty, ФізичнаОсоба.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(АвансовийЗвіт_Const.ФізичнаОсоба, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Фізична особа:", ФізичнаОсоба, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(АвансовийЗвіт_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(АвансовийЗвіт_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -33603,36 +33571,33 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(Амортизація_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Амортизація_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(Амортизація_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Амортизація_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -33992,36 +33957,33 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВизначенняФінансовогоРезультату_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВизначенняФінансовогоРезультату_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВизначенняФінансовогоРезультату_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВизначенняФінансовогоРезультату_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -34689,47 +34651,45 @@ namespace GeneratedCode.Документи.ТабличніСписки
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВиготовленняПродукції_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВиготовленняПродукції_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Підрозділ, pointer */
+                
                 Switch sw = Switch.New();
                 СтруктураПідприємства_PointerControl Підрозділ = СтруктураПідприємства_PointerControl.New();
                         Підрозділ.Caption = "";
                         Підрозділ.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Підрозділ.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Підрозділ.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВиготовленняПродукції_Const.Підрозділ, Comparison.Empty, Підрозділ.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВиготовленняПродукції_Const.Підрозділ, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Підрозділ:", Підрозділ, sw);
             }
             
             { /* Автор, pointer */
+                
                 Switch sw = Switch.New();
                 Користувачі_PointerControl Автор = Користувачі_PointerControl.New();
                         Автор.Caption = "";
                         Автор.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Автор.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Автор.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВиготовленняПродукції_Const.Автор, Comparison.Empty, Автор.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВиготовленняПродукції_Const.Автор, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Автор:", Автор, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -48429,79 +48389,80 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Номенклатура, pointer */
+                
                 Switch sw = Switch.New();
                 Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
                         Номенклатура.Caption = "";
                         Номенклатура.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Номенклатура.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Номенклатура.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЦіниНоменклатури_Const.Номенклатура, Comparison.Empty, Номенклатура.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЦіниНоменклатури_Const.Номенклатура, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Номенклатура:", Номенклатура, sw);
             }
             
             { /* ХарактеристикаНоменклатури, pointer */
+                
                 Switch sw = Switch.New();
                 ХарактеристикиНоменклатури_PointerControl ХарактеристикаНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
                         ХарактеристикаНоменклатури.Caption = "";
                         ХарактеристикаНоменклатури.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ХарактеристикаНоменклатури.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ХарактеристикаНоменклатури.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЦіниНоменклатури_Const.ХарактеристикаНоменклатури, Comparison.Empty, ХарактеристикаНоменклатури.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЦіниНоменклатури_Const.ХарактеристикаНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Характеристика:", ХарактеристикаНоменклатури, sw);
             }
             
             { /* ВидЦіни, pointer */
+                
                 Switch sw = Switch.New();
                 ВидиЦін_PointerControl ВидЦіни = ВидиЦін_PointerControl.New();
                         ВидЦіни.Caption = "";
                         ВидЦіни.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ВидЦіни.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ВидЦіни.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЦіниНоменклатури_Const.ВидЦіни, Comparison.Empty, ВидЦіни.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЦіниНоменклатури_Const.ВидЦіни, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("ВидЦіни:", ВидЦіни, sw);
             }
             
             { /* Ціна, numeric */
+                
                 Switch sw = Switch.New();
                 
                         NumericControl Ціна = NumericControl.New();
-                        object get() => Ціна.Value;
+                        Where get() => new(ЦіниНоменклатури_Const.Ціна, Comparison.EQ, Ціна.Value);
                     
-                filterList.Add(new(ЦіниНоменклатури_Const.Ціна, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Ціна:", Ціна, sw);
             }
             
             { /* Пакування, pointer */
+                
                 Switch sw = Switch.New();
                 ПакуванняОдиниціВиміру_PointerControl Пакування = ПакуванняОдиниціВиміру_PointerControl.New();
                         Пакування.Caption = "";
                         Пакування.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Пакування.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Пакування.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЦіниНоменклатури_Const.Пакування, Comparison.Empty, Пакування.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЦіниНоменклатури_Const.Пакування, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Пакування:", Пакування, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЦіниНоменклатури_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЦіниНоменклатури_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -49852,58 +49813,57 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Номенклатура, pointer */
+                
                 Switch sw = Switch.New();
                 Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
                         Номенклатура.Caption = "";
                         Номенклатура.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Номенклатура.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Номенклатура.Pointer.UniqueID.UGuid;
+                        Where get() => new(ТовариНаСкладах_Const.Номенклатура, Comparison.Empty, Номенклатура.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ТовариНаСкладах_Const.Номенклатура, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Номенклатура:", Номенклатура, sw);
             }
             
             { /* ХарактеристикаНоменклатури, pointer */
+                
                 Switch sw = Switch.New();
                 ХарактеристикиНоменклатури_PointerControl ХарактеристикаНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
                         ХарактеристикаНоменклатури.Caption = "";
                         ХарактеристикаНоменклатури.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ХарактеристикаНоменклатури.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ХарактеристикаНоменклатури.Pointer.UniqueID.UGuid;
+                        Where get() => new(ТовариНаСкладах_Const.ХарактеристикаНоменклатури, Comparison.Empty, ХарактеристикаНоменклатури.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ТовариНаСкладах_Const.ХарактеристикаНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Характеристика:", ХарактеристикаНоменклатури, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ТовариНаСкладах_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ТовариНаСкладах_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Серія, pointer */
+                
                 Switch sw = Switch.New();
                 СеріїНоменклатури_PointerControl Серія = СеріїНоменклатури_PointerControl.New();
                         Серія.Caption = "";
                         Серія.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Серія.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Серія.Pointer.UniqueID.UGuid;
+                        Where get() => new(ТовариНаСкладах_Const.Серія, Comparison.Empty, Серія.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ТовариНаСкладах_Const.Серія, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Серія:", Серія, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -50288,58 +50248,57 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* ЗамовленняКлієнта, pointer */
+                
                 Switch sw = Switch.New();
                 ЗамовленняКлієнта_PointerControl ЗамовленняКлієнта = ЗамовленняКлієнта_PointerControl.New();
                         ЗамовленняКлієнта.Caption = "";
                         ЗамовленняКлієнта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ЗамовленняКлієнта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ЗамовленняКлієнта.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняКлієнтів_Const.ЗамовленняКлієнта, Comparison.Empty, ЗамовленняКлієнта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняКлієнтів_Const.ЗамовленняКлієнта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Замовлення клієнта:", ЗамовленняКлієнта, sw);
             }
             
             { /* Номенклатура, pointer */
+                
                 Switch sw = Switch.New();
                 Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
                         Номенклатура.Caption = "";
                         Номенклатура.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Номенклатура.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Номенклатура.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняКлієнтів_Const.Номенклатура, Comparison.Empty, Номенклатура.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняКлієнтів_Const.Номенклатура, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Номенклатура:", Номенклатура, sw);
             }
             
             { /* ХарактеристикаНоменклатури, pointer */
+                
                 Switch sw = Switch.New();
                 ХарактеристикиНоменклатури_PointerControl ХарактеристикаНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
                         ХарактеристикаНоменклатури.Caption = "";
                         ХарактеристикаНоменклатури.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ХарактеристикаНоменклатури.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ХарактеристикаНоменклатури.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняКлієнтів_Const.ХарактеристикаНоменклатури, Comparison.Empty, ХарактеристикаНоменклатури.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняКлієнтів_Const.ХарактеристикаНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Характеристика:", ХарактеристикаНоменклатури, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняКлієнтів_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняКлієнтів_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -50647,36 +50606,33 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозрахункиЗКлієнтами_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозрахункиЗКлієнтами_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозрахункиЗКлієнтами_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозрахункиЗКлієнтами_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -51137,80 +51093,81 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(Закупівлі_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Закупівлі_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(Закупівлі_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Закупівлі_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(Закупівлі_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Закупівлі_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Договір, pointer */
+                
                 Switch sw = Switch.New();
                 ДоговориКонтрагентів_PointerControl Договір = ДоговориКонтрагентів_PointerControl.New();
                         Договір.Caption = "";
                         Договір.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Договір.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Договір.Pointer.UniqueID.UGuid;
+                        Where get() => new(Закупівлі_Const.Договір, Comparison.Empty, Договір.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Закупівлі_Const.Договір, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Договір:", Договір, sw);
             }
             
             { /* Номенклатура, pointer */
+                
                 Switch sw = Switch.New();
                 Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
                         Номенклатура.Caption = "";
                         Номенклатура.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Номенклатура.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Номенклатура.Pointer.UniqueID.UGuid;
+                        Where get() => new(Закупівлі_Const.Номенклатура, Comparison.Empty, Номенклатура.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Закупівлі_Const.Номенклатура, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Номенклатура:", Номенклатура, sw);
             }
             
             { /* ХарактеристикаНоменклатури, pointer */
+                
                 Switch sw = Switch.New();
                 ХарактеристикиНоменклатури_PointerControl ХарактеристикаНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
                         ХарактеристикаНоменклатури.Caption = "";
                         ХарактеристикаНоменклатури.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ХарактеристикаНоменклатури.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ХарактеристикаНоменклатури.Pointer.UniqueID.UGuid;
+                        Where get() => new(Закупівлі_Const.ХарактеристикаНоменклатури, Comparison.Empty, ХарактеристикаНоменклатури.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Закупівлі_Const.ХарактеристикаНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Характеристика:", ХарактеристикаНоменклатури, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -51599,47 +51556,45 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Номенклатура, pointer */
+                
                 Switch sw = Switch.New();
                 Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
                         Номенклатура.Caption = "";
                         Номенклатура.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Номенклатура.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Номенклатура.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВільніЗалишки_Const.Номенклатура, Comparison.Empty, Номенклатура.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВільніЗалишки_Const.Номенклатура, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Номенклатура:", Номенклатура, sw);
             }
             
             { /* ХарактеристикаНоменклатури, pointer */
+                
                 Switch sw = Switch.New();
                 ХарактеристикиНоменклатури_PointerControl ХарактеристикаНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
                         ХарактеристикаНоменклатури.Caption = "";
                         ХарактеристикаНоменклатури.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ХарактеристикаНоменклатури.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ХарактеристикаНоменклатури.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВільніЗалишки_Const.ХарактеристикаНоменклатури, Comparison.Empty, ХарактеристикаНоменклатури.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВільніЗалишки_Const.ХарактеристикаНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Характеристика:", ХарактеристикаНоменклатури, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ВільніЗалишки_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ВільніЗалишки_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -51999,58 +51954,57 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* ЗамовленняПостачальнику, pointer */
+                
                 Switch sw = Switch.New();
                 ЗамовленняПостачальнику_PointerControl ЗамовленняПостачальнику = ЗамовленняПостачальнику_PointerControl.New();
                         ЗамовленняПостачальнику.Caption = "";
                         ЗамовленняПостачальнику.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ЗамовленняПостачальнику.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ЗамовленняПостачальнику.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняПостачальникам_Const.ЗамовленняПостачальнику, Comparison.Empty, ЗамовленняПостачальнику.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняПостачальникам_Const.ЗамовленняПостачальнику, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Замовлення постачальнику:", ЗамовленняПостачальнику, sw);
             }
             
             { /* Номенклатура, pointer */
+                
                 Switch sw = Switch.New();
                 Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
                         Номенклатура.Caption = "";
                         Номенклатура.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Номенклатура.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Номенклатура.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняПостачальникам_Const.Номенклатура, Comparison.Empty, Номенклатура.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняПостачальникам_Const.Номенклатура, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Номенклатура:", Номенклатура, sw);
             }
             
             { /* ХарактеристикаНоменклатури, pointer */
+                
                 Switch sw = Switch.New();
                 ХарактеристикиНоменклатури_PointerControl ХарактеристикаНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
                         ХарактеристикаНоменклатури.Caption = "";
                         ХарактеристикаНоменклатури.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ХарактеристикаНоменклатури.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ХарактеристикаНоменклатури.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняПостачальникам_Const.ХарактеристикаНоменклатури, Comparison.Empty, ХарактеристикаНоменклатури.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняПостачальникам_Const.ХарактеристикаНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Характеристика:", ХарактеристикаНоменклатури, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ЗамовленняПостачальникам_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ЗамовленняПостачальникам_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -52357,36 +52311,33 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозрахункиЗПостачальниками_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозрахункиЗПостачальниками_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(РозрахункиЗПостачальниками_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РозрахункиЗПостачальниками_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -52717,47 +52668,45 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(РухКоштів_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РухКоштів_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Каса, pointer */
+                
                 Switch sw = Switch.New();
                 Каси_PointerControl Каса = Каси_PointerControl.New();
                         Каса.Caption = "";
                         Каса.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Каса.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Каса.Pointer.UniqueID.UGuid;
+                        Where get() => new(РухКоштів_Const.Каса, Comparison.Empty, Каса.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РухКоштів_Const.Каса, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса:", Каса, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(РухКоштів_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РухКоштів_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -53245,80 +53194,81 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПартіїТоварів_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПартіїТоварів_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* ПартіяТоварівКомпозит, pointer */
+                
                 Switch sw = Switch.New();
                 ПартіяТоварівКомпозит_PointerControl ПартіяТоварівКомпозит = ПартіяТоварівКомпозит_PointerControl.New();
                         ПартіяТоварівКомпозит.Caption = "";
                         ПартіяТоварівКомпозит.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ПартіяТоварівКомпозит.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ПартіяТоварівКомпозит.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПартіїТоварів_Const.ПартіяТоварівКомпозит, Comparison.Empty, ПартіяТоварівКомпозит.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПартіїТоварів_Const.ПартіяТоварівКомпозит, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Партія:", ПартіяТоварівКомпозит, sw);
             }
             
             { /* Номенклатура, pointer */
+                
                 Switch sw = Switch.New();
                 Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
                         Номенклатура.Caption = "";
                         Номенклатура.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Номенклатура.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Номенклатура.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПартіїТоварів_Const.Номенклатура, Comparison.Empty, Номенклатура.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПартіїТоварів_Const.Номенклатура, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Номенклатура:", Номенклатура, sw);
             }
             
             { /* ХарактеристикаНоменклатури, pointer */
+                
                 Switch sw = Switch.New();
                 ХарактеристикиНоменклатури_PointerControl ХарактеристикаНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
                         ХарактеристикаНоменклатури.Caption = "";
                         ХарактеристикаНоменклатури.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ХарактеристикаНоменклатури.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ХарактеристикаНоменклатури.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПартіїТоварів_Const.ХарактеристикаНоменклатури, Comparison.Empty, ХарактеристикаНоменклатури.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПартіїТоварів_Const.ХарактеристикаНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Характеристика:", ХарактеристикаНоменклатури, sw);
             }
             
             { /* Серія, pointer */
+                
                 Switch sw = Switch.New();
                 СеріїНоменклатури_PointerControl Серія = СеріїНоменклатури_PointerControl.New();
                         Серія.Caption = "";
                         Серія.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Серія.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Серія.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПартіїТоварів_Const.Серія, Comparison.Empty, Серія.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПартіїТоварів_Const.Серія, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Серія:", Серія, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(ПартіїТоварів_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ПартіїТоварів_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -53812,80 +53762,81 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(Продажі_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Продажі_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* Склад, pointer */
+                
                 Switch sw = Switch.New();
                 Склади_PointerControl Склад = Склади_PointerControl.New();
                         Склад.Caption = "";
                         Склад.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Склад.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Склад.Pointer.UniqueID.UGuid;
+                        Where get() => new(Продажі_Const.Склад, Comparison.Empty, Склад.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Продажі_Const.Склад, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Склад:", Склад, sw);
             }
             
             { /* Контрагент, pointer */
+                
                 Switch sw = Switch.New();
                 Контрагенти_PointerControl Контрагент = Контрагенти_PointerControl.New();
                         Контрагент.Caption = "";
                         Контрагент.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Контрагент.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Контрагент.Pointer.UniqueID.UGuid;
+                        Where get() => new(Продажі_Const.Контрагент, Comparison.Empty, Контрагент.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Продажі_Const.Контрагент, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Контрагент:", Контрагент, sw);
             }
             
             { /* Договір, pointer */
+                
                 Switch sw = Switch.New();
                 ДоговориКонтрагентів_PointerControl Договір = ДоговориКонтрагентів_PointerControl.New();
                         Договір.Caption = "";
                         Договір.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Договір.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Договір.Pointer.UniqueID.UGuid;
+                        Where get() => new(Продажі_Const.Договір, Comparison.Empty, Договір.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Продажі_Const.Договір, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Договір:", Договір, sw);
             }
             
             { /* Номенклатура, pointer */
+                
                 Switch sw = Switch.New();
                 Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
                         Номенклатура.Caption = "";
                         Номенклатура.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Номенклатура.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Номенклатура.Pointer.UniqueID.UGuid;
+                        Where get() => new(Продажі_Const.Номенклатура, Comparison.Empty, Номенклатура.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Продажі_Const.Номенклатура, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Номенклатура:", Номенклатура, sw);
             }
             
             { /* ХарактеристикаНоменклатури, pointer */
+                
                 Switch sw = Switch.New();
                 ХарактеристикиНоменклатури_PointerControl ХарактеристикаНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
                         ХарактеристикаНоменклатури.Caption = "";
                         ХарактеристикаНоменклатури.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ХарактеристикаНоменклатури.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ХарактеристикаНоменклатури.Pointer.UniqueID.UGuid;
+                        Where get() => new(Продажі_Const.ХарактеристикаНоменклатури, Comparison.Empty, ХарактеристикаНоменклатури.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(Продажі_Const.ХарактеристикаНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Характеристика:", ХарактеристикаНоменклатури, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -54275,69 +54226,69 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Номенклатура, pointer */
+                
                 Switch sw = Switch.New();
                 Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
                         Номенклатура.Caption = "";
                         Номенклатура.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Номенклатура.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Номенклатура.Pointer.UniqueID.UGuid;
+                        Where get() => new(ТовариВКомірках_Const.Номенклатура, Comparison.Empty, Номенклатура.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ТовариВКомірках_Const.Номенклатура, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Номенклатура:", Номенклатура, sw);
             }
             
             { /* ХарактеристикаНоменклатури, pointer */
+                
                 Switch sw = Switch.New();
                 ХарактеристикиНоменклатури_PointerControl ХарактеристикаНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
                         ХарактеристикаНоменклатури.Caption = "";
                         ХарактеристикаНоменклатури.AfterSelectFunc = () => sw.Active = true;
-                        object get() => ХарактеристикаНоменклатури.Pointer.UniqueID.IsEmpty() ? DBNull.Value : ХарактеристикаНоменклатури.Pointer.UniqueID.UGuid;
+                        Where get() => new(ТовариВКомірках_Const.ХарактеристикаНоменклатури, Comparison.Empty, ХарактеристикаНоменклатури.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ТовариВКомірках_Const.ХарактеристикаНоменклатури, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Характеристика:", ХарактеристикаНоменклатури, sw);
             }
             
             { /* Пакування, pointer */
+                
                 Switch sw = Switch.New();
                 ПакуванняОдиниціВиміру_PointerControl Пакування = ПакуванняОдиниціВиміру_PointerControl.New();
                         Пакування.Caption = "";
                         Пакування.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Пакування.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Пакування.Pointer.UniqueID.UGuid;
+                        Where get() => new(ТовариВКомірках_Const.Пакування, Comparison.Empty, Пакування.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ТовариВКомірках_Const.Пакування, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Пакування:", Пакування, sw);
             }
             
             { /* Комірка, pointer */
+                
                 Switch sw = Switch.New();
                 СкладськіКомірки_PointerControl Комірка = СкладськіКомірки_PointerControl.New();
                         Комірка.Caption = "";
                         Комірка.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Комірка.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Комірка.Pointer.UniqueID.UGuid;
+                        Where get() => new(ТовариВКомірках_Const.Комірка, Comparison.Empty, Комірка.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ТовариВКомірках_Const.Комірка, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Комірка:", Комірка, sw);
             }
             
             { /* Серія, pointer */
+                
                 Switch sw = Switch.New();
                 СеріїНоменклатури_PointerControl Серія = СеріїНоменклатури_PointerControl.New();
                         Серія.Caption = "";
                         Серія.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Серія.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Серія.Pointer.UniqueID.UGuid;
+                        Where get() => new(ТовариВКомірках_Const.Серія, Comparison.Empty, Серія.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(ТовариВКомірках_Const.Серія, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Серія:", Серія, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -54671,47 +54622,45 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Організація, pointer */
+                
                 Switch sw = Switch.New();
                 Організації_PointerControl Організація = Організації_PointerControl.New();
                         Організація.Caption = "";
                         Організація.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Організація.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Організація.Pointer.UniqueID.UGuid;
+                        Where get() => new(РухКоштівККМ_Const.Організація, Comparison.Empty, Організація.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РухКоштівККМ_Const.Організація, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Організація:", Організація, sw);
             }
             
             { /* КасаККМ, pointer */
+                
                 Switch sw = Switch.New();
                 КасиККМ_PointerControl КасаККМ = КасиККМ_PointerControl.New();
                         КасаККМ.Caption = "";
                         КасаККМ.AfterSelectFunc = () => sw.Active = true;
-                        object get() => КасаККМ.Pointer.UniqueID.IsEmpty() ? DBNull.Value : КасаККМ.Pointer.UniqueID.UGuid;
+                        Where get() => new(РухКоштівККМ_Const.КасаККМ, Comparison.Empty, КасаККМ.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РухКоштівККМ_Const.КасаККМ, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Каса ККМ:", КасаККМ, sw);
             }
             
             { /* Валюта, pointer */
+                
                 Switch sw = Switch.New();
                 Валюти_PointerControl Валюта = Валюти_PointerControl.New();
                         Валюта.Caption = "";
                         Валюта.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Валюта.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Валюта.Pointer.UniqueID.UGuid;
+                        Where get() => new(РухКоштівККМ_Const.Валюта, Comparison.Empty, Валюта.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(РухКоштівККМ_Const.Валюта, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Валюта:", Валюта, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }
@@ -55511,58 +55460,57 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
             List<FilterControl.FilterListItem> filterList = [];
             
             { /* Рахунок, pointer */
+                
                 Switch sw = Switch.New();
                 ПланРахунків_PointerControl Рахунок = ПланРахунків_PointerControl.New();
                         Рахунок.Caption = "";
                         Рахунок.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Рахунок.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Рахунок.Pointer.UniqueID.UGuid;
+                        Where get() => new(БухгалтерськіОперації_Const.Рахунок, Comparison.Empty, Рахунок.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(БухгалтерськіОперації_Const.Рахунок, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Рахунок:", Рахунок, sw);
             }
             
             { /* КореспондуючийРахунок, pointer */
+                
                 Switch sw = Switch.New();
                 ПланРахунків_PointerControl КореспондуючийРахунок = ПланРахунків_PointerControl.New();
                         КореспондуючийРахунок.Caption = "";
                         КореспондуючийРахунок.AfterSelectFunc = () => sw.Active = true;
-                        object get() => КореспондуючийРахунок.Pointer.UniqueID.IsEmpty() ? DBNull.Value : КореспондуючийРахунок.Pointer.UniqueID.UGuid;
+                        Where get() => new(БухгалтерськіОперації_Const.КореспондуючийРахунок, Comparison.Empty, КореспондуючийРахунок.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(БухгалтерськіОперації_Const.КореспондуючийРахунок, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Кореспондуючий рахунок:", КореспондуючийРахунок, sw);
             }
             
             { /* Податок, pointer */
+                
                 Switch sw = Switch.New();
                 ВидиПодатків_PointerControl Податок = ВидиПодатків_PointerControl.New();
                         Податок.Caption = "";
                         Податок.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Податок.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Податок.Pointer.UniqueID.UGuid;
+                        Where get() => new(БухгалтерськіОперації_Const.Податок, Comparison.Empty, Податок.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(БухгалтерськіОперації_Const.Податок, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Податок:", Податок, sw);
             }
             
             { /* Журнал, pointer */
+                
                 Switch sw = Switch.New();
                 ВидиЖурналів_PointerControl Журнал = ВидиЖурналів_PointerControl.New();
                         Журнал.Caption = "";
                         Журнал.AfterSelectFunc = () => sw.Active = true;
-                        object get() => Журнал.Pointer.UniqueID.IsEmpty() ? DBNull.Value : Журнал.Pointer.UniqueID.UGuid;
+                        Where get() => new(БухгалтерськіОперації_Const.Журнал, Comparison.Empty, Журнал.Pointer.ToSqlWhere(), true);  
                     
-                filterList.Add(new(БухгалтерськіОперації_Const.Журнал, get, sw));
+                filterList.Add(new(get, sw));
                 form.Filter.Append("Журнал:", Журнал, sw);
             }
             
             form.Filter.GetWhere = () =>
             {
-                List<Where> where = [];
-                foreach (var filter in filterList)
-                    if (filter.IsOn.Active)
-                        where.Add(new Where(filter.Field, Comparison.EQ, filter.GetValueFunc.Invoke()));
-
-                form.WhereList = where;
-                return where.Count != 0;
+                form.WhereList = filterList.Where(f => f.IsOn.Active).Select(f => f.GetWhereFunc()).ToList();
+                return form.WhereList.Count != 0;
             };
         
         }

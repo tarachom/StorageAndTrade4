@@ -40,10 +40,7 @@ public partial class СкладськіКомірки_Список : A_Скла�
         Папки.CallBack_Activate = async uniqueID =>
         {
             //Відбір по полю Папка
-            ParentWhereList = uniqueID.IsEmpty() ?
-                [new(СкладськіКомірки_Const.Папка, Comparison.ISNULL, null, true) { Group = "topLevel" },
-                new(Comparison.OR, СкладськіКомірки_Const.Папка, Comparison.EQ, Guid.Empty) { Group = "topLevel" }]
-                : [new(СкладськіКомірки_Const.Папка, Comparison.EQ, uniqueID.UGuid)];
+            ParentWhereList = [new(СкладськіКомірки_Const.Папка, Comparison.Empty, uniqueID.ToSqlWhere(), true)];
 
             if (!UseHierarchy.Active && TypeWhereState == TypeWhere.Standart)
             {
