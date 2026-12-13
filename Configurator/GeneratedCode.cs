@@ -3,7 +3,7 @@
  *
  * Конфігурації ""Зберігання та Торгівля" для України"
  * Автор Тарахомин Юрій Іванович, accounting.org.ua
- * Дата конфігурації: 13.12.2026 16:41:40
+ * Дата конфігурації: 13.12.2026 18:52:39
  *
  *
  * Згенеровано в Конфігураторі 4. Шаблон GeneratedCode.xslt
@@ -16854,25 +16854,25 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_10", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_14", "Податки");
@@ -18442,13 +18442,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -18457,13 +18457,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -19684,13 +19684,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -19699,13 +19699,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -20481,13 +20481,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -20496,13 +20496,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -21297,13 +21297,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -21312,13 +21312,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -22143,13 +22143,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -22158,13 +22158,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -22970,13 +22970,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -22985,13 +22985,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -23742,13 +23742,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -23757,13 +23757,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -25006,13 +25006,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -25021,13 +25021,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -27680,13 +27680,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -27695,13 +27695,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -28503,13 +28503,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -28518,13 +28518,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -31177,13 +31177,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -31192,13 +31192,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -33874,13 +33874,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.Валюти_Pointer.GetJoin(QuerySelect, Валюта, $"{TABLE}", "join_tab_8", "Валюта");
@@ -33889,13 +33889,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_12", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податок, $"{TABLE}", "join_tab_16", "Податок");
@@ -34483,13 +34483,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_6", "Податки");
@@ -34498,13 +34498,13 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_11", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
         }
 
@@ -34696,7 +34696,7 @@ namespace GeneratedCode.Документи
             }
             
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{ДокументАвансу})", "ДокументАвансу"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{ДокументАвансу})", "ДокументАвансу"));
                   
         }
 
@@ -36419,25 +36419,25 @@ namespace GeneratedCode.Документи
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Рахунок, $"{TABLE}", "join_tab_2", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, КореспондуючийРахунок, $"{TABLE}", "join_tab_10", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({TABLE}.{КорАналітика3})", "КорАналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, Податки, $"{TABLE}", "join_tab_14", "Податки");
@@ -48806,7 +48806,7 @@ namespace GeneratedCode.РегістриВідомостей
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({ЦіниНоменклатури_Const.TABLE}.owner, {ЦіниНоменклатури_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({ЦіниНоменклатури_Const.TABLE}.owner, {ЦіниНоменклатури_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -49016,7 +49016,7 @@ namespace GeneratedCode.РегістриВідомостей
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({КурсиВалют_Const.TABLE}.owner, {КурсиВалют_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({КурсиВалют_Const.TABLE}.owner, {КурсиВалют_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -49208,7 +49208,7 @@ namespace GeneratedCode.РегістриВідомостей
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({ШтрихкодиНоменклатури_Const.TABLE}.owner, {ШтрихкодиНоменклатури_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({ШтрихкодиНоменклатури_Const.TABLE}.owner, {ШтрихкодиНоменклатури_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -49400,7 +49400,7 @@ namespace GeneratedCode.РегістриВідомостей
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({ФайлиДокументів_Const.TABLE}.owner, {ФайлиДокументів_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({ФайлиДокументів_Const.TABLE}.owner, {ФайлиДокументів_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -49581,7 +49581,7 @@ namespace GeneratedCode.РегістриВідомостей
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({РозміщенняНоменклатуриПоКоміркамНаСкладі_Const.TABLE}.owner, {РозміщенняНоменклатуриПоКоміркамНаСкладі_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({РозміщенняНоменклатуриПоКоміркамНаСкладі_Const.TABLE}.owner, {РозміщенняНоменклатуриПоКоміркамНаСкладі_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -51554,7 +51554,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({ТовариНаСкладах_Const.TABLE}.owner, {ТовариНаСкладах_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({ТовариНаСкладах_Const.TABLE}.owner, {ТовариНаСкладах_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -51996,7 +51996,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({ЗамовленняКлієнтів_Const.TABLE}.owner, {ЗамовленняКлієнтів_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({ЗамовленняКлієнтів_Const.TABLE}.owner, {ЗамовленняКлієнтів_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -52221,7 +52221,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({РозрахункиЗКлієнтами_Const.TABLE}.owner, {РозрахункиЗКлієнтами_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({РозрахункиЗКлієнтами_Const.TABLE}.owner, {РозрахункиЗКлієнтами_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -52535,7 +52535,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({Закупівлі_Const.TABLE}.owner, {Закупівлі_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({Закупівлі_Const.TABLE}.owner, {Закупівлі_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -52790,7 +52790,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({ВільніЗалишки_Const.TABLE}.owner, {ВільніЗалишки_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({ВільніЗалишки_Const.TABLE}.owner, {ВільніЗалишки_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -53119,7 +53119,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({ЗамовленняПостачальникам_Const.TABLE}.owner, {ЗамовленняПостачальникам_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({ЗамовленняПостачальникам_Const.TABLE}.owner, {ЗамовленняПостачальникам_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -53337,7 +53337,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({РозрахункиЗПостачальниками_Const.TABLE}.owner, {РозрахункиЗПостачальниками_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({РозрахункиЗПостачальниками_Const.TABLE}.owner, {РозрахункиЗПостачальниками_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -53637,7 +53637,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({РухКоштів_Const.TABLE}.owner, {РухКоштів_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({РухКоштів_Const.TABLE}.owner, {РухКоштів_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -54050,7 +54050,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({ПартіїТоварів_Const.TABLE}.owner, {ПартіїТоварів_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({ПартіїТоварів_Const.TABLE}.owner, {ПартіїТоварів_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -54544,7 +54544,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({Продажі_Const.TABLE}.owner, {Продажі_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({Продажі_Const.TABLE}.owner, {Продажі_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -54811,7 +54811,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({ТовариВКомірках_Const.TABLE}.owner, {ТовариВКомірках_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({ТовариВКомірках_Const.TABLE}.owner, {ТовариВКомірках_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -55241,7 +55241,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({РухКоштівККМ_Const.TABLE}.owner, {РухКоштівККМ_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({РухКоштівККМ_Const.TABLE}.owner, {РухКоштівККМ_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()
@@ -55650,13 +55650,13 @@ WHERE
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, БухгалтерськіОперації_Const.Рахунок, БухгалтерськіОперації_Const.TABLE, "join_tab_1", "Рахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.Аналітика1})", "Аналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.Аналітика1})", "Аналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.Аналітика2})", "Аналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.Аналітика2})", "Аналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.Аналітика3})", "Аналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.Аналітика3})", "Аналітика3"));
                   
                       /* pointer */
                       Довідники.Валюти_Pointer.GetJoin(QuerySelect, БухгалтерськіОперації_Const.Валюта, БухгалтерськіОперації_Const.TABLE, "join_tab_5", "Валюта");
@@ -55665,13 +55665,13 @@ WHERE
                       Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, БухгалтерськіОперації_Const.КореспондуючийРахунок, БухгалтерськіОперації_Const.TABLE, "join_tab_7", "КореспондуючийРахунок");
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.КорАналітика1})", "КорАналітика1"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.КорАналітика1})", "КорАналітика1"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.КорАналітика2})", "КорАналітика2"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.КорАналітика2})", "КорАналітика2"));
                   
                       /* composite_pointer */
-                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.КорАналітика3})", "КорАналітика3"));
+                      QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({БухгалтерськіОперації_Const.TABLE}.{БухгалтерськіОперації_Const.КорАналітика3})", "КорАналітика3"));
                   
                       /* pointer */
                       Довідники.ВидиПодатків_Pointer.GetJoin(QuerySelect, БухгалтерськіОперації_Const.Податок, БухгалтерськіОперації_Const.TABLE, "join_tab_11", "Податок");
@@ -55690,7 +55690,7 @@ WHERE
                   
 
             /* Назва власника */
-            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompisitePresentation}({БухгалтерськіОперації_Const.TABLE}.owner, {БухгалтерськіОперації_Const.TABLE}.ownertype)", "OwnerName"));
+            QuerySelect.FieldAndAlias.Add(new ValueName<string>($"{SpecialFunc.CompositePresentation}({БухгалтерськіОперації_Const.TABLE}.owner, {БухгалтерськіОперації_Const.TABLE}.ownertype)", "OwnerName"));
         }
 
         public async Task Read()

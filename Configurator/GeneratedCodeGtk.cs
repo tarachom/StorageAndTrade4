@@ -3,7 +3,7 @@
  *
  * Конфігурації ""Зберігання та Торгівля" для України"
  * Автор Тарахомин Юрій Іванович, accounting.org.ua
- * Дата конфігурації: 13.12.2026 16:41:40
+ * Дата конфігурації: 13.12.2026 18:52:39
  *
  *
  * Цей код згенерований в Конфігураторі 3. Шаблон Gtk4.xslt
@@ -48143,30 +48143,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterInformationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterInformationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -48191,6 +48168,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -48215,6 +48193,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -48550,30 +48529,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterInformationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterInformationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -48598,6 +48554,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -48622,6 +48579,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -48797,30 +48755,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterInformationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterInformationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -48845,6 +48780,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -48869,6 +48805,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49071,30 +49008,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterInformationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterInformationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49119,6 +49033,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49143,6 +49058,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49264,30 +49180,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterInformationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterInformationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49312,6 +49205,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49336,6 +49230,7 @@ namespace GeneratedCode.РегістриВідомостей.ТабличніС�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49545,6 +49440,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49569,30 +49465,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49617,6 +49490,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49641,6 +49515,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49665,6 +49540,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49954,6 +49830,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -49978,30 +49855,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50026,6 +49880,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50050,6 +49905,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50074,6 +49930,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50390,6 +50247,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50414,30 +50272,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50462,6 +50297,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50486,6 +50322,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50510,6 +50347,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50721,6 +50559,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50745,30 +50584,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50793,6 +50609,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50817,6 +50634,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -50841,6 +50659,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -51262,6 +51081,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -51286,30 +51106,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -51334,6 +51131,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -51358,6 +51156,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -51382,6 +51181,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -51686,6 +51486,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -51710,30 +51511,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -51758,6 +51536,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -51782,6 +51561,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -51806,6 +51586,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52095,6 +51876,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52119,30 +51901,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52167,6 +51926,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52191,6 +51951,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52215,6 +51976,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52426,6 +52188,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52450,30 +52213,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52498,6 +52238,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52522,6 +52263,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52546,6 +52288,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52796,6 +52539,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52820,30 +52564,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52868,6 +52589,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52892,6 +52614,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -52916,6 +52639,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -53364,6 +53088,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -53388,30 +53113,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -53436,6 +53138,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -53460,6 +53163,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -53484,6 +53188,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -53932,6 +53637,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -53956,30 +53662,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54004,6 +53687,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54028,6 +53712,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54052,6 +53737,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54380,6 +54066,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54404,30 +54091,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54452,6 +54116,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54476,6 +54141,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54500,6 +54166,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54750,6 +54417,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54774,30 +54442,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#period"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Період", factory);
-                form.Grid.AppendColumn(column);
-            }
-  
-            //Owner
-            {
-                SignalListItemFactory factory = SignalListItemFactory.New();
-                factory.OnSetup += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    listItem.Child = LabelTablePartCell.New();
-                };
-                factory.OnBind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Child is LabelTablePartCell cell && listItem.Item is RegisterAccumulationRowJournal row)
-                        (row.Update["#owner"] = ()=> cell.SetText(row.Owner.ToString())).Invoke();
-                };
-                factory.OnUnbind += (_, args) =>
-                {
-                    if (args.Object is not ListItem listItem) return;
-                    if (listItem.Item is RegisterAccumulationRowJournal row)
-                        row.Update["#owner"] = null;
-                };
-                ColumnViewColumn column = ColumnViewColumn.New("Власник", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54822,6 +54467,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_type"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Тип власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54846,6 +54492,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_name"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Назва власника", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -54870,6 +54517,7 @@ namespace GeneratedCode.РегістриНакопичення.Табличні�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -55623,6 +55271,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -55647,6 +55296,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -55865,6 +55515,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -55889,6 +55540,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -56134,6 +55786,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -56158,6 +55811,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -56322,6 +55976,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -56346,6 +56001,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -56672,6 +56328,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -56696,6 +56353,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -56941,6 +56599,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -56965,6 +56624,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -57183,6 +56843,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -57207,6 +56868,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -57371,6 +57033,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -57395,6 +57058,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -57586,6 +57250,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -57610,6 +57275,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -57963,6 +57629,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -57987,6 +57654,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -58340,6 +58008,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -58364,6 +58033,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -58609,6 +58279,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -58633,6 +58304,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -58824,6 +58496,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#income"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("Рух", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
@@ -58848,6 +58521,7 @@ namespace GeneratedCode.РегістриНакопичення.ДрукПров�
                         row.Update["#owner_line_num"] = null;
                 };
                 ColumnViewColumn column = ColumnViewColumn.New("№", factory);
+                column.Resizable = true;
                 form.Grid.AppendColumn(column);
             }
   
