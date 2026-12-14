@@ -9,6 +9,9 @@ using GeneratedCode.Довідники;
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
 
+//Регістр ТовариНаСкладах
+using ТовариНаСкладах = GeneratedCode.РегістриНакопичення.ТовариНаСкладах_Const;
+
 //Таблиці агрегованих даних
 using Залишки = GeneratedCode.РегістриНакопичення.ТовариНаСкладах_Залишки_TablePart;
 using ЗалишкиТаОбороти = GeneratedCode.РегістриНакопичення.ТовариНаСкладах_ЗалишкиТаОбороти_TablePart;
@@ -20,7 +23,7 @@ public partial class Звіт_ТовариНаСкладах : FormReport
 {
     #region Модель
 
-    [GObject.Subclass<GObject.Object>("Report_WarehouseStock_Item_Base")]
+    [GObject.Subclass<GObject.Object>("Base")]
     public abstract partial class Модель_Основа
     {
         public Номенклатура_Pointer Номенклатура { get; set; } = new();
@@ -30,14 +33,14 @@ public partial class Звіт_ТовариНаСкладах : FormReport
         public ПакуванняОдиниціВиміру_Pointer ОдиницяВиміру { get; set; } = new();
     }
 
-    [GObject.Subclass<Модель_Основа>("Report_WarehouseStock_Item_Ostatok")]
+    [GObject.Subclass<Модель_Основа>("Ostatok")]
     public partial class Модель_Залишки : Модель_Основа
     {
         public static Модель_Залишки New() => NewWithProperties([]);
         public decimal ВНаявності { get; set; } = 0;
     }
 
-    [GObject.Subclass<Модель_Основа>("Report_WarehouseStock_Item_Oborot")]
+    [GObject.Subclass<Модель_Основа>("Oborot")]
     public partial class Модель_Обороти : Модель_Основа
     {
         public static Модель_Обороти New() => NewWithProperties([]);
@@ -47,25 +50,59 @@ public partial class Звіт_ТовариНаСкладах : FormReport
         public decimal КінцевийЗалишок { get; set; } = 0;
     }
 
+    [GObject.Subclass<Модель_Основа>("Document")]
+    public partial class Модель_Документи : Модель_Основа
+    {
+        public static Модель_Документи New() => NewWithProperties([]);
+        public DateTime Період { get; set; } = DateTime.MinValue;
+        public string Рух { get; set; } = "";
+        public Guid Документ { get; set; } = new();
+        public NameAndText ДокументТип { get; set; } = new();
+        public string ДокументНазва { get; set; } = "";
+        public decimal ВНаявності { get; set; } = 0;
+    }
+
     #endregion
 
     partial void Initialize()
     {
-        Button buttonOstatok = Button.NewWithLabel("Залишки");
-        buttonOstatok.MarginEnd = 10;
-        buttonOstatok.OnClicked += async (_, _) => await Сформувати_Залишки();
-        HBoxTop.Append(buttonOstatok);
+        {
+            Button button = Button.NewWithLabel("Залишки");
+            button.MarginEnd = 10;
+            button.OnClicked += async (_, _) =>
+            {
+                button.Sensitive = false;
+                await Сформувати_Залишки();
+                button.Sensitive = true;
+            };
+            HBoxTop.Append(button);
+        }
 
-        Button buttonOborot = Button.NewWithLabel("Залишки та обороти");
-        buttonOborot.MarginEnd = 10;
-        buttonOborot.OnClicked += async (_, _) => await Сформувати_ЗалишкиТаОбороти();
-        HBoxTop.Append(buttonOborot);
+        {
+            Button button = Button.NewWithLabel("Залишки та обороти");
+            button.MarginEnd = 10;
+            button.OnClicked += async (_, _) =>
+            {
+                button.Sensitive = false;
+                await Сформувати_ЗалишкиТаОбороти();
+                button.Sensitive = true;
+            };
+            HBoxTop.Append(button);
+        }
 
-        Button bDocuments = Button.NewWithLabel("Документи");
-        bDocuments.MarginEnd = 10;
-        //bDocuments.OnClicked += async (_, _) => await Load();
-        HBoxTop.Append(bDocuments);
+        {
+            Button button = Button.NewWithLabel("Документи");
+            button.MarginEnd = 10;
+            button.OnClicked += async (_, _) =>
+            {
+                button.Sensitive = false;
+                await Сформувати_Документи();
+                button.Sensitive = true;
+            };
+            HBoxTop.Append(button);
+        }
 
+        //Період
         Період.OnlyDate = true;
         Період.Period = PeriodForJournal.TypePeriod.ThisMonth;
 
@@ -882,5 +919,296 @@ ORDER BY
         };
 
         NotebookFuncReport.CreatePage("Залишки та обороти", report);
+    }
+
+    async Task Сформувати_Документи()
+    {
+        #region SELECT
+
+        string query = $@"
+WITH 
+Вибірка AS
+(
+        SELECT 
+        ТовариНаСкладах.period AS Період,
+        ТовариНаСкладах.income AS Рух,
+        ТовариНаСкладах.owner AS Документ,
+        ТовариНаСкладах.ownertype AS Документ_Тип,
+        {SpecialFunc.CompositePresentation}(ТовариНаСкладах.owner, ТовариНаСкладах.ownertype) AS Документ_Назва,
+        ТовариНаСкладах.{ТовариНаСкладах.Номенклатура} AS Номенклатура,
+        ТовариНаСкладах.{ТовариНаСкладах.ХарактеристикаНоменклатури} AS Характеристика,
+        ТовариНаСкладах.{ТовариНаСкладах.Склад} AS Склад,
+        ТовариНаСкладах.{ТовариНаСкладах.Серія} AS Серія,
+        ТовариНаСкладах.{ТовариНаСкладах.ВНаявності} AS ВНаявності
+    FROM
+        {ТовариНаСкладах.TABLE} AS ТовариНаСкладах
+    WHERE
+        (ТовариНаСкладах.period >= @ПочатокПеріоду AND ТовариНаСкладах.period <= @КінецьПеріоду)
+";
+
+        #region WHERE
+
+        //Відбір по вибраному елементу Номенклатура
+        if (!Номенклатура.Pointer.IsEmpty())
+        {
+            query += $@"
+AND ТовариНаСкладах.{ТовариНаСкладах.Номенклатура} = '{Номенклатура.Pointer.UniqueID}'
+";
+        }
+
+        //Відбір по вибраному елементу Характеристики Номенклатури
+        if (!ХарактеристикиНоменклатури.Pointer.IsEmpty())
+        {
+            query += $@"
+AND ТовариНаСкладах.{ТовариНаСкладах.ХарактеристикаНоменклатури} = '{ХарактеристикиНоменклатури.Pointer.UniqueID}'
+";
+        }
+
+        //Відбір по вибраному елементу Склади
+        if (!Склад.Pointer.IsEmpty())
+        {
+            query += $@"
+AND ТовариНаСкладах.{ТовариНаСкладах.Склад} = '{Склад.Pointer.UniqueID}'
+";
+        }
+
+        //Відбір по вибраному елементу Серії Номенклатури
+        if (!Серія.Pointer.IsEmpty())
+        {
+            query += $@"
+AND ТовариНаСкладах.{ТовариНаСкладах.Серія} = '{Серія.Pointer.UniqueID}'
+";
+        }
+
+        #endregion
+
+        query += $@"
+)
+SELECT 
+    (CASE WHEN Рух THEN '+' ELSE '-' END) AS Рух,
+    Період,
+    Документ,
+    Документ_Тип,
+    Документ_Назва,
+    Номенклатура,
+    Довідник_Номенклатура.{Номенклатура_Const.Назва} AS Номенклатура_Назва, 
+    Характеристика,
+    Довідник_ХарактеристикиНоменклатури.{ХарактеристикиНоменклатури_Const.Назва} AS Характеристика_Назва,
+    Склад,
+    Довідник_Склади.{Склади_Const.Назва} AS Склад_Назва,
+    Серія,
+    Довідник_СеріїНоменклатури.{СеріїНоменклатури_Const.Номер} AS Серія_Номер,
+    Довідник_ПакуванняОдиниціВиміру.uid AS ОдиницяВиміру,
+    Довідник_ПакуванняОдиниціВиміру.{ПакуванняОдиниціВиміру_Const.Назва} AS ОдиницяВиміру_Назва,
+    ВНаявності
+FROM 
+    Вибірка
+    LEFT JOIN {Номенклатура_Const.TABLE} AS Довідник_Номенклатура ON Довідник_Номенклатура.uid = 
+        Вибірка.Номенклатура
+    LEFT JOIN {ХарактеристикиНоменклатури_Const.TABLE} AS Довідник_ХарактеристикиНоменклатури ON Довідник_ХарактеристикиНоменклатури.uid = 
+        Вибірка.Характеристика
+    LEFT JOIN {Склади_Const.TABLE} AS Довідник_Склади ON Довідник_Склади.uid = 
+        Вибірка.Склад
+    LEFT JOIN {СеріїНоменклатури_Const.TABLE} AS Довідник_СеріїНоменклатури ON Довідник_СеріїНоменклатури.uid = 
+        Вибірка.Серія
+    LEFT JOIN {ПакуванняОдиниціВиміру_Const.TABLE} AS Довідник_ПакуванняОдиниціВиміру ON Довідник_ПакуванняОдиниціВиміру.uid = 
+        Довідник_Номенклатура.{Номенклатура_Const.ОдиницяВиміру}
+ORDER BY 
+    Період ASC
+";
+
+        #endregion
+
+        SelectRequest_Record res = await Config.Kernel.DataBase.SelectRequest(query, new() {
+            { "ПочатокПеріоду",Період.DateStartControl.DayBeginning()},
+            { "КінецьПеріоду", Період.DateStopControl.DayEnd() }
+        });
+
+        IEnumerable<Модель_Документи> data = res.ListRow.Select(item =>
+        {
+            Модель_Документи row = Модель_Документи.New();
+            row.Рух = (string)item["Рух"];
+            row.Період = (DateTime)item["Період"];
+            row.Документ = (Guid)item["Документ"];
+            row.ДокументТип = (NameAndText)item["Документ_Тип"];
+            row.ДокументНазва = (string)item["Документ_Назва"];
+            row.Номенклатура = new(item["Номенклатура"], item["Номенклатура_Назва"]);
+            row.Характеристика = new(item["Характеристика"], item["Характеристика_Назва"]);
+            row.Склад = new(item["Склад"], item["Склад_Назва"]);
+            row.Серія = new(item["Серія"], item["Серія_Номер"]);
+            row.ОдиницяВиміру = new(item["ОдиницяВиміру"], item["ОдиницяВиміру_Назва"]);
+            row.ВНаявності = (decimal)item["ВНаявності"];
+            return row;
+        });
+
+        Columns<Модель_Документи>[] columns = [
+            new()
+            {
+                Title = "Рух",
+                Cell = () => {
+                    var w = LabelReportCell.New();
+                    w.Halign = Align.Center;
+                    return w;
+                },
+                Value = x => [x.Рух]
+            },
+            new()
+            {
+                Title = "Період",
+                Cell = LabelReportCell.New,
+                Value = x => [x.Період]
+            },
+            new()
+            {
+                Title = "Документ",
+                Cell = LabelReportCell.New,
+                Value = x => [x.ДокументНазва]
+            },
+            new()
+            {
+                Title = "Номенклатура",
+                Cell = () => {
+                    var w = PointerReportCell.New();
+                    w.OnActivate = async (_, x) => await Номенклатура_Функції.OpenPageList(x.UniqueID);
+                    return w;
+                },
+                Value = x => [x.Номенклатура]
+            },
+            new()
+            {
+                Title = "Характеристика",
+                Cell = () => {
+                    var w = PointerReportCell.New();
+                    w.OnActivate = async (r, x) => await ХарактеристикиНоменклатури_Функції.OpenPageList(x.UniqueID,
+                        Власник: (r is Модель_Документи row) ? row.Номенклатура: null);
+                    return w;
+                },
+                Value = x => [x.Характеристика]
+            },
+            new()
+            {
+                Title = "Склад",
+                Cell = () => {
+                    var w = PointerReportCell.New();
+                    w.OnActivate = async (_, x) => await Склади_Функції.OpenPageList(x.UniqueID);
+                    return w;
+                },
+                Value = x => [x.Склад]
+            },
+            new()
+            {
+                Title = "Серія",
+                Cell = () => {
+                    var w = PointerReportCell.New();
+                    w.OnActivate = async (_, x) => await СеріїНоменклатури_Функції.OpenPageList(x.UniqueID);
+                    return w;
+                },
+                Value = x => [x.Серія]
+            },
+            new()
+            {
+                Title = "Од.",
+                Cell = () => {
+                    var w = PointerReportCell.New();
+                    w.OnActivate = async (r, x) => await ПакуванняОдиниціВиміру_Функції.OpenPageList(x.UniqueID,
+                        Власник: (r is Модель_Документи row) ? row.Номенклатура: null);
+                    return w;
+                },
+                Value = x => [x.ОдиницяВиміру]
+            },
+            new()
+            {
+                Title = "В наявності",
+                Cell = () => {
+                    var w = LabelReportCell.New();
+                    w.Halign = Align.End;
+                    return w;
+                },
+                Value = x => [x.ВНаявності]
+            },
+        ];
+
+        ReportPage report = ReportPage.New();
+        report.Create(columns, data);
+        report.OnExcel = async () =>
+        {
+            IWorkbook workbook = new XSSFWorkbook();
+            ISheet sheet = workbook.CreateSheet("Залишки");
+
+            int index = 0;
+
+            //Header
+            {
+                XSSFFont font = (XSSFFont)workbook.CreateFont();
+                font.FontHeightInPoints = 11;
+                font.FontName = "Arial";
+                font.IsBold = true;
+
+                XSSFCellStyle style = (XSSFCellStyle)workbook.CreateCellStyle();
+                style.SetFont(font);
+
+                style.BorderLeft = NPOI.SS.UserModel.BorderStyle.Thin;
+                style.BorderTop = NPOI.SS.UserModel.BorderStyle.Thin;
+                style.BorderRight = NPOI.SS.UserModel.BorderStyle.Thin;
+                style.BorderBottom = NPOI.SS.UserModel.BorderStyle.Thin;
+
+                style.VerticalAlignment = NPOI.SS.UserModel.VerticalAlignment.Center;
+
+                IRow row = sheet.CreateRow(index);
+                for (int i = 0; i < columns.Length; i++)
+                {
+                    ICell cell = row.SetCellValue(i, columns[i].Title);
+                    cell.CellStyle = style;
+                }
+
+                sheet.CreateFreezePane(0, index + 1); //Закріпити заголовок
+                sheet.AutoSizeRow(index);
+            }
+
+            index++;
+
+            //Body
+            {
+                XSSFFont font = (XSSFFont)workbook.CreateFont();
+                font.FontHeightInPoints = 10;
+                font.FontName = "Arial";
+
+                XSSFCellStyle style = (XSSFCellStyle)workbook.CreateCellStyle();
+                style.SetFont(font);
+
+                foreach (var item in data)
+                {
+                    IRow row = sheet.CreateRow(index);
+                    row.RowStyle = style;
+                    row.SetValues(
+                        item.Рух,
+                        item.Період,
+                        item.ДокументНазва,
+                        item.Номенклатура,
+                        item.Характеристика,
+                        item.Склад,
+                        item.Серія,
+                        item.ОдиницяВиміру,
+                        item.ВНаявності
+                    );
+
+                    sheet.AutoSizeRow(index);
+
+                    index++;
+                }
+            }
+
+            //Фільтр для колонок 
+            if (data.Any())
+                sheet.SetAutoFilter(new NPOI.SS.Util.CellRangeAddress(0, data.Count() - 1, 0, columns.Length - 1));
+
+            //Авторозмір для колонок
+            for (int i = 0; i < columns.Length; i++)
+                sheet.AutoSizeColumn(i);
+
+            workbook.SaveTmpAndOpen("report_3.xlsx");
+        };
+
+        NotebookFuncReport.CreatePage("Документи", report);
     }
 }
