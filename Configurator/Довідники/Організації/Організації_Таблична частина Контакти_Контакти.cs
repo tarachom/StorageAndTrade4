@@ -2,6 +2,56 @@
 /*
         Організації_ТабличнаЧастина_Контакти.cs
         Таблична Частина
+
+        
+//Приклад
+
+using Gtk;
+using InterfaceGtk4;
+using AccountingSoftware;
+using GeneratedCode.Константи;
+using GeneratedCode.Довідники;
+using GeneratedCode.Документи;
+using GeneratedCode.Перелічення;
+
+namespace StorageAndTrade;
+
+[GObject.Subclass<A_Організації_ТабличнаЧастина_Контакти>("Orhanizatsii_TablePart_Kontakty")]
+public partial class Організації_ТабличнаЧастина_Контакти : A_Організації_ТабличнаЧастина_Контакти
+{
+    partial void Initialize() { }
+
+    #region Функції
+
+    //protected override async Task ПісляДодаванняНового(ItemRow row) { }
+    
+    //protected override async Task ПісляЗміни_Тип(ItemRow row) { }
+    
+    //protected override async Task ПісляЗміни_Значення(ItemRow row) { }
+    
+    //protected override async Task ПісляЗміни_Телефон(ItemRow row) { }
+    
+    //protected override async Task ПісляЗміни_ЕлектроннаПошта(ItemRow row) { }
+    
+    //protected override async Task ПісляЗміни_Країна(ItemRow row) { }
+    
+    //protected override async Task ПісляЗміни_Область(ItemRow row) { }
+    
+    //protected override async Task ПісляЗміни_Район(ItemRow row) { }
+    
+    //protected override async Task ПісляЗміни_Місто(ItemRow row) { }
+    
+
+    #endregion
+
+    public static Організації_ТабличнаЧастина_Контакти New()
+    {
+        Організації_ТабличнаЧастина_Контакти tablePart = NewWithProperties([]);
+        tablePart.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return tablePart;
+    }
+}
+        
 */
 
 using Gtk;
@@ -14,12 +64,12 @@ using GeneratedCode.Перелічення;
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DirectoryFormTablePart>("Orhanizatsii_TablePart_Kontakty")]
-public partial class Організації_ТабличнаЧастина_Контакти : DirectoryFormTablePart
+[GObject.Subclass<DirectoryFormTablePart>("A_Orhanizatsii_TablePart_Kontakty")]
+public abstract partial class A_Організації_ТабличнаЧастина_Контакти : DirectoryFormTablePart
 {
     #region Модель даних
     
-    [GObject.Subclass<GObject.Object>("Orhanizatsii_TablePart_Kontakty_ItemRow")]
+    [GObject.Subclass<GObject.Object>("A_Orhanizatsii_TablePart_Kontakty_ItemRow")]
     public partial class ItemRow : IRowSubclassTablePart
     {
         public static ItemRow New() => NewWithProperties([]);
@@ -220,23 +270,23 @@ public partial class Організації_ТабличнаЧастина_Ко�
 
     #region Функції
 
-    static Task ПісляДодаванняНового(ItemRow row) => Task.CompletedTask;
+    protected virtual Task ПісляДодаванняНового(ItemRow row) => Task.CompletedTask;
     
-    static Task ПісляЗміни_Значення(ItemRow row) => Task.CompletedTask;
+    protected virtual Task ПісляЗміни_Тип(ItemRow row) => Task.CompletedTask;
     
-    static Task ПісляЗміни_Телефон(ItemRow row) => Task.CompletedTask;
+    protected virtual Task ПісляЗміни_Значення(ItemRow row) => Task.CompletedTask;
     
-    static Task ПісляЗміни_ЕлектроннаПошта(ItemRow row) => Task.CompletedTask;
+    protected virtual Task ПісляЗміни_Телефон(ItemRow row) => Task.CompletedTask;
     
-    static Task ПісляЗміни_Країна(ItemRow row) => Task.CompletedTask;
+    protected virtual Task ПісляЗміни_ЕлектроннаПошта(ItemRow row) => Task.CompletedTask;
     
-    static Task ПісляЗміни_Область(ItemRow row) => Task.CompletedTask;
+    protected virtual Task ПісляЗміни_Країна(ItemRow row) => Task.CompletedTask;
     
-    static Task ПісляЗміни_Район(ItemRow row) => Task.CompletedTask;
+    protected virtual Task ПісляЗміни_Область(ItemRow row) => Task.CompletedTask;
     
-    static Task ПісляЗміни_Місто(ItemRow row) => Task.CompletedTask;
+    protected virtual Task ПісляЗміни_Район(ItemRow row) => Task.CompletedTask;
     
-    static Task ПісляЗміни_Тип(ItemRow row) => Task.CompletedTask;
+    protected virtual Task ПісляЗміни_Місто(ItemRow row) => Task.CompletedTask;
     
 
     #endregion
@@ -254,15 +304,7 @@ public partial class Організації_ТабличнаЧастина_Ко�
 
         Grid.Model = model;
     }
-
-    public static Організації_ТабличнаЧастина_Контакти New()
-    {
-        Організації_ТабличнаЧастина_Контакти tablePart = NewWithProperties([]);
-        tablePart.NotebookFunc = Program.BasicForm?.NotebookFunc;
-
-        return tablePart;
-    }
-
+    
     protected override void Columns()
     {
         
@@ -632,7 +674,7 @@ public partial class Організації_ТабличнаЧастина_Ко�
     }
 
     //З таб частин в модель
-    ItemRow[] ToItemRows(List<Організації_Контакти_TablePart.Record> records) => [.. records.Select(x =>
+    protected ItemRow[] ToItemRows(List<Організації_Контакти_TablePart.Record> records) => [.. records.Select(x =>
     {
         var row = ItemRow.New();
         row.UniqueID = new(x.UID);
@@ -650,7 +692,7 @@ public partial class Організації_ТабличнаЧастина_Ко�
     })];
 
     //З моделі в таб частину
-    List<Організації_Контакти_TablePart.Record> ToRecords()
+    protected List<Організації_Контакти_TablePart.Record> ToRecords()
     {
         uint nitems = Store.GetNItems();
         List<Організації_Контакти_TablePart.Record> rows = [with((int)nitems)];

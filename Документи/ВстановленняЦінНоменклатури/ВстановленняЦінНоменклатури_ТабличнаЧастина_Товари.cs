@@ -5,13 +5,13 @@
 
 using Gtk;
 using InterfaceGtk4;
+using InterfaceGtk4.Icon;
 using AccountingSoftware;
 using GeneratedCode.Довідники;
 using GeneratedCode.Документи;
 using GeneratedCode.Перелічення;
 using GeneratedCode.РегістриВідомостей;
 using GeneratedCode;
-using System.Text;
 
 namespace StorageAndTrade;
 
@@ -336,7 +336,7 @@ ORDER BY
                 row.Номенклатура = new Номенклатура_Pointer(item["Номенклатура"], item["Номенклатура_Назва"]);
                 row.Пакування = new ПакуванняОдиниціВиміру_Pointer(item["Пакування"], item["Пакування_Назва"]);
                 row.ВидЦіни = new ВидиЦін_Pointer(item["ВидЦіни"], item["ВидЦіни_Назва"]);
-                row.Ціна = (decimal)item["Ціна"];
+                row.Ціна = item["Ціна"] != DBNull.Value ? (decimal)item["Ціна"] : 0;
 
                 rows.Add(row);
             }
@@ -370,7 +370,7 @@ ORDER BY
         }
 
         {
-            Button button = ImageLabelButton.NewWithImageAndText("new", "Заповнити з довідника");
+            Button button = ImageLabelButton.NewWithImageAndText(ForMenu.New, "Заповнити з довідника");
             button.AddCssClass("toolbar");
             button.MarginEnd = 5;
             button.OnClicked += async (_, _) =>
@@ -383,7 +383,7 @@ ORDER BY
         }
 
         {
-            Button button = ImageLabelButton.NewWithImageAndText("new", "Заповнити з регістру");
+            Button button = ImageLabelButton.NewWithImageAndText(ForMenu.New, "Заповнити з регістру");
             button.AddCssClass("toolbar");
             button.MarginEnd = 5;
             button.OnClicked += async (_, _) =>
