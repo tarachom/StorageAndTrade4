@@ -393,81 +393,10 @@ ORDER BY
 
         ReportPage report = ReportPage.New();
         report.Create(columns, data);
-        report.OnExcel = async () =>
+        report.OnExcel = () =>
         {
-            IWorkbook workbook = new XSSFWorkbook();
-            ISheet sheet = workbook.CreateSheet("Залишки");
-
-            int index = 0;
-
-            //Header
-            {
-                XSSFFont font = (XSSFFont)workbook.CreateFont();
-                font.FontHeightInPoints = 11;
-                font.FontName = "Arial";
-                font.IsBold = true;
-
-                XSSFCellStyle style = (XSSFCellStyle)workbook.CreateCellStyle();
-                style.SetFont(font);
-
-                style.BorderLeft = NPOI.SS.UserModel.BorderStyle.Thin;
-                style.BorderTop = NPOI.SS.UserModel.BorderStyle.Thin;
-                style.BorderRight = NPOI.SS.UserModel.BorderStyle.Thin;
-                style.BorderBottom = NPOI.SS.UserModel.BorderStyle.Thin;
-
-                style.VerticalAlignment = NPOI.SS.UserModel.VerticalAlignment.Center;
-
-                IRow row = sheet.CreateRow(index);
-                for (int i = 0; i < columns.Length; i++)
-                {
-                    ICell cell = row.SetCellValue(i, columns[i].Title);
-                    cell.CellStyle = style;
-                }
-
-                sheet.CreateFreezePane(0, index + 1); //Закріпити заголовок
-                sheet.AutoSizeRow(index);
-            }
-
-            index++;
-
-            //Body
-            {
-                XSSFFont font = (XSSFFont)workbook.CreateFont();
-                font.FontHeightInPoints = 10;
-                font.FontName = "Arial";
-
-                XSSFCellStyle style = (XSSFCellStyle)workbook.CreateCellStyle();
-                style.SetFont(font);
-
-                foreach (var item in data)
-                {
-                    IRow row = sheet.CreateRow(index);
-                    row.RowStyle = style;
-                    row.SetValues(
-                        item.Номенклатура,
-                        item.Характеристика,
-                        item.Склад,
-                        item.Серія,
-                        item.ОдиницяВиміру,
-                        item.ВНаявності
-                    );
-
-                    sheet.AutoSizeRow(index);
-
-                    index++;
-                }
-            }
-
-            //Фільтр для колонок 
-            if (data.Any())
-                sheet.SetAutoFilter(new NPOI.SS.Util.CellRangeAddress(0, data.Count() - 1, 0, columns.Length - 1));
-
-            //Авторозмір для колонок
-            for (int i = 0; i < columns.Length; i++)
-                sheet.AutoSizeColumn(i);
-
-
-            workbook.SaveTmpAndOpen("report_1.xlsx");
+            ФункціїДляЕксель.ExportAndOpen("Залишки", columns, data);
+            return Task.CompletedTask;
         };
 
         NotebookFuncReport.CreatePage("Залишки", report);
@@ -758,7 +687,7 @@ ORDER BY
                 Cell = () => {
                     var w = PointerReportCell.New();
                     w.OnActivate = async (r, x) => await ХарактеристикиНоменклатури_Функції.OpenPageList(x.UniqueID,
-                        Власник: (r is Модель_Обороти row) ? row.Номенклатура: null);
+                        Власник: (r is Модель_Обороти row) ? row.Номенклатура : null);
                     return w;
                 },
                 Value = x => [x.Характеристика]
@@ -789,14 +718,14 @@ ORDER BY
                 Cell = () => {
                     var w = PointerReportCell.New();
                     w.OnActivate = async (r, x) => await ПакуванняОдиниціВиміру_Функції.OpenPageList(x.UniqueID,
-                        Власник: (r is Модель_Обороти row) ? row.Номенклатура: null);
+                        Власник: (r is Модель_Обороти row) ? row.Номенклатура : null);
                     return w;
                 },
                 Value = x => [x.ОдиницяВиміру]
             },
             new()
             {
-                Title = "Початковий\nзалишок",
+                Title = "Початковий \nзалишок",
                 Cell = () => {
                     var w = LabelReportCell.New();
                     w.Halign = Align.End;
@@ -826,7 +755,7 @@ ORDER BY
             },
             new()
             {
-                Title = "Кінцевий\nзалишок",
+                Title = "Кінцевий \nзалишок",
                 Cell = () => {
                     var w = LabelReportCell.New();
                     w.Halign = Align.End;
@@ -838,84 +767,10 @@ ORDER BY
 
         ReportPage report = ReportPage.New();
         report.Create(columns, data);
-        report.OnExcel = async () =>
+        report.OnExcel = () =>
         {
-            IWorkbook workbook = new XSSFWorkbook();
-            ISheet sheet = workbook.CreateSheet("Залишки");
-
-            int index = 0;
-
-            //Header
-            {
-                XSSFFont font = (XSSFFont)workbook.CreateFont();
-                font.FontHeightInPoints = 11;
-                font.FontName = "Arial";
-                font.IsBold = true;
-
-                XSSFCellStyle style = (XSSFCellStyle)workbook.CreateCellStyle();
-                style.SetFont(font);
-
-                style.BorderLeft = NPOI.SS.UserModel.BorderStyle.Thin;
-                style.BorderTop = NPOI.SS.UserModel.BorderStyle.Thin;
-                style.BorderRight = NPOI.SS.UserModel.BorderStyle.Thin;
-                style.BorderBottom = NPOI.SS.UserModel.BorderStyle.Thin;
-
-                style.VerticalAlignment = NPOI.SS.UserModel.VerticalAlignment.Center;
-
-                IRow row = sheet.CreateRow(index);
-                for (int i = 0; i < columns.Length; i++)
-                {
-                    ICell cell = row.SetCellValue(i, columns[i].Title);
-                    cell.CellStyle = style;
-                }
-
-                sheet.CreateFreezePane(0, index + 1); //Закріпити заголовок
-                sheet.AutoSizeRow(index);
-            }
-
-            index++;
-
-            //Body
-            {
-                XSSFFont font = (XSSFFont)workbook.CreateFont();
-                font.FontHeightInPoints = 10;
-                font.FontName = "Arial";
-
-                XSSFCellStyle style = (XSSFCellStyle)workbook.CreateCellStyle();
-                style.SetFont(font);
-
-                foreach (var item in data)
-                {
-                    IRow row = sheet.CreateRow(index);
-                    row.RowStyle = style;
-                    row.SetValues(
-                        item.Номенклатура,
-                        item.Характеристика,
-                        item.Склад,
-                        item.Серія,
-                        item.ОдиницяВиміру,
-                        item.ПочатковийЗалишок,
-                        item.Прихід,
-                        item.Розхід,
-                        item.КінцевийЗалишок
-                    );
-
-                    sheet.AutoSizeRow(index);
-
-                    index++;
-                }
-            }
-
-            //Фільтр для колонок 
-            if (data.Any())
-                sheet.SetAutoFilter(new NPOI.SS.Util.CellRangeAddress(0, data.Count() - 1, 0, columns.Length - 1));
-
-            //Авторозмір для колонок
-            for (int i = 0; i < columns.Length; i++)
-                sheet.AutoSizeColumn(i);
-
-
-            workbook.SaveTmpAndOpen("report_2.xlsx");
+            ФункціїДляЕксель.ExportAndOpen("Залишки та обороти", columns, data);
+            return Task.CompletedTask;
         };
 
         NotebookFuncReport.CreatePage("Залишки та обороти", report);
@@ -1080,7 +935,7 @@ ORDER BY
                 Cell = () => {
                     var w = PointerReportCell.New();
                     w.OnActivate = async (r, x) => await ХарактеристикиНоменклатури_Функції.OpenPageList(x.UniqueID,
-                        Власник: (r is Модель_Документи row) ? row.Номенклатура: null);
+                        Власник: (r is Модель_Документи row) ? row.Номенклатура : null);
                     return w;
                 },
                 Value = x => [x.Характеристика]
@@ -1111,7 +966,7 @@ ORDER BY
                 Cell = () => {
                     var w = PointerReportCell.New();
                     w.OnActivate = async (r, x) => await ПакуванняОдиниціВиміру_Функції.OpenPageList(x.UniqueID,
-                        Власник: (r is Модель_Документи row) ? row.Номенклатура: null);
+                        Власник: (r is Модель_Документи row) ? row.Номенклатура : null);
                     return w;
                 },
                 Value = x => [x.ОдиницяВиміру]
@@ -1130,83 +985,10 @@ ORDER BY
 
         ReportPage report = ReportPage.New();
         report.Create(columns, data);
-        report.OnExcel = async () =>
+        report.OnExcel = () =>
         {
-            IWorkbook workbook = new XSSFWorkbook();
-            ISheet sheet = workbook.CreateSheet("Залишки");
-
-            int index = 0;
-
-            //Header
-            {
-                XSSFFont font = (XSSFFont)workbook.CreateFont();
-                font.FontHeightInPoints = 11;
-                font.FontName = "Arial";
-                font.IsBold = true;
-
-                XSSFCellStyle style = (XSSFCellStyle)workbook.CreateCellStyle();
-                style.SetFont(font);
-
-                style.BorderLeft = NPOI.SS.UserModel.BorderStyle.Thin;
-                style.BorderTop = NPOI.SS.UserModel.BorderStyle.Thin;
-                style.BorderRight = NPOI.SS.UserModel.BorderStyle.Thin;
-                style.BorderBottom = NPOI.SS.UserModel.BorderStyle.Thin;
-
-                style.VerticalAlignment = NPOI.SS.UserModel.VerticalAlignment.Center;
-
-                IRow row = sheet.CreateRow(index);
-                for (int i = 0; i < columns.Length; i++)
-                {
-                    ICell cell = row.SetCellValue(i, columns[i].Title);
-                    cell.CellStyle = style;
-                }
-
-                sheet.CreateFreezePane(0, index + 1); //Закріпити заголовок
-                sheet.AutoSizeRow(index);
-            }
-
-            index++;
-
-            //Body
-            {
-                XSSFFont font = (XSSFFont)workbook.CreateFont();
-                font.FontHeightInPoints = 10;
-                font.FontName = "Arial";
-
-                XSSFCellStyle style = (XSSFCellStyle)workbook.CreateCellStyle();
-                style.SetFont(font);
-
-                foreach (var item in data)
-                {
-                    IRow row = sheet.CreateRow(index);
-                    row.RowStyle = style;
-                    row.SetValues(
-                        item.Рух,
-                        item.Період,
-                        item.ДокументНазва,
-                        item.Номенклатура,
-                        item.Характеристика,
-                        item.Склад,
-                        item.Серія,
-                        item.ОдиницяВиміру,
-                        item.ВНаявності
-                    );
-
-                    sheet.AutoSizeRow(index);
-
-                    index++;
-                }
-            }
-
-            //Фільтр для колонок 
-            if (data.Any())
-                sheet.SetAutoFilter(new NPOI.SS.Util.CellRangeAddress(0, data.Count() - 1, 0, columns.Length - 1));
-
-            //Авторозмір для колонок
-            for (int i = 0; i < columns.Length; i++)
-                sheet.AutoSizeColumn(i);
-
-            workbook.SaveTmpAndOpen("report_3.xlsx");
+            ФункціїДляЕксель.ExportAndOpen("Документи", columns, data);
+            return Task.CompletedTask;
         };
 
         NotebookFuncReport.CreatePage("Документи", report);
