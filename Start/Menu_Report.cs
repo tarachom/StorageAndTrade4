@@ -29,7 +29,7 @@ partial class Menu_Report : Form
             {
                 Звіт_ТовариНаСкладах page = Звіт_ТовариНаСкладах.New();
                 NotebookFunc?.CreatePage("Товари на складах", page);
-                //await page.SetValue();
+                await page.SetValue();
 
                 Popover?.Hide();
             });

@@ -318,6 +318,7 @@ static class ФункціїДляЕксель
                     }
                 case bool b: cell.SetCellValue(b); break;
                 case Pointer p: cell.SetCellValue(p.Name); break;
+                case UuidAndText p: cell.SetCellValue(p.Name); break;
                 default:
                     {
                         if (values[i] != null)

@@ -15,7 +15,7 @@ static class ФункціїДляПовідомлень
     public static async void ДодатиПовідомлення(UuidAndText? basis, string НазваОбєкту, Exception exception)
     {
         await Config.Kernel.MessageErrorAdd("Помилка", basis, НазваОбєкту, exception.Message);
-        ПоказатиПовідомлення(basis?.UniqueID());
+        ПоказатиПовідомлення(basis?.UniqueID);
     }
 
     public static async void ДодатиІнформаційнеПовідомлення(UuidAndText? basis, string НазваОбєкту, string Повідомлення)

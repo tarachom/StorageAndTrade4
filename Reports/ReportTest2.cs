@@ -228,7 +228,7 @@ ORDER BY
                 Title = "Рахунок",
                 Cell = () => {
                     var w = PointerReportCell.New();
-                    w.OnActivate = async (r, x) => await ПланРахунків_Функції.OpenPageElement(false, x.UniqueID);
+                    w.OnActivate = async (r, x) => await ПланРахунків_Функції.OpenPageList(x.UniqueID);
                     return w;
                 },
                 Value = x => [x.Рахунок]

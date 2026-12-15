@@ -7,7 +7,6 @@ using AccountingSoftware;
 using GeneratedCode;
 using GeneratedCode.Довідники;
 using NPOI.SS.UserModel;
-using NPOI.XSSF.UserModel;
 
 //Регістр ТовариНаСкладах
 using ТовариНаСкладах = GeneratedCode.РегістриНакопичення.ТовариНаСкладах_Const;
@@ -56,9 +55,7 @@ public partial class Звіт_ТовариНаСкладах : FormReport
         public static Модель_Документи New() => NewWithProperties([]);
         public DateTime Період { get; set; } = DateTime.MinValue;
         public string Рух { get; set; } = "";
-        public Guid Документ { get; set; } = new();
-        public NameAndText ДокументТип { get; set; } = new();
-        public string ДокументНазва { get; set; } = "";
+        public UuidAndText Документ { get; set; } = new();
         public decimal ВНаявності { get; set; } = 0;
     }
 
@@ -66,6 +63,8 @@ public partial class Звіт_ТовариНаСкладах : FormReport
 
     partial void Initialize()
     {
+        KeyForSetting = "Звіт_ТовариНаСкладах";
+
         {
             Button button = Button.NewWithLabel("Залишки");
             button.MarginEnd = 10;
@@ -102,10 +101,6 @@ public partial class Звіт_ТовариНаСкладах : FormReport
             HBoxTop.Append(button);
         }
 
-        //Період
-        Період.OnlyDate = true;
-        Період.Period = PeriodForJournal.TypePeriod.ThisMonth;
-
         Номенклатура_Папка.Caption = "Номенклатура папка";
         Склад_Папка.Caption = "Склад папка";
     }
@@ -119,7 +114,6 @@ public partial class Звіт_ТовариНаСкладах : FormReport
 
     #region Interface
 
-    PeriodControl Період = PeriodControl.New();
     Номенклатура_PointerControl Номенклатура = Номенклатура_PointerControl.New();
     Номенклатура_Папки_PointerControl Номенклатура_Папка = Номенклатура_Папки_PointerControl.New();
     ХарактеристикиНоменклатури_PointerControl ХарактеристикиНоменклатури = ХарактеристикиНоменклатури_PointerControl.New();
@@ -140,7 +134,7 @@ public partial class Звіт_ТовариНаСкладах : FormReport
     void CreatePeriod(Box vBox)
     {
         //Період
-        CreateField(vBox, null, Період, Align.Start);
+        CreateField(vBox, null, Period, Align.Start);
     }
 
     void CreateStart(Box vBox)
@@ -166,6 +160,21 @@ public partial class Звіт_ТовариНаСкладах : FormReport
 
         //Серія
         CreateField(vBox, null, Серія);
+    }
+
+    protected override async Task BeforeSetValue()
+    {
+        await ФункціїНалаштуванняКористувача.ОтриматиПеріодДляЖурналу(KeyForSetting, Period);
+    }
+
+    protected override async void PeriodChanged()
+    {
+        ФункціїНалаштуванняКористувача.ЗаписатиПеріодДляЖурналу(KeyForSetting, Period.Period.ToString(), Period.DateStart, Period.DateStop);
+    }
+
+    void A()
+    {
+        new FunctionForDynamicOpen().OpenDocumentByType("ВнутрішнєСпоживанняТоварів");
     }
 
     #endregion
@@ -651,8 +660,8 @@ ORDER BY
         #endregion
 
         SelectRequest_Record res = await Config.Kernel.DataBase.SelectRequest(query, new() {
-            { "ПочатокПеріоду",Період.DateStartControl.DayBeginning()},
-            { "КінецьПеріоду", Період.DateStopControl.DayEnd() }
+            { "ПочатокПеріоду", Period.DateStartControl.DayBeginning()},
+            { "КінецьПеріоду", Period.DateStopControl.DayEnd() }
         });
 
         IEnumerable<Модель_Обороти> data = res.ListRow.Select(item =>
@@ -787,8 +796,7 @@ WITH
         SELECT 
         ТовариНаСкладах.period AS Період,
         ТовариНаСкладах.income AS Рух,
-        ТовариНаСкладах.owner AS Документ,
-        ТовариНаСкладах.ownertype AS Документ_Тип,
+        (ТовариНаСкладах.owner, CONCAT((ТовариНаСкладах.ownertype).name, '.', (ТовариНаСкладах.ownertype).text))::uuidtext AS Документ,
         {SpecialFunc.CompositePresentation}(ТовариНаСкладах.owner, ТовариНаСкладах.ownertype) AS Документ_Назва,
         ТовариНаСкладах.{ТовариНаСкладах.Номенклатура} AS Номенклатура,
         ТовариНаСкладах.{ТовариНаСкладах.ХарактеристикаНоменклатури} AS Характеристика,
@@ -843,7 +851,6 @@ SELECT
     (CASE WHEN Рух THEN '+' ELSE '-' END) AS Рух,
     Період,
     Документ,
-    Документ_Тип,
     Документ_Назва,
     Номенклатура,
     Довідник_Номенклатура.{Номенклатура_Const.Назва} AS Номенклатура_Назва, 
@@ -875,8 +882,8 @@ ORDER BY
         #endregion
 
         SelectRequest_Record res = await Config.Kernel.DataBase.SelectRequest(query, new() {
-            { "ПочатокПеріоду",Період.DateStartControl.DayBeginning()},
-            { "КінецьПеріоду", Період.DateStopControl.DayEnd() }
+            { "ПочатокПеріоду", Period.DateStartControl.DayBeginning()},
+            { "КінецьПеріоду", Period.DateStopControl.DayEnd() }
         });
 
         IEnumerable<Модель_Документи> data = res.ListRow.Select(item =>
@@ -884,9 +891,7 @@ ORDER BY
             Модель_Документи row = Модель_Документи.New();
             row.Рух = (string)item["Рух"];
             row.Період = (DateTime)item["Період"];
-            row.Документ = (Guid)item["Документ"];
-            row.ДокументТип = (NameAndText)item["Документ_Тип"];
-            row.ДокументНазва = (string)item["Документ_Назва"];
+            row.Документ = new(item["Документ"], item["Документ_Назва"]);
             row.Номенклатура = new(item["Номенклатура"], item["Номенклатура_Назва"]);
             row.Характеристика = new(item["Характеристика"], item["Характеристика_Назва"]);
             row.Склад = new(item["Склад"], item["Склад_Назва"]);
@@ -916,8 +921,12 @@ ORDER BY
             new()
             {
                 Title = "Документ",
-                Cell = LabelReportCell.New,
-                Value = x => [x.ДокументНазва]
+                Cell = () => {
+                    var w = CompositePointerReportCell.New();
+                    w.OnActivate = async (_, x) => await new FunctionForDynamicOpen().OpenDirectoryOrDocument(x.Text, x.UniqueID);
+                    return w;
+                },
+                Value = x => [x.Документ]
             },
             new()
             {
