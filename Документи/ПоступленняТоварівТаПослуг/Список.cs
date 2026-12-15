@@ -105,7 +105,7 @@ public partial class ПоступленняТоварівТаПослуг_Спи
                     cell.SetCellValue((double)ЗагальнаСума);
                 }
 
-                workbook.SaveTmpAndOpen($"{uniqueID}.xlsx");
+                workbook.SaveTmpAndOpen();
             }
         }
     }

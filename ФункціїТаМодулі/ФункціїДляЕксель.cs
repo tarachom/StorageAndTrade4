@@ -32,11 +32,11 @@ static class ФункціїДляЕксель
     }
 
     /// <summary>
-    /// Збереження в типчасовий каталог tmp і відкриття файлу Екселем
+    /// Збереження в тимчасовий каталог tmp і відкриття файлу Екселем
     /// </summary>
     /// <param name="workbook">IWorkbook</param>
     /// <param name="fileName">Назва файлу</param>
-    public static void SaveTmpAndOpen(this IWorkbook workbook, string fileName)
+    public static void SaveTmpAndOpen(this IWorkbook workbook, string? fileName = null)
     {
         string tmpDir = Path.Combine(AppContext.BaseDirectory, "tmp");
         if (!Directory.Exists(tmpDir))
@@ -56,7 +56,7 @@ static class ФункціїДляЕксель
                 catch { }
         }
 
-        string filePath = Path.Combine(tmpDir, fileName);
+        string filePath = Path.Combine(tmpDir, fileName ?? $"{Configuration.GetShortGuid()}.xlsx");
 
         // Окремий блок using, щоб файл гарантовано закрився перед відкриттям
         using (var fileStream = new FileStream(filePath, FileMode.Create, FileAccess.Write))
@@ -202,7 +202,7 @@ static class ФункціїДляЕксель
         for (int i = 0; i < columns.Length; i++)
             sheet.AutoSizeColumn(i);
 
-        workbook.SaveTmpAndOpen(fileName ?? $"{Configuration.GetShortGuid()}.xlsx");
+        workbook.SaveTmpAndOpen(fileName);
     }
 
     /// <summary>
@@ -269,7 +269,7 @@ static class ФункціїДляЕксель
         for (int i = 0; i < columns.Length; i++)
             sheet.AutoSizeColumn(i);
 
-        workbook.SaveTmpAndOpen(fileName ?? $"{Configuration.GetShortGuid()}.xlsx");
+        workbook.SaveTmpAndOpen(fileName);
     }
 
     public static XSSFCellStyle? CellDateTimeStyleDef { get; set; } = null;
@@ -386,6 +386,4 @@ static class ФункціїДляЕксель
 
         return maxRow;
     }
-
-
 }
