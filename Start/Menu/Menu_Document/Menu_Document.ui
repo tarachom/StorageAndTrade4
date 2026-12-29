@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+    <template class="Menu_Document" parent="GtkBox">
+        <property name="orientation">horizontal</property>
+        <property name="margin-top">10</property>
+        <property name="spacing">10</property>
+
+        <child>
+            <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="margin-top">10</property>
+
+                <!-- Продажі -->
+                <child>
+                    <object class="GtkLabel">
+                        <property name="label">Продажі</property>
+                        <property name="xalign">0.5</property>
+                        <property name="margin-bottom">4</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="GtkBox">
+                        <property name="orientation">horizontal</property>
+                        <child>
+                            <object class="ImageLinkButton" id="customerOrder" />
+                        </child>
+                        <child>
+                            <object class="ImageLinkButton" id="closeCustomerOrder" />
+                        </child>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="GtkBox">
+                        <property name="orientation">horizontal</property>
+                        <child>
+                            <object class="ImageLinkButton" id="invoice" />
+                        </child>
+                        <child>
+                            <object class="ImageLinkButton" id="closeInvoice" />
+                        </child>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="salesOfGoodsAndServices" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="actOfCompletedWorks" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="returnOfGoodsFromCustomer" />
+                </child>
+
+                <!-- Закупівлі -->
+                <child>
+                    <object class="GtkLabel">
+                        <property name="label">Закупівлі</property>
+                        <property name="xalign">0.5</property>
+                        <property name="margin-top">8</property>
+                        <property name="margin-bottom">4</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="GtkBox">
+                        <property name="orientation">horizontal</property>
+                        <child>
+                            <object class="ImageLinkButton" id="supplierOrder" />
+                        </child>
+                        <child>
+                            <object class="ImageLinkButton" id="closeSupplierOrder" />
+                        </child>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="receiptOfGoodsAndServices" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="returnOfGoodsToSupplier" />
+                </child>
+
+                <!-- Ціноутворення -->
+                <child>
+                    <object class="GtkLabel">
+                        <property name="label">Ціноутворення</property>
+                        <property name="xalign">0.5</property>
+                        <property name="margin-top">8</property>
+                        <property name="margin-bottom">4</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="settingNomenclaturePrices" />
+                </child>
+
+                <!-- Роздріб -->
+                <child>
+                    <object class="GtkLabel">
+                        <property name="label">Роздріб</property>
+                        <property name="xalign">0.5</property>
+                        <property name="margin-top">8</property>
+                        <property name="margin-bottom">4</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="cashRegisterReceipt" />
+                </child>
+
+                <!-- Бухгалтерія -->
+                <child>
+                    <object class="GtkLabel">
+                        <property name="label">Бухгалтерія</property>
+                        <property name="xalign">0.5</property>
+                        <property name="margin-top">8</property>
+                        <property name="margin-bottom">4</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="accountingOperation" />
+                </child>
+            </object>
+        </child>
+
+        <child>
+            <object class="GtkSeparator">
+                <property name="orientation">vertical</property>
+            </object>
+        </child>
+
+        <child>
+            <object class="GtkBox">
+                <property name="orientation">vertical</property>
+
+                <!-- Каса -->
+                <child>
+                    <object class="GtkLabel">
+                        <property name="label">Каса</property>
+                        <property name="xalign">0.5</property>
+                        <property name="margin-bottom">4</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="incomingCashOrder" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="outgoingCashOrder" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="debtAdjustment" />
+                </child>
+
+                <!-- Склад -->
+                <child>
+                    <object class="GtkLabel">
+                        <property name="label">Склад</property>
+                        <property name="xalign">0.5</property>
+                        <property name="margin-top">8</property>
+                        <property name="margin-bottom">4</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="movementOfGoods" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="enteringBalances" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="internalConsumptionOfGoods" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="spoilageOfGoods" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="recountOfGoods" />
+                </child>
+
+                <!-- Адресне зберігання -->
+                <child>
+                    <object class="GtkLabel">
+                        <property name="label">Адресне зберігання</property>
+                        <property name="xalign">0.5</property>
+                        <property name="margin-top">8</property>
+                        <property name="margin-bottom">4</property>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="placementOfGoodsInWarehouse" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="assemblyOfGoodsInWarehouse" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="movementOfGoodsInWarehouse" />
+                </child>
+
+            </object>
+        </child>
+    </template>
+</interface>

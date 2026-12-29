@@ -29,7 +29,7 @@ namespace StorageAndTrade;
 
 class Program
 {
-    public static Application BasicApp { get; } = Application.New("ua.org.accounting.storage_and_trade", Gio.ApplicationFlags.FlagsNone);
+    public static Application BasicApp { get; } = Application.New("ua.org.accounting.storage_and_trade", Gio.ApplicationFlags.NonUnique);
 
     /// <summary>
     /// Основна форма

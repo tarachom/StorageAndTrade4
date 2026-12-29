@@ -124,12 +124,12 @@ partial class FormStorageAndTrade : FormGeneral
 
     protected override void MenuDocuments(Box vBox, Popover? popover = null)
     {
-        vBox.Append(Menu_Document.New(popover));
+        vBox.Append(Menu_Document.New());
     }
 
     protected override void MenuDirectory(Box vBox, Popover? popover = null)
     {
-        vBox.Append(Menu_Directory.New(popover));
+        vBox.Append(Menu_Directory.New());
     }
 
     protected override void MenuJournals(Box vBox, Popover? popover = null)
@@ -139,7 +139,7 @@ partial class FormStorageAndTrade : FormGeneral
 
     protected override void MenuReports(Box vBox, Popover? popover = null)
     {
-        vBox.Append(Menu_Report.New(popover));
+        vBox.Append(Menu_Report.New());
     }
 
     protected override void MenuRegisters(Box vBox, Popover? popover = null)

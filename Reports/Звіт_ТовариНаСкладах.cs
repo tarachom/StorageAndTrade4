@@ -53,8 +53,8 @@ public partial class Звіт_ТовариНаСкладах : FormReport
     public partial class Модель_Документи : Модель_Основа
     {
         public static Модель_Документи New() => NewWithProperties([]);
-        public DateTime Період { get; set; } = DateTime.MinValue;
         public string Рух { get; set; } = "";
+        public DateTime Період { get; set; } = DateTime.MinValue;
         public UuidAndText Документ { get; set; } = new();
         public decimal ВНаявності { get; set; } = 0;
     }

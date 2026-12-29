@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+    <template class="Menu_Report" parent="GtkBox">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">10</property>
+
+        <child>
+            <object class="GtkBox">
+                <property name="orientation">vertical</property>
+
+                <child>
+                    <object class="ImageLinkButton" id="goodsOnWarehouses" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="nomenclatureTest" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="accountingBalances" />
+                </child>
+            </object>
+        </child>
+    </template>
+</interface>

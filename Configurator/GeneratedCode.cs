@@ -3,7 +3,7 @@
  *
  * Конфігурації ""Зберігання та Торгівля" для України"
  * Автор Тарахомин Юрій Іванович, accounting.org.ua
- * Дата конфігурації: 13.12.2026 21:06:27
+ * Дата конфігурації: 26.12.2026 12:27:31
  *
  *
  * Згенеровано в Конфігураторі 4. Шаблон GeneratedCode.xslt
@@ -2688,6 +2688,18 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Організації_Pointer.GetJoin(QuerySelect, Організації_Const.Холдинг, $"{Організації_Const.TABLE}", "join_tab_9", "Холдинг");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -3097,6 +3109,39 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Виробники_Pointer.GetJoin(QuerySelect, Номенклатура_Const.Виробник, $"{Номенклатура_Const.TABLE}", "join_tab_7", "Виробник");
+                  
+                      // pointer
+                      Довідники.ВидиНоменклатури_Pointer.GetJoin(QuerySelect, Номенклатура_Const.ВидНоменклатури, $"{Номенклатура_Const.TABLE}", "join_tab_8", "ВидНоменклатури");
+                  
+                      // pointer
+                      Довідники.ПакуванняОдиниціВиміру_Pointer.GetJoin(QuerySelect, Номенклатура_Const.ОдиницяВиміру, $"{Номенклатура_Const.TABLE}", "join_tab_9", "ОдиницяВиміру");
+                  
+                      // pointer
+                      Довідники.Номенклатура_Папки_Pointer.GetJoin(QuerySelect, Номенклатура_Const.Папка, $"{Номенклатура_Const.TABLE}", "join_tab_10", "Папка");
+                  
+                      // pointer
+                      Довідники.Файли_Pointer.GetJoin(QuerySelect, Номенклатура_Const.ОсновнаКартинкаФайл, $"{Номенклатура_Const.TABLE}", "join_tab_11", "ОсновнаКартинкаФайл");
+                  
+                      // pointer
+                      Довідники.Категорії_Pointer.GetJoin(QuerySelect, Номенклатура_Const.Категорія, $"{Номенклатура_Const.TABLE}", "join_tab_12", "Категорія");
+                  
+                      // pointer
+                      Довідники.КласифікаторОдиницьВиміру_Pointer.GetJoin(QuerySelect, Номенклатура_Const.БазоваОдиницяВиміру, $"{Номенклатура_Const.TABLE}", "join_tab_13", "БазоваОдиницяВиміру");
+                  
+                      // pointer
+                      Довідники.ПакуванняОдиниціВиміру_Pointer.GetJoin(QuerySelect, Номенклатура_Const.ОдиницяДляЗвітів, $"{Номенклатура_Const.TABLE}", "join_tab_14", "ОдиницяДляЗвітів");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -3501,6 +3546,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -3673,6 +3727,18 @@ namespace GeneratedCode.Довідники
                 await ВидиНоменклатури_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.ПакуванняОдиниціВиміру_Pointer.GetJoin(QuerySelect, ВидиНоменклатури_Const.ОдиницяВиміру, $"{ВидиНоменклатури_Const.TABLE}", "join_tab_5", "ОдиницяВиміру");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -3864,6 +3930,21 @@ namespace GeneratedCode.Довідники
                 await ПакуванняОдиниціВиміру_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.КласифікаторОдиницьВиміру_Pointer.GetJoin(QuerySelect, ПакуванняОдиниціВиміру_Const.ОдиницяЗаКласифікатором, $"{ПакуванняОдиниціВиміру_Const.TABLE}", "join_tab_4", "ОдиницяЗаКласифікатором");
+                  
+                      // pointer
+                      Довідники.Номенклатура_Pointer.GetJoin(QuerySelect, ПакуванняОдиниціВиміру_Const.Номенклатура, $"{ПакуванняОдиниціВиміру_Const.TABLE}", "join_tab_8", "Номенклатура");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -4070,6 +4151,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -4272,6 +4362,21 @@ namespace GeneratedCode.Довідники
                 await Контрагенти_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Контрагенти_Папки_Pointer.GetJoin(QuerySelect, Контрагенти_Const.Папка, $"{Контрагенти_Const.TABLE}", "join_tab_5", "Папка");
+                  
+                      // pointer
+                      Довідники.Категорії_Pointer.GetJoin(QuerySelect, Контрагенти_Const.Категорія, $"{Контрагенти_Const.TABLE}", "join_tab_10", "Категорія");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -4831,6 +4936,30 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.ФізичніОсоби_Pointer.GetJoin(QuerySelect, Склади_Const.Відповідальний, $"{Склади_Const.TABLE}", "join_tab_4", "Відповідальний");
+                  
+                      // pointer
+                      Довідники.ВидиЦін_Pointer.GetJoin(QuerySelect, Склади_Const.ВидЦін, $"{Склади_Const.TABLE}", "join_tab_5", "ВидЦін");
+                  
+                      // pointer
+                      Довідники.СтруктураПідприємства_Pointer.GetJoin(QuerySelect, Склади_Const.Підрозділ, $"{Склади_Const.TABLE}", "join_tab_6", "Підрозділ");
+                  
+                      // pointer
+                      Довідники.Склади_Папки_Pointer.GetJoin(QuerySelect, Склади_Const.Папка, $"{Склади_Const.TABLE}", "join_tab_7", "Папка");
+                  
+                      // pointer
+                      Довідники.Категорії_Pointer.GetJoin(QuerySelect, Склади_Const.Категорія, $"{Склади_Const.TABLE}", "join_tab_10", "Категорія");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -5226,6 +5355,18 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Валюти_Pointer.GetJoin(QuerySelect, ВидиЦін_Const.Валюта, $"{ВидиЦін_Const.TABLE}", "join_tab_3", "Валюта");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -5401,6 +5542,18 @@ namespace GeneratedCode.Довідники
                 await ВидиЦінПостачальників_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Валюти_Pointer.GetJoin(QuerySelect, ВидиЦінПостачальників_Const.Валюта, $"{ВидиЦінПостачальників_Const.TABLE}", "join_tab_3", "Валюта");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -5582,6 +5735,18 @@ namespace GeneratedCode.Довідники
                 await Користувачі_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.ФізичніОсоби_Pointer.GetJoin(QuerySelect, Користувачі_Const.ФізичнаОсоба, $"{Користувачі_Const.TABLE}", "join_tab_3", "ФізичнаОсоба");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -5949,6 +6114,15 @@ namespace GeneratedCode.Довідники
                 await ФізичніОсоби_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -6323,6 +6497,27 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.ФізичніОсоби_Pointer.GetJoin(QuerySelect, СтруктураПідприємства_Const.Керівник, $"{СтруктураПідприємства_Const.TABLE}", "join_tab_3", "Керівник");
+                  
+                      // pointer
+                      Довідники.СтруктураПідприємства_Pointer.GetJoin(QuerySelect, СтруктураПідприємства_Const.Родич, $"{СтруктураПідприємства_Const.TABLE}", "join_tab_4", "Родич");
+                  
+                      // pointer
+                      Довідники.Склади_Pointer.GetJoin(QuerySelect, СтруктураПідприємства_Const.Склад, $"{СтруктураПідприємства_Const.TABLE}", "join_tab_5", "Склад");
+                  
+                      // pointer
+                      Довідники.Категорії_Pointer.GetJoin(QuerySelect, СтруктураПідприємства_Const.Категорія, $"{СтруктураПідприємства_Const.TABLE}", "join_tab_6", "Категорія");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -6538,6 +6733,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -6711,6 +6915,15 @@ namespace GeneratedCode.Довідники
                 await Файли_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -6904,6 +7117,18 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Номенклатура_Pointer.GetJoin(QuerySelect, ХарактеристикиНоменклатури_Const.Номенклатура, $"{ХарактеристикиНоменклатури_Const.TABLE}", "join_tab_4", "Номенклатура");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -7084,6 +7309,18 @@ namespace GeneratedCode.Довідники
                 await Номенклатура_Папки_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Номенклатура_Папки_Pointer.GetJoin(QuerySelect, Номенклатура_Папки_Const.Родич, $"{Номенклатура_Папки_Const.TABLE}", "join_tab_3", "Родич");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -7289,6 +7526,18 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Контрагенти_Папки_Pointer.GetJoin(QuerySelect, Контрагенти_Папки_Const.Родич, $"{Контрагенти_Папки_Const.TABLE}", "join_tab_3", "Родич");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -7492,6 +7741,18 @@ namespace GeneratedCode.Довідники
                 await Склади_Папки_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Склади_Папки_Pointer.GetJoin(QuerySelect, Склади_Папки_Const.Родич, $"{Склади_Папки_Const.TABLE}", "join_tab_3", "Родич");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -7698,6 +7959,21 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Валюти_Pointer.GetJoin(QuerySelect, Каси_Const.Валюта, $"{Каси_Const.TABLE}", "join_tab_3", "Валюта");
+                  
+                      // pointer
+                      Довідники.СтруктураПідприємства_Pointer.GetJoin(QuerySelect, Каси_Const.Підрозділ, $"{Каси_Const.TABLE}", "join_tab_4", "Підрозділ");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -7882,6 +8158,27 @@ namespace GeneratedCode.Довідники
                 await БанківськіРахункиОрганізацій_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Валюти_Pointer.GetJoin(QuerySelect, БанківськіРахункиОрганізацій_Const.Валюта, $"{БанківськіРахункиОрганізацій_Const.TABLE}", "join_tab_3", "Валюта");
+                  
+                      // pointer
+                      Довідники.Банки_Pointer.GetJoin(QuerySelect, БанківськіРахункиОрганізацій_Const.Банк, $"{БанківськіРахункиОрганізацій_Const.TABLE}", "join_tab_4", "Банк");
+                  
+                      // pointer
+                      Довідники.СтруктураПідприємства_Pointer.GetJoin(QuerySelect, БанківськіРахункиОрганізацій_Const.Підрозділ, $"{БанківськіРахункиОрганізацій_Const.TABLE}", "join_tab_5", "Підрозділ");
+                  
+                      // pointer
+                      Довідники.Організації_Pointer.GetJoin(QuerySelect, БанківськіРахункиОрганізацій_Const.Організація, $"{БанківськіРахункиОрганізацій_Const.TABLE}", "join_tab_7", "Організація");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -8095,6 +8392,33 @@ namespace GeneratedCode.Довідники
                 await ДоговориКонтрагентів_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.БанківськіРахункиОрганізацій_Pointer.GetJoin(QuerySelect, ДоговориКонтрагентів_Const.БанківськийРахунок, $"{ДоговориКонтрагентів_Const.TABLE}", "join_tab_3", "БанківськийРахунок");
+                  
+                      // pointer
+                      Довідники.БанківськіРахункиКонтрагентів_Pointer.GetJoin(QuerySelect, ДоговориКонтрагентів_Const.БанківськийРахунокКонтрагента, $"{ДоговориКонтрагентів_Const.TABLE}", "join_tab_4", "БанківськийРахунокКонтрагента");
+                  
+                      // pointer
+                      Довідники.Валюти_Pointer.GetJoin(QuerySelect, ДоговориКонтрагентів_Const.ВалютаВзаєморозрахунків, $"{ДоговориКонтрагентів_Const.TABLE}", "join_tab_5", "ВалютаВзаєморозрахунків");
+                  
+                      // pointer
+                      Довідники.Організації_Pointer.GetJoin(QuerySelect, ДоговориКонтрагентів_Const.Організація, $"{ДоговориКонтрагентів_Const.TABLE}", "join_tab_8", "Організація");
+                  
+                      // pointer
+                      Довідники.Контрагенти_Pointer.GetJoin(QuerySelect, ДоговориКонтрагентів_Const.Контрагент, $"{ДоговориКонтрагентів_Const.TABLE}", "join_tab_9", "Контрагент");
+                  
+                      // pointer
+                      Довідники.СтруктураПідприємства_Pointer.GetJoin(QuerySelect, ДоговориКонтрагентів_Const.Підрозділ, $"{ДоговориКонтрагентів_Const.TABLE}", "join_tab_12", "Підрозділ");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -8362,6 +8686,24 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Банки_Pointer.GetJoin(QuerySelect, БанківськіРахункиКонтрагентів_Const.Банк, $"{БанківськіРахункиКонтрагентів_Const.TABLE}", "join_tab_4", "Банк");
+                  
+                      // pointer
+                      Довідники.Валюти_Pointer.GetJoin(QuerySelect, БанківськіРахункиКонтрагентів_Const.Валюта, $"{БанківськіРахункиКонтрагентів_Const.TABLE}", "join_tab_5", "Валюта");
+                  
+                      // pointer
+                      Довідники.Контрагенти_Pointer.GetJoin(QuerySelect, БанківськіРахункиКонтрагентів_Const.Контрагент, $"{БанківськіРахункиКонтрагентів_Const.TABLE}", "join_tab_6", "Контрагент");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -8557,6 +8899,15 @@ namespace GeneratedCode.Довідники
                 await СтаттяРухуКоштів_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -8868,6 +9219,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -9049,6 +9409,24 @@ namespace GeneratedCode.Довідники
                 await Task.CompletedTask;
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Документи.ПоступленняТоварівТаПослуг_Pointer.GetJoin(QuerySelect, ПартіяТоварівКомпозит_Const.ПоступленняТоварівТаПослуг, $"{ПартіяТоварівКомпозит_Const.TABLE}", "join_tab_5", "ПоступленняТоварівТаПослуг");
+                  
+                      // pointer
+                      Документи.ВведенняЗалишків_Pointer.GetJoin(QuerySelect, ПартіяТоварівКомпозит_Const.ВведенняЗалишків, $"{ПартіяТоварівКомпозит_Const.TABLE}", "join_tab_6", "ВведенняЗалишків");
+                  
+                      // pointer
+                      Документи.ВиготовленняПродукції_Pointer.GetJoin(QuerySelect, ПартіяТоварівКомпозит_Const.ВиготовленняПродукції, $"{ПартіяТоварівКомпозит_Const.TABLE}", "join_tab_7", "ВиготовленняПродукції");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -9247,6 +9625,27 @@ namespace GeneratedCode.Довідники
                 await ВидиЗапасів_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Організації_Pointer.GetJoin(QuerySelect, ВидиЗапасів_Const.Організація, $"{ВидиЗапасів_Const.TABLE}", "join_tab_2", "Організація");
+                  
+                      // pointer
+                      Довідники.Валюти_Pointer.GetJoin(QuerySelect, ВидиЗапасів_Const.Валюта, $"{ВидиЗапасів_Const.TABLE}", "join_tab_4", "Валюта");
+                  
+                      // pointer
+                      Довідники.Контрагенти_Pointer.GetJoin(QuerySelect, ВидиЗапасів_Const.Контрагент, $"{ВидиЗапасів_Const.TABLE}", "join_tab_5", "Контрагент");
+                  
+                      // pointer
+                      Довідники.ДоговориКонтрагентів_Pointer.GetJoin(QuerySelect, ВидиЗапасів_Const.Договір, $"{ВидиЗапасів_Const.TABLE}", "join_tab_6", "Договір");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -9468,6 +9867,15 @@ namespace GeneratedCode.Довідники
                 await Банки_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -9770,6 +10178,18 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Склади_Pointer.GetJoin(QuerySelect, СкладськіПриміщення_Const.Склад, $"{СкладськіПриміщення_Const.TABLE}", "join_tab_3", "Склад");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -9951,6 +10371,24 @@ namespace GeneratedCode.Довідники
                 await Task.CompletedTask;
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.СкладськіКомірки_Папки_Pointer.GetJoin(QuerySelect, СкладськіКомірки_Const.Папка, $"{СкладськіКомірки_Const.TABLE}", "join_tab_1", "Папка");
+                  
+                      // pointer
+                      Довідники.СкладськіПриміщення_Pointer.GetJoin(QuerySelect, СкладськіКомірки_Const.Приміщення, $"{СкладськіКомірки_Const.TABLE}", "join_tab_5", "Приміщення");
+                  
+                      // pointer
+                      Довідники.ТипорозміриКомірок_Pointer.GetJoin(QuerySelect, СкладськіКомірки_Const.Типорозмір, $"{СкладськіКомірки_Const.TABLE}", "join_tab_9", "Типорозмір");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -10161,6 +10599,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -10352,6 +10799,21 @@ namespace GeneratedCode.Довідники
                 await СкладськіКомірки_Папки_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.СкладськіКомірки_Папки_Pointer.GetJoin(QuerySelect, СкладськіКомірки_Папки_Const.Родич, $"{СкладськіКомірки_Папки_Const.TABLE}", "join_tab_3", "Родич");
+                  
+                      // pointer
+                      Довідники.СкладськіПриміщення_Pointer.GetJoin(QuerySelect, СкладськіКомірки_Папки_Const.Власник, $"{СкладськіКомірки_Папки_Const.TABLE}", "join_tab_4", "Власник");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -10565,6 +11027,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -10756,6 +11227,18 @@ namespace GeneratedCode.Довідники
                 await ЗбереженіЗвіти_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Користувачі_Pointer.GetJoin(QuerySelect, ЗбереженіЗвіти_Const.Користувач, $"{ЗбереженіЗвіти_Const.TABLE}", "join_tab_3", "Користувач");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -11256,6 +11739,21 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Склади_Pointer.GetJoin(QuerySelect, КасиККМ_Const.Склад, $"{КасиККМ_Const.TABLE}", "join_tab_2", "Склад");
+                  
+                      // pointer
+                      Довідники.Валюти_Pointer.GetJoin(QuerySelect, КасиККМ_Const.Валюта, $"{КасиККМ_Const.TABLE}", "join_tab_4", "Валюта");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -11443,6 +11941,18 @@ namespace GeneratedCode.Довідники
                 await ПланРахунків_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, ПланРахунків_Const.Родич, $"{ПланРахунків_Const.TABLE}", "join_tab_3", "Родич");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -11706,6 +12216,33 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Категорії_Pointer.GetJoin(QuerySelect, Категорії_Const.Родич, $"{Категорії_Const.TABLE}", "join_tab_3", "Родич");
+                  
+                      // pointer
+                      Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Категорії_Const.РахунокОбліку, $"{Категорії_Const.TABLE}", "join_tab_5", "РахунокОбліку");
+                  
+                      // pointer
+                      Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Категорії_Const.РахунокДоходів, $"{Категорії_Const.TABLE}", "join_tab_6", "РахунокДоходів");
+                  
+                      // pointer
+                      Довідники.Статті_Pointer.GetJoin(QuerySelect, Категорії_Const.СтаттяДоходів, $"{Категорії_Const.TABLE}", "join_tab_7", "СтаттяДоходів");
+                  
+                      // pointer
+                      Довідники.ПланРахунків_Pointer.GetJoin(QuerySelect, Категорії_Const.РахунокВитрат, $"{Категорії_Const.TABLE}", "join_tab_8", "РахунокВитрат");
+                  
+                      // pointer
+                      Довідники.Статті_Pointer.GetJoin(QuerySelect, Категорії_Const.СтаттяВитрат, $"{Категорії_Const.TABLE}", "join_tab_9", "СтаттяВитрат");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -11944,6 +12481,18 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.Статті_Pointer.GetJoin(QuerySelect, Статті_Const.Родич, $"{Статті_Const.TABLE}", "join_tab_3", "Родич");
+                  
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -12155,6 +12704,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -12322,6 +12880,15 @@ namespace GeneratedCode.Довідники
                 await ВидиЖурналів_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -12491,6 +13058,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -12658,6 +13234,15 @@ namespace GeneratedCode.Довідники
                 await МалоцінніПредмети_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -12827,6 +13412,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -12995,6 +13589,18 @@ namespace GeneratedCode.Довідники
                 await НоменклатураВнутрішня_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.НоменклатураВнутрішня_Папки_Pointer.GetJoin(QuerySelect, НоменклатураВнутрішня_Const.Папка, $"{НоменклатураВнутрішня_Const.TABLE}", "join_tab_3", "Папка");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -13169,6 +13775,18 @@ namespace GeneratedCode.Довідники
                 await НоменклатураВнутрішня_Папки_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+                      // pointer
+                      Довідники.НоменклатураВнутрішня_Папки_Pointer.GetJoin(QuerySelect, НоменклатураВнутрішня_Папки_Const.Родич, $"{НоменклатураВнутрішня_Папки_Const.TABLE}", "join_tab_3", "Родич");
+                  
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -13371,6 +13989,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -13539,6 +14166,15 @@ namespace GeneratedCode.Довідники
               
         }
 
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
+
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
             if (await BaseRead(uid))
@@ -13706,6 +14342,15 @@ namespace GeneratedCode.Довідники
                 await ТипиБухОперацій_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {
@@ -13876,6 +14521,15 @@ namespace GeneratedCode.Довідники
                 await КласифікаторОдиницьВиміру_Triggers.New(this);
               
         }
+
+        /*
+        public void FillJoin()
+        {
+            QuerySelect.Clear();
+
+            
+        }
+        */
 
         public async Task<bool> Read(UniqueID uid, bool readAllTablePart = false)
         {

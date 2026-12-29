@@ -44,7 +44,7 @@ static class ФункціїДляЕксель
         else
         {
             DirectoryInfo dir = new(tmpDir);
-            DateTime old = DateTime.Now.AddDays(-7);
+            DateTime old = DateTime.Now.AddDays(-1);
 
             // Очистка старих файлів
             foreach (FileInfo file in dir.EnumerateFiles("*.xlsx"))

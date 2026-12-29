@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+    <template class="Menu_Directory" parent="GtkBox">
+        <property name="orientation">horizontal</property>
+        <property name="margin-top">10</property>
+        <property name="spacing">10</property>
+
+        <child>
+            <object class="GtkBox">
+                <property name="orientation">vertical</property>
+
+                <child>
+                    <object class="GtkLabel">
+                        <property name="label">Торгівля</property>
+                        <property name="xalign">0.5</property>
+                        <property name="margin-bottom">5</property>
+                        <attributes>
+                            <attribute name="weight" value="bold"/>
+                        </attributes>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="counterparties" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="nomenclature" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="warehouses" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="currencies" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="cashboxes" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="organizations" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="notebook" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="nomenclatureCharacteristics" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="warehouseCells" />
+                </child>
+            </object>
+        </child>
+
+        <child>
+            <object class="GtkSeparator">
+                <property name="orientation">vertical</property>
+            </object>
+        </child>
+
+        <child>
+            <object class="GtkBox">
+                <property name="orientation">vertical</property>
+
+                <child>
+                    <object class="GtkLabel">
+                        <property name="label">Бухгалтерія</property>
+                        <property name="xalign">0.5</property>
+                        <property name="margin-bottom">5</property>
+                        <attributes>
+                            <attribute name="weight" value="bold"/>
+                        </attributes>
+                    </object>
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="chartOfAccounts" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="categories" />
+                </child>
+
+                <child>
+                    <object class="ImageLinkButton" id="articles" />
+                </child>
+            </object>
+        </child>
+    </template>
+</interface>

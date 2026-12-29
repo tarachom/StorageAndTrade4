@@ -10,6 +10,7 @@ using GeneratedCode.Константи;
 using GeneratedCode.Довідники;
 using GeneratedCode.Документи;
 using GeneratedCode.Перелічення;
+using InterfaceGtk4.Icon;
 
 namespace StorageAndTrade;
 
@@ -335,7 +336,7 @@ partial class ЗакриттяРахункуФактури_ТабличнаЧа�
 
         //Заповнити
         {
-            Button button = Button.NewWithLabel("Заповнити із рахунку");
+            Button button = ImageLabelButton.NewWithImageAndText(ForMenu.New, "Заповнити із рахунку");
             button.AddCssClass("toolbar");
             button.OnClicked += async (_, _) =>
             {

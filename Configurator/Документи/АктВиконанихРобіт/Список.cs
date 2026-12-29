@@ -5,6 +5,30 @@
         Список
 
         
+//Приклад
+
+using InterfaceGtk4;
+using AccountingSoftware;
+using GeneratedCode.Документи;
+
+using ТабличнийСписок = GeneratedCode.Документи.ТабличніСписки.АктВиконанихРобіт_Записи;
+using Функції = StorageAndTrade.АктВиконанихРобіт_Функції;
+
+namespace StorageAndTrade;
+
+[GObject.Subclass<A_АктВиконанихРобіт_Список>("AktVykonanykhRobit_List")]
+public partial class АктВиконанихРобіт_Список : A_АктВиконанихРобіт_Список
+{
+    partial void Initialize() { }
+
+    public static АктВиконанихРобіт_Список New()
+    {
+        АктВиконанихРобіт_Список list = NewWithProperties([]);
+        list.NotebookFunc = Program.BasicForm?.NotebookFunc;
+        return list;
+    }
+}
+        
 */
 
 using InterfaceGtk4;
@@ -16,21 +40,14 @@ using Функції = StorageAndTrade.АктВиконанихРобіт_Фун
 
 namespace StorageAndTrade;
 
-[GObject.Subclass<DocumentFormJournalFull>("AktVykonanykhRobit_List")]
-public  partial class АктВиконанихРобіт_Список : DocumentFormJournalFull
+[GObject.Subclass<DocumentFormJournalFull>("A_AktVykonanykhRobit_List")]
+public abstract partial class A_АктВиконанихРобіт_Список : DocumentFormJournalFull
 {
     partial void Initialize()
     {
         TypeName = АктВиконанихРобіт_Const.POINTER;
         ТабличнийСписок.AddColumn(this);
         SetPagesSettings(50, Pages.StartingPosition.End);
-    }
-    
-    public static АктВиконанихРобіт_Список New()
-    {
-        АктВиконанихРобіт_Список list = NewWithProperties([]);
-        list.NotebookFunc = Program.BasicForm?.NotebookFunc;
-        return list;
     }
     
     #region Override

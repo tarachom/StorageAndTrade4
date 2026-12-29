@@ -2,9 +2,10 @@
 using Gtk;
 using InterfaceGtk4;
 
+using GeneratedCode.Довідники;
+
 using NPOI.SS.UserModel;
 using NPOI.XSSF.UserModel;
-using GeneratedCode.Довідники;
 
 namespace StorageAndTrade;
 
@@ -270,7 +271,7 @@ partial class Обробка_Завантаження_ПлануРахунків
         Log.CreateMessage("Завершено", LogMessage.TypeMessage.Ok);
     }
 
-    string ОтриматиНазвуДовідника(string Субконто)
+    static string ОтриматиНазвуДовідника(string Субконто)
     {
         string СубконтоДляПошуку = Субконто.Trim().ToLower();
         if (string.IsNullOrEmpty(Субконто)) return "";

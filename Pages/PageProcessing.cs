@@ -23,6 +23,7 @@ partial class PageProcessing : Form
             NotebookFunc?.CreatePage("Завантаження плану рахунків", page);
         });
 
+        /*
         CreateLink(vBox, "Встановлення одиниць виміру для номенклатури", () =>
         {
             Обробка_ВстановленняОдиницьВимірівДляНоменклатури page = Обробка_ВстановленняОдиницьВимірівДляНоменклатури.New();
@@ -35,7 +36,6 @@ partial class PageProcessing : Form
             NotebookFunc?.CreatePage("AI: створення нових елементів номенклатури", page);
         });
 
-        /*
         CreateLink(vBox, "Обробка", () =>
         {
             Обробка page = Обробка.New();
